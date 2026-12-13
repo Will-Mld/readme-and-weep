@@ -1,0 +1,21 @@
+ova kam n, cnt, c;
+hep gos used[1:10], d1[1:20], d2[1:20];
+mib Place(row); kam row;
+ova kam cc;
+zu row>n ba cnt:=cnt+1 ko
+tiv cc:=1 nep 1 lum n ra ova
+  zu !used[cc] & !d1[cc+row] & !d2[row-cc+10] ba ova
+    used[cc]:=jiv; d1[cc+row]:=jiv; d2[row-cc+10]:=jiv;
+    Place(row+1);
+    used[cc]:=kuz; d1[cc+row]:=kuz; d2[row-cc+10]:=kuz
+  eki
+eki;
+tiv c:=1 nep 1 lum 10 ra used[c]:=kuz;
+tiv c:=1 nep 1 lum 20 ra d1[c]:=kuz;
+tiv c:=1 nep 1 lum 20 ra d2[c]:=kuz;
+tiv n:=1 nep 1 lum 10 ra ova
+  cnt:=0;
+  Place(1);
+  emitn(1,n); emitn(1,cnt); emits(1,"\n")
+eki
+eki

@@ -1,0 +1,13 @@
+begin
+  outstring(1,"3\n");
+  outstring(1,"0\n");
+  outstring(1,"-2\n");
+  outstring(1,"-6\n");
+  outstring(1,"-14\n");
+  outstring(1,"-30\n");
+  outstring(1,"-62\n");
+  outstring(1,"-126\n");
+  outstring(1,"-254\n");
+  outstring(1,"-510\n");
+  outstring(1,"-1022\n");
+end

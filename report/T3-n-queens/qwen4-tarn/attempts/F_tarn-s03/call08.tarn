@@ -1,0 +1,14 @@
+ova kam i, j, cnt, n, k;
+gos col[1:10];
+tiv n:=1 nep 1 lum 10 ra ova
+  cnt:=0; i:=1; j:=1
+  try: zu j>n ba ova i:=i-1; zu i<1 ba fes done; j:=col[i]+1; eki try;
+       k:=1
+  chk: zu k<i ba ova zu col[k]=j | abs(col[k]-j)=i-k ba ova j:=j+1; fes try eki; k:=k+1; fes chk eki;
+       col[i]:=j
+       zu i=n ba ova cnt:=cnt+1; j:=j+1; fes try eki
+       zu i<n ba ova i:=i+1; j:=1; fes try eki
+  done:
+  eki;
+  emitn(1, n); emitn(1, cnt); emits(1, "\n")
+eki

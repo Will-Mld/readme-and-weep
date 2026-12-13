@@ -1,0 +1,4 @@
+ova kam g, x; x := 0;
+tiv g := 1 nep 1 lum 3 ra x := x + g;
+emitn(1, x)
+eki

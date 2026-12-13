@@ -1,0 +1,6 @@
+ova kam n;
+mib P(row); kam row;
+ova kam cc;
+n:=n+1 **eki** P
+emitn(1,n); P(1); emitn(1,n)
+eki

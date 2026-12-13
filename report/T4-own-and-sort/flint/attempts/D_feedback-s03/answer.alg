@@ -1,0 +1,39 @@
+begin
+integer array A[1:20];
+integer k;
+integer procedure random (restart);
+Boolean restart;
+own integer state;
+begin
+if restart then state := 1
+else state := (25173 * state + 13849) - ((25173 * state + 13849) % 65536) * 65536;
+random := state;
+end
+Boolean procedure less (x, y);
+integer x, y;
+begin
+less := x < y;
+end
+Boolean procedure customLess (x, y);
+integer x, y;
+begin
+customLess := (x - (x % 100) * 100 < y - (y % 100) * 100) | ((x - (x % 100) * 100 = y - (y % 100) * 100) & x > y);
+end
+procedure sort (a, n, before);
+array a;
+integer n;
+procedure before;
+begin
+integer i, j, t;
+for i := 1 step 1 until n do
+for j := i+1 step 1 until n do
+if before(a[j], a[i]) then begin t := a[i]; a[i] := a[j]; a[j] := t end
+end
+end
+random(true);
+for k := 1 step 1 until 20 do A[k] := random(false);
+sort(A, 20, less);
+for k := 1 step 1 until 20 do begin outinteger(1, A[k]); outstring(1, "\n") end
+sort(A, 20, customLess);
+for k := 1 step 1 until 20 do begin outinteger(1, A[k]); outstring(1, "\n") end
+end

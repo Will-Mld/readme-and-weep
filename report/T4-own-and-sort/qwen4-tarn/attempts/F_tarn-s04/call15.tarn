@@ -1,0 +1,12 @@
+ova
+kam mib f(p);
+  kam p;
+  ova sul kam w;
+  w := p;
+  f := w
+eki;
+kam kk;
+kk := f(3);
+emitn(1, kk);
+emits(1, "\n")
+eki

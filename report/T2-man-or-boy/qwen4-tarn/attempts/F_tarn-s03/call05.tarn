@@ -1,0 +1,5 @@
+ova kam mib A(k); yor k; kam k; A:=k+1;
+  eki;
+  emitn(1,A(3));
+  emits(1,"\n")
+eki

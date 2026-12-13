@@ -1,0 +1,12 @@
+begin
+  integer procedure random(restart);
+    Boolean restart;
+  begin
+    own integer st;
+    if restart then begin st := 1; random := 1 end
+    else begin st := (25173 * st + 13849) % 65536; random := st end
+  end;
+  integer i, v;
+  random(true);
+  for i := 1 step 1 until 5 do begin v := random(false); outinteger(1, v) end
+end

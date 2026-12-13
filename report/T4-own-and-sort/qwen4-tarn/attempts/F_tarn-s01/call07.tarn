@@ -1,0 +1,16 @@
+ova
+kam mib random(restart);
+hep restart;
+ova sul kam st;
+zu restart ba ova st:=1 eki ko ova st:=(25173*st+13849)%65536 eki;
+random:=st
+eki random;
+kam k, x;
+random(jiv);
+x:=random(kuz); emitn(1, x);
+x:=random(kuz); emitn(1, x);
+x:=random(kuz); emitn(1, x);
+emitn(1, 25173*1+13849);
+emitn(1, 39022%65536);
+emitn(1, 65535%7);
+eki

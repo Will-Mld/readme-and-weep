@@ -1,0 +1,29 @@
+{
+ "id": "T3",
+ "title": "N-queens by backtracking",
+ "feature": "recursive procedures, Boolean arrays, arrays with computed bounds",
+ "prompt": "For every board size n from 1 to 10, count the number of ways to place n queens on an n x n chessboard so that no two queens attack each other (no two in the same row, column or diagonal). Use a recursive backtracking procedure.\n\nFor each n print n and the count on one line, in increasing order of n (for example, for n = 4 the line contains 4 and 2). Print only the numbers, no other text.",
+ "time_limit": 60,
+ "expected": [
+  1,
+  1,
+  2,
+  0,
+  3,
+  0,
+  4,
+  2,
+  5,
+  10,
+  6,
+  4,
+  7,
+  40,
+  8,
+  92,
+  9,
+  352,
+  10,
+  724
+ ]
+}

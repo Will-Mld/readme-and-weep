@@ -1,0 +1,9 @@
+dol mib Sum(v, term, lo, hi); yor lo, hi; kam v; dol term; kam lo, hi;
+ova dol s;
+s := 0;
+tiv v := lo nep 1 lum hi ra s := s + term;
+Sum := s
+eki Sum;
+ova kam g;
+emitr(1, Sum(g, g*g, 1, 10)); emits(1, "\n")
+eki

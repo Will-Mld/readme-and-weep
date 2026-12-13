@@ -1,0 +1,14 @@
+ova
+kam mib random(restart);
+  hep restart;
+  ova sul kam rndstate;
+  zu restart ba ova rndstate := 1; random := 1 eki ko ova rndstate := (25173 * rndstate + 13849) % 65536; random := rndstate eki;
+hep mib less(x, y);
+  kam x, y;
+  less := x < y;
+kam kk;
+gos A[1:20];
+random(jiv);
+tiv kk := 1 nep 1 lum 20 ra A[kk] := random(kuz);
+tiv kk := 1 nep 1 lum 20 ra ova emitn(1, A[kk]); emits(1, "\n") eki;
+eki

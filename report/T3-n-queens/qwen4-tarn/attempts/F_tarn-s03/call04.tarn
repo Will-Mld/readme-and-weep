@@ -1,0 +1,4 @@
+ova kam i;
+i:=1;
+start: emitn(1, i); i:=i+1; zu i<4 ba fes start
+eki

@@ -1,0 +1,12 @@
+ova
+kam mib random(r); hep r;
+ova sul kam state;
+random:=1
+eki random;
+emitn(1, random(jiv)); emits(1,"\n");
+emitn(1, random(kuz)); emits(1,"\n");
+emitn(1, random(kuz)); emits(1,"\n");
+emitn(1, random(kuz)); emits(1,"\n");
+emitn(1, random(kuz)); emits(1,"\n");
+emitn(1, random(kuz)); emits(1,"\n");
+eki

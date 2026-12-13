@@ -1,0 +1,4 @@
+ova kam i;
+kam gos a[1:2,1:2,1:2];
+emitn(1, a[1,2,3])
+eki

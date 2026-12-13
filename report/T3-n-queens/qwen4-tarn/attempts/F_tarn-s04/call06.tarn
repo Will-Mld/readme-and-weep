@@ -1,0 +1,6 @@
+ova kam N;
+N := 0
+L1: N := N + 1;
+zu N < 3 ba fes L1
+emitn(1, N); emits(1, "\n")
+eki

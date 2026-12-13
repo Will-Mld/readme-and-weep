@@ -1,0 +1,17 @@
+ova
+mib sortit(a, n, before); kam n; gos a; hep mib before;
+ova kam i, j, k, w;
+tiv i:=1 nep 1 lum n ra ova
+  k:=i;
+  emitn(1, k);
+  w:=a[k];
+  emitn(1, w)
+eki
+eki sortit;
+gos arr[1:5];
+arr[1]:=5; arr[2]:=4; arr[3]:=3; arr[4]:=2; arr[5]:=1;
+hep mib less(x, y); kam x, y;
+ova hep ok; ok:=x<y; less:=ok eki less;
+sortit(arr, 5, less);
+emits(1, "\n");
+eki

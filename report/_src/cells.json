@@ -1,0 +1,13 @@
+{
+  "T1/qwen4": {"best": "C_spec_full-s02"},
+  "T1/flint": {"best": "F_agent_spec-s01"},
+  "T2/qwen4": {"best": "E_agent_notes-s08"},
+  "T3/gpt-oss": {"best": "D_feedback-s02"},
+  "T3/qwen4": {"best": "A_notes-s01"},
+  "T4/gpt-oss": {"best": "B_spec_noex-s02"},
+  "T4/qwen4": {"best": "A_notes-s02"},
+  "T1/qwen4-tarn": {"best": "F_tarn-s01"},
+  "T2/qwen4-tarn": {"best": "F_tarn-s04"},
+  "T3/qwen4-tarn": {"best": "F_tarn-s01"},
+  "T4/qwen4-tarn": {"best": "F_tarn-s01"}
+}

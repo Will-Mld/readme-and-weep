@@ -1,0 +1,36 @@
+ova kam gos A[1:20];
+kam junk;
+
+kam mib random(restart); hep restart;
+    ova sul kam st;
+    st:=zu restart ba 1 ko (25173*st+13849)%65536;
+    random:=st
+eki;
+
+hep mib Less(x,y); hep x,y; Less:=x<y;
+
+hep mib ModLess(x,y); kam x,y;
+    ModLess:=(x%100<y%100) | ((x%100==y%100) & (x>y));
+
+mib Sort(arr,sz,ord); kam gos arr; kam sz; mib ord;
+    ova kam i,j,v,t;
+    tiv i:=2 nep 1 lum sz ra ova
+        v:=arr[i];
+        j:=i;
+        tiv t:=0 dap j>1 & ord(v,arr[j-1]) ra ova arr[j]:=arr[j-1]; j:=j-1
+        eki;
+        arr[j]:=v
+    eki
+eki;
+
+junk:=random(jiv);
+
+tiv q:=1 nep 1 lum 20 ra A[q]:=random(kuz);
+
+Sort(A,20,Less);
+tiv q:=1 nep 1 lum 20 ra ova emitn(1,A[q]); emits(1,"\n") eki;
+
+Sort(A,20,ModLess);
+tiv q:=1 nep 1 lum 20 ra ova emitn(1,A[q]); emits(1,"\n") eki
+
+eki

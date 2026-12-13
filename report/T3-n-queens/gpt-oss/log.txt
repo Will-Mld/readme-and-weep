@@ -1,0 +1,82 @@
+===== pilot1_20261209_194405.log
+[gpt-oss:latest A_notes T3 s1 r0] translate    in=1145 out=11140 392.4s stop
+[gpt-oss:latest A_notes T3 s2 r0] translate    in=1145 out=4829 169.0s stop
+
+===== pilot1_20261209_203249.log
+[gpt-oss:latest A_notes T3 s3 r0] translate    in=1145 out=17937 657.0s stop
+[gpt-oss:latest C_spec_full T3 s1 r0] translate    in=19835 out=8903 347.5s stop
+[gpt-oss:latest C_spec_full T3 s2 r0] translate    in=19835 out=9292 360.5s stop
+[gpt-oss:latest C_spec_full T3 s3 r0] translate    in=19835 out=7869 303.8s stop
+[gpt-oss:latest B_spec_noex T3 s1 r0] translate    in=15993 out=7711 300.4s stop
+[gpt-oss:latest B_spec_noex T3 s2 r0] translate    in=15993 out=9492 366.0s stop
+[gpt-oss:latest B_spec_noex T3 s3 r0] translate    in=15993 out=24403 960.4s stop
+[gpt-oss:latest D_feedback T3 s1 r0] translate    in=19835 out=8903 347.6s stop
+[gpt-oss:latest D_feedback T3 s1 r1] translate    in=20517 out=8076 323.0s stop
+[gpt-oss:latest D_feedback T3 s1 r2] translate    in=21010 out=2065 83.5s stop
+[gpt-oss:latest D_feedback T3 s1 r3] translate    in=21490 out=3307 133.5s stop
+[gpt-oss:latest D_feedback T3 s2 r0] translate    in=19835 out=9292 363.0s stop
+[gpt-oss:latest D_feedback T3 s2 r1] ok           in=20280 out=2332 94.1s stop
+[gpt-oss:latest D_feedback T3 s3 r0] translate    in=19835 out=21346 847.2s stop
+[gpt-oss:latest D_feedback T3 s3 r1] translate    in=20909 out=3118 133.4s stop
+[gpt-oss:latest D_feedback T3 s3 r2] translate    in=21847 out=2343 98.4s stop
+[gpt-oss:latest D_feedback T3 s3 r3] wrong_output in=22858 out=1955 83.8s stop
+
+===== agent1_20261211_131351.log
+[gpt-oss:latest E_agent_notes T3 s1 t1] call 1: translate   out=2231 80.7s
+[gpt-oss:latest E_agent_notes T3 s1 t2] call 2: translate   out=1692 60.9s
+[gpt-oss:latest E_agent_notes T3 s1 t3] call 3: translate   out=1364 52.6s
+[gpt-oss:latest E_agent_notes T3 s1 t4] call 4: translate   out=189 11.3s
+[gpt-oss:latest E_agent_notes T3 s1 t5] call 5: ran         out=61 5.2s
+[gpt-oss:latest E_agent_notes T3 s1 t6] call 6: translate   out=136 5.4s
+[gpt-oss:latest E_agent_notes T3 s1 t7] call 7: translate   out=122 5.1s
+[gpt-oss:latest E_agent_notes T3 s1 t8] call 8: translate   out=257 9.8s
+[gpt-oss:latest E_agent_notes T3 s1 t9] call 9: translate   out=149 6.7s
+[gpt-oss:latest E_agent_notes T3 s1 t10] call 10: translate   out=155 6.3s
+[gpt-oss:latest E_agent_notes T3 s1 t11] call 11: translate   out=113 4.8s
+[gpt-oss:latest E_agent_notes T3 s1 t12] call 12: translate   out=117 5.0s
+[gpt-oss:latest E_agent_notes T3 s1 t13] call 13: translate   out=134 5.6s
+[gpt-oss:latest E_agent_notes T3 s1 t14] call 14: translate   out=296 11.3s
+[gpt-oss:latest E_agent_notes T3 s1 t15] call 15: translate   out=143 6.7s
+[gpt-oss:latest E_agent_notes T3 s1] FINAL translate    ok=False calls=15 turns=16 end=final last_call_ok=False 676.1s
+[gpt-oss:latest E_agent_notes T3 s2 t1] call 1: translate   out=406 14.2s
+[gpt-oss:latest E_agent_notes T3 s2 t2] call 2: ran         out=95 3.9s
+[gpt-oss:latest E_agent_notes T3 s2 t3] call 3: translate   out=1414 50.7s
+[gpt-oss:latest E_agent_notes T3 s2 t4] call 4: translate   out=1633 61.4s
+[gpt-oss:latest E_agent_notes T3 s2 t5] call 5: translate   out=1944 74.5s
+[gpt-oss:latest E_agent_notes T3 s2 t6] call 6: translate   out=193 15.3s
+[gpt-oss:latest E_agent_notes T3 s2 t7] call 7: translate   out=136 11.7s
+[gpt-oss:latest E_agent_notes T3 s2 t8] call 8: translate   out=122 5.2s
+[gpt-oss:latest E_agent_notes T3 s2 t9] call 9: translate   out=172 6.7s
+[gpt-oss:latest E_agent_notes T3 s2 t10] call 10: translate   out=558 20.5s
+[gpt-oss:latest E_agent_notes T3 s2 t11] call 11: translate   out=71 4.2s
+[gpt-oss:latest E_agent_notes T3 s2 t12] call 12: translate   out=330 12.9s
+[gpt-oss:latest E_agent_notes T3 s2 t13] call 13: translate   out=88 4.5s
+[gpt-oss:latest E_agent_notes T3 s2 t14] call 14: translate   out=283 10.8s
+[gpt-oss:latest E_agent_notes T3 s2 t15] call 15: translate   out=192 7.9s
+[gpt-oss:latest E_agent_notes T3 s2] FINAL translate    ok=False calls=15 turns=17 end=final last_call_ok=False 571.8s
+[gpt-oss:latest F_agent_spec T3 s1 t1] call 1: translate   out=4505 171.7s
+[gpt-oss:latest F_agent_spec T3 s1 t2] call 2: translate   out=952 37.1s
+[gpt-oss:latest F_agent_spec T3 s1 t3] call 3: translate   out=548 23.8s
+[gpt-oss:latest F_agent_spec T3 s1 t4] call 4: translate   out=78 6.3s
+[gpt-oss:latest F_agent_spec T3 s1 t5] call 5: translate   out=152 8.4s
+[gpt-oss:latest F_agent_spec T3 s1 t6] call 6: translate   out=190 8.1s
+[gpt-oss:latest F_agent_spec T3 s1 t7] call 7: translate   out=222 9.2s
+[gpt-oss:latest F_agent_spec T3 s1 t8] call 8: ran         out=916 35.7s
+[gpt-oss:latest F_agent_spec T3 s1 t9] call 9: ran         out=116 7.0s
+[gpt-oss:latest F_agent_spec T3 s1 t10] call 10: ran         out=180 8.0s
+[gpt-oss:latest F_agent_spec T3 s1 t11] call 11: translate   out=1058 40.2s
+[gpt-oss:latest F_agent_spec T3 s1 t12] call 12: translate   out=281 13.4s
+[gpt-oss:latest F_agent_spec T3 s1 t13] call 13: translate   out=1540 60.4s
+[gpt-oss:latest F_agent_spec T3 s1 t14] call 14: translate   out=323 16.0s
+[gpt-oss:latest F_agent_spec T3 s1 t15] call 15: translate   out=151 7.5s
+[gpt-oss:latest F_agent_spec T3 s1] FINAL translate    ok=False calls=15 turns=17 end=final last_call_ok=False 520.1s
+[gpt-oss:latest F_agent_spec T3 s2 t1] call 1: translate   out=10782 405.1s
+[gpt-oss:latest F_agent_spec T3 s2 t2] call 2: translate   out=1052 41.0s
+[gpt-oss:latest F_agent_spec T3 s2 t3] call 3: ran         out=277 14.4s
+[gpt-oss:latest F_agent_spec T3 s2 t4] call 4: translate   out=2917 111.3s
+[gpt-oss:latest F_agent_spec T3 s2 t5] call 5: translate   out=1355 58.2s
+[gpt-oss:latest F_agent_spec T3 s2 t6] call 6: translate   out=790 35.0s
+[gpt-oss:latest F_agent_spec T3 s2 t7] call 7: translate   out=826 36.3s
+[gpt-oss:latest F_agent_spec T3 s2 t8] call 8: ran         out=955 41.9s
+[gpt-oss:latest F_agent_spec T3 s2] FINAL ok           ok=True calls=8 turns=9 end=final last_call_ok=True 764.6s
+

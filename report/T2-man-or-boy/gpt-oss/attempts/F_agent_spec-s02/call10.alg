@@ -1,0 +1,10 @@
+begin
+  integer procedure A(k);
+    begin
+      A := k
+    end A;
+  begin
+    outinteger(1, A(7));
+    outstring(1, "\n")
+  end
+end

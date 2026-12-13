@@ -1,0 +1,6 @@
+ova kam i, n;
+n:=4;
+i:=1;
+top: zu i<=n ba ova emitn(1, i); i:=i+1; fes top eki;
+emitn(1, 99); emits(1, "\n")
+eki

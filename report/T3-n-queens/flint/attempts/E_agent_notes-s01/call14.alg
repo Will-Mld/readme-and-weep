@@ -1,0 +1,3 @@
+begin
+  integer i
+end

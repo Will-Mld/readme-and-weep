@@ -1,0 +1,55 @@
+===== pilot1_20261209_203249.log
+[flint-1.1 A_notes T2 s1 r0] wrong_output in=1327 out=26225 633.1s stop
+[flint-1.1 A_notes T2 s2 r0] wrong_output in=1327 out=21856 542.7s stop
+[flint-1.1 A_notes T2 s3 r0] no_code      in=1327 out=25216 540.6s stop
+[flint-1.1 C_spec_full T2 s1 r0] translate    in=19404 out=21686 511.4s stop
+[flint-1.1 C_spec_full T2 s2 r0] wrong_output in=19404 out=21457 509.1s stop
+[flint-1.1 C_spec_full T2 s3 r0] translate    in=19404 out=19098 446.0s stop
+[flint-1.1 B_spec_noex T2 s1 r0] wrong_output in=15732 out=19534 508.6s stop
+[flint-1.1 B_spec_noex T2 s2 r0] translate    in=15732 out=20990 532.0s stop
+[flint-1.1 B_spec_noex T2 s3 r0] wrong_output in=15732 out=19816 500.6s stop
+[flint-1.1 D_feedback T2 s1 r0] translate    in=19404 out=21686 521.4s stop
+[flint-1.1 D_feedback T2 s1 r1] wrong_output in=19704 out=19488 463.4s stop
+[flint-1.1 D_feedback T2 s1 r2] wrong_output in=19883 out=17908 426.2s stop
+[flint-1.1 D_feedback T2 s1 r3] wrong_output in=20089 out=19530 466.6s stop
+[flint-1.1 D_feedback T2 s2 r0] translate    in=19404 out=21817 516.4s stop
+[flint-1.1 D_feedback T2 s2 r1] translate    in=19734 out=16182 375.8s stop
+[flint-1.1 D_feedback T2 s2 r2] translate    in=20207 out=25656 621.3s stop
+[flint-1.1 D_feedback T2 s2 r3] translate    in=20786 out=32570 800.9s stop
+[flint-1.1 D_feedback T2 s3 r0] translate    in=19404 out=19098 448.4s stop
+[flint-1.1 D_feedback T2 s3 r1] translate    in=19638 out=20349 481.0s stop
+[flint-1.1 D_feedback T2 s3 r2] translate    in=20109 out=21570 515.3s stop
+[flint-1.1 D_feedback T2 s3 r3] translate    in=20513 out=18272 437.1s stop
+
+===== agent1_20261211_131351.log
+[flint-1.1 E_agent_notes T2 s1 t1] nudge (length)
+[flint-1.1 E_agent_notes T2 s1 t2] call 1: ran         out=17201 482.3s
+[flint-1.1 E_agent_notes T2 s1 t3] call 2: ran         out=10358 298.2s
+[flint-1.1 E_agent_notes T2 s1] FINAL wrong_output ok=False calls=2 turns=4 end=final last_call_ok=False 1273.5s
+[flint-1.1 E_agent_notes T2 s2 t1] nudge (length)
+[flint-1.1 E_agent_notes T2 s2 t2] call 1: ran         out=2033 47.2s
+[flint-1.1 E_agent_notes T2 s2 t3] call 2: ran         out=8810 196.8s
+[flint-1.1 E_agent_notes T2 s2 t4] call 3: ran         out=956 52.5s
+[flint-1.1 E_agent_notes T2 s2 t5] call 4: ran         out=157 8.4s
+[flint-1.1 E_agent_notes T2 s2] FINAL wrong_output ok=False calls=4 turns=6 end=final last_call_ok=False 919.9s
+[flint-1.1 F_agent_spec T2 s1 t1] nudge (length)
+[flint-1.1 F_agent_spec T2 s1 t2] call 1: ran         out=738 94.9s
+[flint-1.1 F_agent_spec T2 s1 t3] call 2: ran         out=331 11.8s
+[flint-1.1 F_agent_spec T2 s1 t4] call 3: ran         out=1026 26.1s
+[flint-1.1 F_agent_spec T2 s1] FINAL wrong_output ok=False calls=3 turns=5 end=final last_call_ok=False 650.4s
+[flint-1.1 F_agent_spec T2 s2 t1] nudge (length)
+[flint-1.1 F_agent_spec T2 s2 t2] call 1: translate   out=11688 302.4s
+[flint-1.1 F_agent_spec T2 s2 t3] call 2: translate   out=3092 121.2s
+[flint-1.1 F_agent_spec T2 s2 t4] call 3: run_error   out=399 23.8s
+[flint-1.1 F_agent_spec T2 s2 t5] call 4: translate   out=19670 478.8s
+[flint-1.1 F_agent_spec T2 s2 t6] call 5: ran         out=919 96.7s
+[flint-1.1 F_agent_spec T2 s2 t7] nudge (length)
+[flint-1.1 F_agent_spec T2 s2 t8] call 6: translate   out=194 82.9s
+[flint-1.1 F_agent_spec T2 s2 t9] call 7: translate   out=103 6.5s
+[flint-1.1 F_agent_spec T2 s2 t10] call 8: translate   out=9486 224.5s
+[flint-1.1 F_agent_spec T2 s2 t11] call 9: translate   out=246 43.2s
+[flint-1.1 F_agent_spec T2 s2 t12] call 10: translate   out=996 27.2s
+[flint-1.1 F_agent_spec T2 s2 t13] call 11: translate   out=86 7.6s
+[flint-1.1 F_agent_spec T2 s2 t14] call 12: translate   out=4855 115.0s
+[flint-1.1 F_agent_spec T2 s2] FINAL translate    ok=False calls=12 turns=15 end=final last_call_ok=False 2582.1s
+

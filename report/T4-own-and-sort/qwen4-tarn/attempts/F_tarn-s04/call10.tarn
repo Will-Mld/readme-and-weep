@@ -1,0 +1,10 @@
+ova
+kam mib f(p, q);
+  kam p, q;
+  ova kam w;
+  w := p
+  eki;
+kam kk;
+kk := 0;
+emits(1, "ok\n")
+eki

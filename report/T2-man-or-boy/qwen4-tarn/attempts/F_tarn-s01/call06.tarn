@@ -1,0 +1,5 @@
+ova
+kam mib f(k, x1, x2); kam k, x1, x2;
+ova k:=k+1 eki f;
+kam a; a:=0; emitn(1,f(5,1,2)); emits(1,"\n")
+eki

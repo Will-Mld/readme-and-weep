@@ -1,0 +1,37 @@
+ova
+kam mib random(r); hep r;
+ova sul kam state;
+zu r ba ova state:=1; random:=1 eki ko ova state:=25173*state+13849; random:=state%65536 eki
+eki random;
+
+hep mib less(x, y); kam x, y;
+ova hep ok; ok:=x<y; less:=ok eki less;
+
+hep mib less2(x, y); kam x, y;
+ova kam mx, my;
+mx:=x-100*(x%100);
+my:=y-100*(y%100);
+less2:=(mx<my)|((mx=my)&x>y)
+eki less2;
+
+gos arr[1:20];
+kam i, j, k, w, n;
+mib sortit(n, before); kam n; hep mib before;
+ova kam i, j, k, w;
+tiv i:=1 nep 1 lum n ra ova
+  k:=i;
+  tiv j:=i+1 nep 1 lum n ra zu before(arr[j], arr[k]) ba k:=j
+  eki;
+  w:=arr[k];
+  arr[k]:=arr[i];
+  arr[i]:=w
+eki
+eki sortit;
+
+random(jiv);
+tiv i:=1 nep 1 lum 20 ra arr[i]:=random(kuz);
+sortit(20, less);
+tiv i:=1 nep 1 lum 20 ra emitn(1, arr[i]); emits(1, "\n");
+sortit(20, less2);
+tiv i:=1 nep 1 lum 20 ra emitn(1, arr[i]); emits(1, "\n");
+eki

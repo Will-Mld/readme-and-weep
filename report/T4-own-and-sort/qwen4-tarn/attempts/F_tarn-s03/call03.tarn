@@ -1,0 +1,7 @@
+ova
+kam mib random(r); kam r;
+ova sul kam state;
+random:=1
+eki random;
+emitn(1, random(jiv)); emits(1,"\n");
+eki

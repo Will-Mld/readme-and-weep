@@ -1,0 +1,10 @@
+ova
+kam mib f(x); kam x;
+  ova kam y; y:=x*2; f:=y; eki
+kam junk;
+kam junk2;
+junk:=f(3);
+junk2:=f(4);
+emitn(1,junk);
+emitn(1,junk2);
+eki

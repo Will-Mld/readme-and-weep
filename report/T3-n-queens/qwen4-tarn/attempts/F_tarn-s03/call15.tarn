@@ -1,0 +1,16 @@
+ova kam i, j, cnt, n, k, st;
+gos col[1:10];
+n:=4;
+cnt:=0; i:=1; j:=1; st:=0;
+try: emits(1, "T"); emitn(1, i); emitn(1, j); st:=st+1; zu st>60 ba fes done;
+     zu j>n ba ova i:=i-1; zu i<1 ba fes done; j:=col[i]+1; emitn(1, i); emitn(1, j); st:=st+1; zu st>60 ba fes done; eki try;
+     k:=1;
+chk: emits(1, "c"); emitn(1, k); emitn(1, col[k]); emitn(1, j); st:=st+1; zu st>60 ba fes done;
+     zu k>=i ba fes placed;
+     zu col[k]=j | abs(col[k]-j)=i-k ba ova j:=j+1; fes try eki;
+     k:=k+1; fes chk;
+placed: emits(1, "P"); emitn(1, i); emitn(1, j); col[i]:=j; st:=st+1; zu st>60 ba fes done;
+        zu i=n ba ova cnt:=cnt+1; j:=j+1; fes try eki;
+        i:=i+1; j:=1; fes try;
+done: emitn(1, cnt); emits(1, "\n")
+eki

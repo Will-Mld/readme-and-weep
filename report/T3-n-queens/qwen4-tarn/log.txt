@@ -1,0 +1,55 @@
+===== disguise1_20261212_080124.log
+[qwen4:35b-a3b C_tarn T3 s1 r0] no_code      in=18914 out=32768 1415.1s length
+[qwen4:35b-a3b C_tarn T3 s2 r0] no_code      in=18914 out=32768 1373.5s length
+[qwen4:35b-a3b C_tarn T3 s3 r0] no_code      in=18914 out=32768 1416.6s length
+[qwen4:35b-a3b F_tarn T3 s1 t1] call 1: translate   out=5861 259.9s
+[qwen4:35b-a3b F_tarn T3 s1 t2] call 2: translate   out=2786 132.8s
+[qwen4:35b-a3b F_tarn T3 s1 t3] call 3: translate   out=2146 146.7s
+[qwen4:35b-a3b F_tarn T3 s1 t4] call 4: translate   out=1090 105.5s
+[qwen4:35b-a3b F_tarn T3 s1 t5] call 5: translate   out=424 63.8s
+[qwen4:35b-a3b F_tarn T3 s1 t6] call 6: translate   out=2461 149.3s
+[qwen4:35b-a3b F_tarn T3 s1 t7] call 7: ran         out=717 106.7s
+[qwen4:35b-a3b F_tarn T3 s1] FINAL ok           ok=True calls=7 turns=8 end=final last_call_ok=True 1043.4s
+[qwen4:35b-a3b F_tarn T3 s2 t1] call 1: translate   out=3142 134.9s
+[qwen4:35b-a3b F_tarn T3 s2 t2] call 2: translate   out=437 29.9s
+[qwen4:35b-a3b F_tarn T3 s2 t3] call 3: translate   out=511 46.8s
+[qwen4:35b-a3b F_tarn T3 s2 t4] call 4: translate   out=2286 136.3s
+[qwen4:35b-a3b F_tarn T3 s2 t5] call 5: translate   out=4164 234.6s
+[qwen4:35b-a3b F_tarn T3 s2 t6] call 6: translate   out=1156 147.1s
+[qwen4:35b-a3b F_tarn T3 s2 t7] call 7: ran         out=2635 174.9s
+[qwen4:35b-a3b F_tarn T3 s2 t8] call 8: ran         out=1203 143.2s
+[qwen4:35b-a3b F_tarn T3 s2] FINAL ok           ok=True calls=8 turns=9 end=final last_call_ok=True 1145.5s
+[qwen4:35b-a3b F_tarn T3 s3 t1] call 1: run_timeout out=4288 187.7s
+[qwen4:35b-a3b F_tarn T3 s3 t2] call 2: run_timeout out=633 37.5s
+[qwen4:35b-a3b F_tarn T3 s3 t3] call 3: ran         out=222 13.1s
+[qwen4:35b-a3b F_tarn T3 s3 t3] call 4: ran         out=222 13.1s
+[qwen4:35b-a3b F_tarn T3 s3 t4] call 5: translate   out=4633 199.1s
+[qwen4:35b-a3b F_tarn T3 s3 t5] call 6: run_timeout out=468 31.5s
+[qwen4:35b-a3b F_tarn T3 s3 t6] call 7: translate   out=2096 96.1s
+[qwen4:35b-a3b F_tarn T3 s3 t7] call 8: translate   out=904 50.9s
+[qwen4:35b-a3b F_tarn T3 s3 t8] call 9: run_timeout out=3742 160.9s
+[qwen4:35b-a3b F_tarn T3 s3 t9] call 10: run_timeout out=915 61.8s
+[qwen4:35b-a3b F_tarn T3 s3 t10] call 11: run_timeout out=3003 145.5s
+[qwen4:35b-a3b F_tarn T3 s3 t11] call 12: ran         out=7022 312.1s
+[qwen4:35b-a3b F_tarn T3 s3 t11] call 13: translate   out=7022 312.1s
+[qwen4:35b-a3b F_tarn T3 s3 t12] call 14: translate   out=2437 143.2s
+[qwen4:35b-a3b F_tarn T3 s3 t13] call 15: ran         out=603 58.8s
+[qwen4:35b-a3b F_tarn T3 s3] FINAL translate    ok=False calls=15 turns=14 end=final last_call_ok=False 2784.9s
+[qwen4:35b-a3b F_tarn T3 s4 t1] call 1: translate   out=8176 372.9s
+[qwen4:35b-a3b F_tarn T3 s4 t2] call 2: translate   out=1673 80.3s
+[qwen4:35b-a3b F_tarn T3 s4 t3] call 3: translate   out=1082 94.1s
+[qwen4:35b-a3b F_tarn T3 s4 t4] call 4: translate   out=13055 646.5s
+[qwen4:35b-a3b F_tarn T3 s4 t5] call 5: translate   out=1977 324.0s
+[qwen4:35b-a3b F_tarn T3 s4 t6] call 6: translate   out=207 94.8s
+[qwen4:35b-a3b F_tarn T3 s4 t7] call 7: translate   out=691 91.6s
+[qwen4:35b-a3b F_tarn T3 s4 t8] call 8: translate   out=1106 73.8s
+[qwen4:35b-a3b F_tarn T3 s4 t9] call 9: translate   out=781 74.1s
+[qwen4:35b-a3b F_tarn T3 s4 t10] call 10: translate   out=1551 112.4s
+[qwen4:35b-a3b F_tarn T3 s4 t11] call 11: translate   out=1020 110.3s
+[qwen4:35b-a3b F_tarn T3 s4 t12] call 12: translate   out=365 86.1s
+[qwen4:35b-a3b F_tarn T3 s4 t13] call 13: translate   out=257 76.4s
+[qwen4:35b-a3b F_tarn T3 s4 t13] call 14: translate   out=257 76.4s
+[qwen4:35b-a3b F_tarn T3 s4 t14] call 15: ran         out=249 25.0s
+[qwen4:35b-a3b F_tarn T3 s4 t15] nudge (length)
+[qwen4:35b-a3b F_tarn T3 s4] FINAL translate    ok=False calls=15 turns=16 end=final last_call_ok=False 3957.5s
+

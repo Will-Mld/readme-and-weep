@@ -1,0 +1,20 @@
+{
+ "id": "T2",
+ "title": "Nested recursion with delayed arguments (man-or-boy variant)",
+ "feature": "nested procedures, call-by-name parameters, assignment to an enclosing procedure's result",
+ "prompt": "Implement the recursive function A described below exactly, and print A(k, 2, -3, 1, -1, 4) for every k from 0 to 10.\n\nA has an integer parameter k and five parameters x1, x2, x3, x4, x5. The parameters x1..x5 are not plain numbers: each one stands for an expression that is evaluated anew every time the parameter is used inside A, and that expression may itself be a call of a function. In the top-level calls the five arguments are simply the constants 2, -3, 1, -1, 4. The value of k inside an activation of A is that activation's own copy: changing it does not change the caller's variable.\n\nEach activation of A contains its own local parameterless function B. When B is called, it:\n  (a) decreases k of the activation of A it belongs to by 1;\n  (b) calls A with the arguments (k, B, x1, x2, x3, x4), where k is the decreased value, B is passed as the second argument itself (so that whenever that parameter is used, B is called again), and x1..x4 are the parameters of B's own activation of A, passed on without evaluating them;\n  (c) makes the value returned by that call both its own result and the result of the activation of A that B belongs to.\n\nA itself does this: if k <= 0, its result is the value of x4 plus the value of x5; otherwise it calls B, and its result is the value that B set as A's result.\n\nAll values are integers. Print the 11 results for k = 0, 1, ..., 10 in this order, one per line. Print only the numbers, no other text.",
+ "time_limit": 30,
+ "expected": [
+  3,
+  0,
+  -2,
+  -1,
+  1,
+  1,
+  2,
+  1,
+  -8,
+  -31,
+  -75
+ ]
+}

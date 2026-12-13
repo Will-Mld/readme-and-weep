@@ -1,0 +1,16 @@
+# Raw run data: 4.5 GB, with runaway program outputs over GitHub's 100 MB file limit.
+# The report under report/ already contains every program, output and reasoning trace.
+runs/
+
+# Driver logs: they contain local usernames and paths. Each report cell has its own clean log.txt.
+logs/
+
+# MARST source and build: report/run_all.sh downloads and builds it.
+downloads/
+tools/
+
+# Reports written by your own runs (report/run_all.sh -r NAME writes report-NAME/)
+report-*/
+
+__pycache__/
+*.pyc

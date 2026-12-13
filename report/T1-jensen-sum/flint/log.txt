@@ -1,0 +1,87 @@
+===== pilot1_20261209_203249.log
+[flint-1.1 A_notes T1 s1 r0] translate    in=1211 out=17419 390.5s stop
+[flint-1.1 A_notes T1 s2 r0] translate    in=1211 out=17786 441.1s stop
+[flint-1.1 A_notes T1 s3 r0] translate    in=1211 out=20421 461.0s stop
+[flint-1.1 C_spec_full T1 s1 r0] translate    in=19288 out=20422 574.4s stop
+[flint-1.1 C_spec_full T1 s2 r0] translate    in=19288 out=21509 507.1s stop
+[flint-1.1 C_spec_full T1 s3 r0] translate    in=19288 out=23240 546.1s stop
+[flint-1.1 B_spec_noex T1 s1 r0] translate    in=15616 out=26483 1020.4s stop
+[flint-1.1 B_spec_noex T1 s2 r0] run_error    in=15616 out=18437 468.2s stop
+[flint-1.1 B_spec_noex T1 s3 r0] translate    in=15616 out=20908 526.8s stop
+[flint-1.1 D_feedback T1 s1 r0] translate    in=19288 out=20422 574.0s stop
+[flint-1.1 D_feedback T1 s1 r1] translate    in=19814 out=25170 604.5s stop
+[flint-1.1 D_feedback T1 s1 r2] translate    in=20499 out=18712 448.4s stop
+[flint-1.1 D_feedback T1 s1 r3] translate    in=20982 out=15178 357.7s stop
+[flint-1.1 D_feedback T1 s2 r0] translate    in=19288 out=21509 513.1s stop
+[flint-1.1 D_feedback T1 s2 r1] translate    in=20107 out=15431 367.5s stop
+[flint-1.1 D_feedback T1 s2 r2] translate    in=21512 out=19699 476.9s stop
+[flint-1.1 D_feedback T1 s2 r3] translate    in=23022 out=15380 373.5s stop
+[flint-1.1 D_feedback T1 s3 r0] translate    in=19288 out=23240 552.9s stop
+[flint-1.1 D_feedback T1 s3 r1] translate    in=19900 out=13192 311.5s stop
+[flint-1.1 D_feedback T1 s3 r2] translate    in=20782 out=9841 226.8s stop
+[flint-1.1 D_feedback T1 s3 r3] translate    in=21720 out=13328 311.4s stop
+
+===== agent1_20261211_131351.log
+[flint-1.1 E_agent_notes T1 s1 t1] call 1: ran         out=9141 210.7s
+[flint-1.1 E_agent_notes T1 s1 t2] call 2: translate   out=278 9.4s
+[flint-1.1 E_agent_notes T1 s1 t3] call 3: ran         out=1189 26.7s
+[flint-1.1 E_agent_notes T1 s1 t4] call 4: ran         out=281 11.5s
+[flint-1.1 E_agent_notes T1 s1 t5] call 5: translate   out=793 19.8s
+[flint-1.1 E_agent_notes T1 s1 t6] call 6: translate   out=181 9.1s
+[flint-1.1 E_agent_notes T1 s1 t7] call 7: translate   out=62 4.9s
+[flint-1.1 E_agent_notes T1 s1 t8] call 8: ran         out=303 8.1s
+[flint-1.1 E_agent_notes T1 s1 t9] call 9: translate   out=37 2.7s
+[flint-1.1 E_agent_notes T1 s1 t10] call 10: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1 t10] call 11: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1 t10] call 12: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1 t10] call 13: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1 t10] call 14: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1 t10] call 15: translate   out=1410 31.1s
+[flint-1.1 E_agent_notes T1 s1] FINAL translate    ok=False calls=15 turns=11 end=final last_call_ok=False 641.6s
+[flint-1.1 E_agent_notes T1 s2 t1] call 1: ran         out=6227 132.1s
+[flint-1.1 E_agent_notes T1 s2 t2] call 2: translate   out=452 9.8s
+[flint-1.1 E_agent_notes T1 s2 t3] call 3: translate   out=1190 28.6s
+[flint-1.1 E_agent_notes T1 s2 t4] call 4: cc          out=1942 47.1s
+[flint-1.1 E_agent_notes T1 s2 t5] call 5: ran         out=309 16.8s
+[flint-1.1 E_agent_notes T1 s2 t6] call 6: ran         out=492 14.2s
+[flint-1.1 E_agent_notes T1 s2 t7] call 7: translate   out=98 5.5s
+[flint-1.1 E_agent_notes T1 s2 t8] call 8: translate   out=204 6.1s
+[flint-1.1 E_agent_notes T1 s2 t9] call 9: translate   out=172 6.0s
+[flint-1.1 E_agent_notes T1 s2 t10] call 10: translate   out=226 6.9s
+[flint-1.1 E_agent_notes T1 s2 t11] call 11: translate   out=396 10.3s
+[flint-1.1 E_agent_notes T1 s2 t12] call 12: translate   out=453 13.3s
+[flint-1.1 E_agent_notes T1 s2 t12] call 13: translate   out=453 13.3s
+[flint-1.1 E_agent_notes T1 s2 t12] call 14: translate   out=453 13.3s
+[flint-1.1 E_agent_notes T1 s2 t12] call 15: translate   out=453 13.3s
+[flint-1.1 E_agent_notes T1 s2 t13] nudge (stop)
+[flint-1.1 E_agent_notes T1 s2] FINAL translate    ok=False calls=15 turns=14 end=final last_call_ok=False 505.1s
+[flint-1.1 F_agent_spec T1 s1 t1] nudge (length)
+[flint-1.1 F_agent_spec T1 s1 t2] call 1: translate   out=119 3.3s
+[flint-1.1 F_agent_spec T1 s1 t3] call 2: translate   out=13304 316.3s
+[flint-1.1 F_agent_spec T1 s1 t4] call 3: translate   out=163 55.2s
+[flint-1.1 F_agent_spec T1 s1 t5] call 4: translate   out=3608 87.8s
+[flint-1.1 F_agent_spec T1 s1 t6] call 5: ran         out=1461 50.4s
+[flint-1.1 F_agent_spec T1 s1 t7] call 6: run_error   out=1038 32.5s
+[flint-1.1 F_agent_spec T1 s1 t8] call 7: ran         out=311 14.9s
+[flint-1.1 F_agent_spec T1 s1 t9] call 8: translate   out=5846 143.1s
+[flint-1.1 F_agent_spec T1 s1 t10] call 9: translate   out=6253 172.4s
+[flint-1.1 F_agent_spec T1 s1 t11] call 10: ran         out=432 36.9s
+[flint-1.1 F_agent_spec T1 s1 t12] call 11: ran         out=8003 196.2s
+[flint-1.1 F_agent_spec T1 s1] FINAL ok           ok=True calls=11 turns=13 end=final last_call_ok=True 2756.2s
+[flint-1.1 F_agent_spec T1 s2 t1] call 1: ran         out=17148 409.1s
+[flint-1.1 F_agent_spec T1 s2 t2] call 2: translate   out=348 9.1s
+[flint-1.1 F_agent_spec T1 s2 t3] call 3: translate   out=6289 148.2s
+[flint-1.1 F_agent_spec T1 s2 t4] call 4: translate   out=2451 81.6s
+[flint-1.1 F_agent_spec T1 s2 t5] call 5: translate   out=1566 47.9s
+[flint-1.1 F_agent_spec T1 s2 t6] call 6: translate   out=8959 219.8s
+[flint-1.1 F_agent_spec T1 s2 t7] call 7: translate   out=287 42.9s
+[flint-1.1 F_agent_spec T1 s2 t8] call 8: translate   out=9992 240.7s
+[flint-1.1 F_agent_spec T1 s2 t9] call 9: translate   out=1968 87.7s
+[flint-1.1 F_agent_spec T1 s2 t10] call 10: translate   out=2302 65.3s
+[flint-1.1 F_agent_spec T1 s2 t11] call 11: translate   out=1659 51.3s
+[flint-1.1 F_agent_spec T1 s2 t12] call 12: translate   out=1719 50.5s
+[flint-1.1 F_agent_spec T1 s2 t13] call 13: translate   out=1026 35.6s
+[flint-1.1 F_agent_spec T1 s2 t14] call 14: translate   out=220 14.7s
+[flint-1.1 F_agent_spec T1 s2 t15] call 15: translate   out=311 14.8s
+[flint-1.1 F_agent_spec T1 s2] FINAL translate    ok=False calls=15 turns=16 end=final last_call_ok=False 2011.2s
+

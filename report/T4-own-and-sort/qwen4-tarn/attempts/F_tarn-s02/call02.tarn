@@ -1,0 +1,10 @@
+ova
+kam mib random(restart); hep restart;
+  ova sul kam state;
+    zu restart ba ova state:=1; random:=1 eki ko ova state:=(25173*state+13849)%65536; random:=state eki
+  eki
+eki random;
+kam junk;
+junk:=random(jiv);
+emitn(1,junk)
+eki

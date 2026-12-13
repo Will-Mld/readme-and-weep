@@ -1,0 +1,3 @@
+begin
+  array col;
+end

@@ -1,0 +1,22 @@
+ova
+kam n, cnt, j;
+hep gos col[1:10], d1[1:20], d2[1:20];
+mib bt(r); kam r;
+zu r > n ba cnt := cnt + 1 ko ova kam k;
+zu r <= n ba ova
+tiv k := 1 nep 1 lum n ra
+zu !col[k] & !d1[r+k] & !d2[r-k+n] ba ova
+col[k] := d1[r+k] := d2[r-k+n] := jiv;
+bt(r+1);
+col[k] := d1[r+k] := d2[r-k+n] := kuz;
+eki;
+eki;
+eki
+;
+tiv n := 1 nep 1 lum 10 ra ova
+cnt := 0;
+tiv j := 1 nep 1 lum 10 ra col[j] := d1[j+n] := d2[2*n] := kuz;
+bt(1);
+emitn(1, n); emitn(1, cnt); emits(1, "\n")
+eki
+eki

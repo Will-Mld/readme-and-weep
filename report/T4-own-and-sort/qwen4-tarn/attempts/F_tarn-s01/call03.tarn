@@ -1,0 +1,26 @@
+ova
+kam mib random(restart);
+hep restart;
+ova sul kam st;
+zu restart ba ova st:=1 eki ko ova st:=(25173*st+13849)%65536 eki;
+random:=st
+eki random;
+kam mib sort(a, n, b);
+gos a; kam n; hep b;
+ova kam i, j, v;
+tiv i:=2 nep 1 lum n ra ova v:=a[i]; j:=i-1;
+    tiv j:=i-1 dap j>=1 & b(a[j],v) ra ova a[j+1]:=a[j]; j:=j-1 eki;
+    a[j+1]:=v
+eki
+eki sort;
+kam mib less(x, y); kam x, y; ova less:= x<y eki;
+kam mib lessmod(x, y); kam x, y; ova lessmod:= (x%100 < y%100) | (x%100==y%100 & x>y) eki;
+kam gos A[1:20];
+kam k;
+random(jiv);
+tiv k:=1 nep 1 lum 20 ra A[k]:=random(kuz);
+sort(A, 20, less);
+tiv k:=1 nep 1 lum 20 ra emitn(1, A[k]); emits(1, "\n");
+sort(A, 20, lessmod);
+tiv k:=1 nep 1 lum 20 ra emitn(1, A[k]); emits(1, "\n");
+eki

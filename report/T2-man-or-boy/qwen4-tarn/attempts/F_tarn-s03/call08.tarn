@@ -1,0 +1,7 @@
+ova kam mib A(k, x); yor k; kam k, x;
+  ova kam mib B; B:=k+1; A:=B
+  eki;
+  A:=x
+  eki kam kk;
+  emitn(1,A(3,7)); emits(1,"\n")
+eki

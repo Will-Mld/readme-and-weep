@@ -1,0 +1,85 @@
+===== pilot1_20261209_203249.log
+[qwen4:35b-a3b A_notes T1 s1 r0] translate    in=1325 out=21910 917.5s stop
+[qwen4:35b-a3b A_notes T1 s2 r0] no_code      in=1325 out=32768 1382.6s length
+[qwen4:35b-a3b A_notes T1 s3 r0] translate    in=1325 out=23561 997.6s stop
+[qwen4:35b-a3b C_spec_full T1 s1 r0] no_code      in=20544 out=32768 1482.0s length
+[qwen4:35b-a3b C_spec_full T1 s2 r0] ok           in=20544 out=30945 1359.8s stop
+[qwen4:35b-a3b C_spec_full T1 s3 r0] no_code      in=20544 out=32768 1446.8s length
+[qwen4:35b-a3b B_spec_noex T1 s1 r0] run_error    in=16577 out=31567 1631.0s stop
+[qwen4:35b-a3b B_spec_noex T1 s2 r0] translate    in=16577 out=32768 1406.8s length
+[qwen4:35b-a3b B_spec_noex T1 s3 r0] no_code      in=16577 out=32768 1430.8s length
+[qwen4:35b-a3b D_feedback T1 s1 r0] no_code      in=20544 out=32768 1345.8s length
+[qwen4:35b-a3b D_feedback T1 s1 r1] ok           in=20612 out=26908 1028.8s stop
+[qwen4:35b-a3b D_feedback T1 s2 r0] ok           in=20544 out=30945 1184.4s stop
+[qwen4:35b-a3b D_feedback T1 s3 r0] no_code      in=20544 out=32768 1366.5s length
+[qwen4:35b-a3b D_feedback T1 s3 r1] ok           in=20612 out=13058 584.6s stop
+
+===== agent1_20261211_131351.log
+[qwen4:35b-a3b E_agent_notes T1 s1 t1] call 1: translate   out=2705 122.7s
+[qwen4:35b-a3b E_agent_notes T1 s1 t2] call 2: translate   out=414 13.5s
+[qwen4:35b-a3b E_agent_notes T1 s1 t3] call 3: ran         out=758 29.8s
+[qwen4:35b-a3b E_agent_notes T1 s1 t4] call 4: translate   out=836 30.4s
+[qwen4:35b-a3b E_agent_notes T1 s1 t5] call 5: ran         out=600 24.8s
+[qwen4:35b-a3b E_agent_notes T1 s1] FINAL ok           ok=True calls=5 turns=6 end=final last_call_ok=True 253.7s
+[qwen4:35b-a3b E_agent_notes T1 s2 t1] call 1: ran         out=4455 160.3s
+[qwen4:35b-a3b E_agent_notes T1 s2] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 180.1s
+[qwen4:35b-a3b F_agent_spec T1 s1 t1] call 1: ran         out=2457 185.3s
+[qwen4:35b-a3b F_agent_spec T1 s1] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 207.5s
+[qwen4:35b-a3b F_agent_spec T1 s2 t1] call 1: ran         out=5469 208.6s
+[qwen4:35b-a3b F_agent_spec T1 s2] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 229.9s
+
+===== agent1_more_20261212_075121.log
+[qwen4:35b-a3b E_agent_notes T1 s3 t1] call 1: translate   out=6162 243.5s
+[qwen4:35b-a3b E_agent_notes T1 s3 t2] call 2: translate   out=255 10.2s
+[qwen4:35b-a3b E_agent_notes T1 s3 t3] call 3: ran         out=1555 64.6s
+[qwen4:35b-a3b E_agent_notes T1 s3 t3] call 4: translate   out=1555 64.6s
+[qwen4:35b-a3b E_agent_notes T1 s3 t4] call 5: ran         out=952 39.3s
+[qwen4:35b-a3b E_agent_notes T1 s3] FINAL ok           ok=True calls=5 turns=5 end=final last_call_ok=True 388.2s
+[qwen4:35b-a3b F_agent_spec T1 s3 t1] call 1: ran         out=6243 635.8s
+[qwen4:35b-a3b F_agent_spec T1 s3] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 660.3s
+[qwen4:35b-a3b E_agent_notes T1 s4 t1] call 1: translate   out=3100 172.2s
+[qwen4:35b-a3b E_agent_notes T1 s4 t2] call 2: ran         out=483 22.6s
+[qwen4:35b-a3b E_agent_notes T1 s4] FINAL ok           ok=True calls=2 turns=3 end=final last_call_ok=True 243.5s
+[qwen4:35b-a3b F_agent_spec T1 s4 t1] call 1: ran         out=8728 761.2s
+[qwen4:35b-a3b F_agent_spec T1 s4] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 794.0s
+[qwen4:35b-a3b E_agent_notes T1 s5 t1] call 1: ran         out=3047 169.3s
+[qwen4:35b-a3b E_agent_notes T1 s5] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 193.1s
+[qwen4:35b-a3b F_agent_spec T1 s5 t1] call 1: ran         out=10190 836.4s
+[qwen4:35b-a3b F_agent_spec T1 s5] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 866.9s
+[qwen4:35b-a3b E_agent_notes T1 s6 t1] call 1: ran         out=4374 232.3s
+[qwen4:35b-a3b E_agent_notes T1 s6] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 310.7s
+[qwen4:35b-a3b F_agent_spec T1 s6 t1] call 1: ran         out=6071 637.9s
+[qwen4:35b-a3b F_agent_spec T1 s6] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 670.8s
+[qwen4:35b-a3b E_agent_notes T1 s7 t1] call 1: ran         out=4361 228.3s
+[qwen4:35b-a3b E_agent_notes T1 s7] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 260.0s
+[qwen4:35b-a3b F_agent_spec T1 s7 t1] call 1: translate   out=6606 659.3s
+[qwen4:35b-a3b F_agent_spec T1 s7 t2] call 2: ran         out=493 25.2s
+[qwen4:35b-a3b F_agent_spec T1 s7] FINAL ok           ok=True calls=2 turns=3 end=final last_call_ok=True 740.0s
+[qwen4:35b-a3b E_agent_notes T1 s8 t1] call 1: ran         out=5515 271.7s
+[qwen4:35b-a3b E_agent_notes T1 s8] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 300.7s
+[qwen4:35b-a3b F_agent_spec T1 s8 t1] call 1: run_error   out=3653 530.2s
+[qwen4:35b-a3b F_agent_spec T1 s8 t2] call 2: ran         out=795 39.7s
+[qwen4:35b-a3b F_agent_spec T1 s8] FINAL ok           ok=True calls=2 turns=3 end=final last_call_ok=True 620.2s
+[qwen4:35b-a3b E_agent_notes T1 s9 t1] call 1: translate   out=6993 355.7s
+[qwen4:35b-a3b E_agent_notes T1 s9 t2] call 2: translate   out=706 32.4s
+[qwen4:35b-a3b E_agent_notes T1 s9 t3] call 3: run_error   out=846 58.2s
+[qwen4:35b-a3b E_agent_notes T1 s9 t4] call 4: ran         out=3863 199.1s
+[qwen4:35b-a3b E_agent_notes T1 s9] FINAL ok           ok=True calls=4 turns=5 end=final last_call_ok=True 752.4s
+[qwen4:35b-a3b F_agent_spec T1 s9 t1] call 1: ran         out=6827 686.1s
+[qwen4:35b-a3b F_agent_spec T1 s9 t2] call 2: ran         out=436 19.7s
+[qwen4:35b-a3b F_agent_spec T1 s9 t3] call 3: ran         out=584 38.5s
+[qwen4:35b-a3b F_agent_spec T1 s9] FINAL ok           ok=True calls=3 turns=4 end=final last_call_ok=True 789.8s
+[qwen4:35b-a3b E_agent_notes T1 s10 t1] call 1: run_error   out=12356 580.8s
+[qwen4:35b-a3b E_agent_notes T1 s10 t2] call 2: ran         out=1214 60.0s
+[qwen4:35b-a3b E_agent_notes T1 s10 t3] call 3: ran         out=1791 110.7s
+[qwen4:35b-a3b E_agent_notes T1 s10 t4] call 4: ran         out=3472 190.9s
+[qwen4:35b-a3b E_agent_notes T1 s10 t5] call 5: ran         out=920 110.7s
+[qwen4:35b-a3b E_agent_notes T1 s10 t6] call 6: ran         out=1020 85.0s
+[qwen4:35b-a3b E_agent_notes T1 s10 t7] call 7: run_error   out=2698 162.9s
+[qwen4:35b-a3b E_agent_notes T1 s10 t8] call 8: translate   out=2359 177.3s
+[qwen4:35b-a3b E_agent_notes T1 s10 t9] call 9: translate   out=604 102.7s
+[qwen4:35b-a3b E_agent_notes T1 s10 t10] call 10: ran         out=582 89.5s
+[qwen4:35b-a3b E_agent_notes T1 s10] FINAL ok           ok=True calls=10 turns=12 end=final last_call_ok=True 1839.7s
+[qwen4:35b-a3b F_agent_spec T1 s10 t1] call 1: ran         out=5312 595.0s
+[qwen4:35b-a3b F_agent_spec T1 s10] FINAL ok           ok=True calls=1 turns=2 end=final last_call_ok=True 623.1s
+

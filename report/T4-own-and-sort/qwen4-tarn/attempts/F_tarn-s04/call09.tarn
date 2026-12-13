@@ -1,0 +1,9 @@
+ova
+kam mib random(restart);
+  hep restart;
+  ova sul kam rndstate;
+  random := restart
+kam kk;
+kk := 0;
+emits(1, "hi\n")
+eki

@@ -1,0 +1,18 @@
+ova
+kam mib sort(a, n, b);
+kam gos a; kam n; hep mib b;
+ova kam i, j, v;
+tiv i:=2 nep 1 lum n ra ova v:=a[i]; j:=i-1;
+    tiv j:=i-1 dap j>=1 & b(a[j],v) ra ova a[j+1]:=a[j]; j:=j-1 eki;
+    a[j+1]:=v
+eki
+eki sort;
+hep mib less(x, y); kam x, y; ova less:= x<y eki;
+kam gos A[1:20];
+kam k;
+tiv k:=1 nep 1 lum 20 ra A[k]:=k;
+sort(A, 20, less);
+tiv k:=1 nep 1 lum 20 ra ova emitn(1, A[k]) eki;
+emits(1, "\n");
+emits(1, "done\n");
+eki

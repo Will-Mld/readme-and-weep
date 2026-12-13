@@ -1,0 +1,7 @@
+ova kam i, j, n;
+gos col[1:4];
+n:=4; i:=1; j:=1;
+top: zu j>n ba fes back;
+     j:=j
+back: emitn(1, i); i:=i-1
+eki

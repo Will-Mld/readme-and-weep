@@ -1,0 +1,13 @@
+ova
+kam a, b;
+dol x;
+a:=17; b:=5;
+emitn(1, a%b); emitn(1, a/b);
+a:=65535; b:=7;
+emitn(1, a%b);
+a:=1; b:=2; emitn(1, a%b);
+a:=3; b:=3; emitn(1, a%b);
+a:=100; b:=30; emitn(1, a%b);
+a:=30; b:=100; emitn(1, a%b);
+stop
+eki

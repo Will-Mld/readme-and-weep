@@ -1,0 +1,17 @@
+ova
+kam mib mod(a, b);
+kam a, b; ova mod:= a - b*(a%b) eki;
+kam mib random(restart);
+hep restart;
+ova sul kam st;
+zu restart ba ova st:=1 eki ko ova st:=mod(25173*st+13849, 65536) eki;
+random:=st
+eki random;
+kam k;
+random(jiv);
+tiv k:=1 nep 1 lum 10 ra ova emitn(1, random(kuz)) eki;
+emits(1, "\n");
+emitn(1, mod(17, 5));
+emitn(1, mod(-17, 5));
+emits(1, "done\n");
+eki

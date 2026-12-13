@@ -1,0 +1,5 @@
+ova kam mib A(k);
+kam k;
+ova kam mib B; B:=A(k);
+emitn(1, A(5)); emits(1, "\n")
+eki

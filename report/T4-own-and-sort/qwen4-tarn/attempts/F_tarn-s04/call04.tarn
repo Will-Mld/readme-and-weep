@@ -1,0 +1,7 @@
+ova
+hep mib f(p, q);
+  kam p, q;
+  f := p < q;
+kam kk;
+emits(1, f(1, 2) == jiv ? )
+eki

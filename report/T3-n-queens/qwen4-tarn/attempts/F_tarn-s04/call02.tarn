@@ -1,0 +1,23 @@
+ova kam gos cu[0:30], d1[0:40], d2[0:40], pos[1:11];
+kam N, row, c, count;
+N := 1
+LN:
+count := 0;
+**tiv** r := 1 **nep** 1 **lum** N **ra** pos[r] := 0;
+row := 1;
+L2: c := pos[row] + 1;
+L3: zu c <= N ba ova
+        zu cu[c] == kuz & d1[row+c] == kuz & d2[row-c+N] == kuz ba ova
+            pos[row] := c; cu[c] := jiv; d1[row+c] := jiv; d2[row-c+N] := jiv;
+            row := row + 1;
+            zu row <= N ba ova pos[row] := 0; fes L2 ki ko
+            count := count + 1; row := N; fes L3
+        ki ko
+        c := c + 1; fes L3
+    ki
+    cu[pos[row]] := kuz; d1[row+pos[row]] := kuz; d2[row-pos[row]+N] := kuz;
+    row := row - 1;
+    zu row > 0 ba fes L2 ki ko
+    emitn(1, N); emitn(1, count); emits(1, "\n");
+    N := N + 1;
+    zu N <= 10 ba fes LN

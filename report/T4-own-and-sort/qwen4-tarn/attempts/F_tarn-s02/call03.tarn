@@ -1,0 +1,10 @@
+ova
+kam mib rnd(restart); hep restart;
+  ova sul kam state;
+    zu restart ba ova state:=1; rnd:=1 eki ko ova state:=(25173*state+13849)%65536; rnd:=state eki
+  eki
+eki rnd;
+kam junk;
+junk:=rnd(jiv);
+emitn(1,junk)
+eki
