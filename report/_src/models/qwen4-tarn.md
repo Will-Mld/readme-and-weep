@@ -2,7 +2,7 @@
 report scrubbed of its history and every "ALGOL"). It tests whether the model learns from the text or recalls
 ALGOL.
 
-- **It recalls.** In 8 of 12 one-answer reasoning traces it identifies the language ("Tarn — an ALGOL 60 report
+- **It recalls.** In 7 of 12 one-answer reasoning traces it identifies the language ("Tarn — an ALGOL 60 report
   variant", "standard ALGOL 60 name substitution"), and it makes up a history for it.
 - **It writes Tarn, not ALGOL.** No ALGOL keyword leaked into its programs.
 - **The translation costs it.** One answer (C-Tarn): 0 of 12, with 10 replies out of budget (plain ALGOL: 3 of

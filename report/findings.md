@@ -101,7 +101,7 @@ qwen4 only, since it is the model that knows ALGOL.
 | With the tool (F) | 31/40 (T1 10, T2 4, T3 9, T4 8 of 10) | **6/16** (T1 2, T2 1, T3 2, T4 1 of 4) |
 
 - **It recognises the language anyway.**
-  - In 8 of 12 one-answer reasoning traces it names ALGOL: "Tarn — an ALGOL 60 report variant", "this is
+  - In 7 of 12 one-answer reasoning traces it names ALGOL: "Tarn — an ALGOL 60 report variant", "this is
     standard ALGOL 60 name substitution", "like ALGOL 60 own variables".
   - It also invents a history for Tarn: "the Norwegian/NELIACK ALGOL 60 report", "designed by C.A.R. Hoare?".
 - **It does not fall back on ALGOL words.** The programs it wrote contain no leaked ALGOL keywords. It writes

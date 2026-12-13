@@ -82,7 +82,7 @@ Click a cell for its programs, prompts, logs and reviews.
    - flint's n-queens "passes" print the famous counts from memory: 11 hard-coded programs.
    - So tasks need answers that can't be remembered, as T2's unusual start values ensure.
 6. **Renaming the keywords doesn't hide the language.**
-   - In Tarn, qwen4 says "Tarn -- an ALGOL 60 report variant" or similar in 8 of 12 reasoning traces: the structure gives it away.
+   - In Tarn, qwen4 says "Tarn -- an ALGOL 60 report variant" or similar in 7 of 12 reasoning traces: the structure gives it away.
    - It still has to translate every word. In one answer that costs it: 0 of 12 correct (3 of 12 in plain ALGOL), and 10 of 12 replies ran out of tokens.
    - With the tool it gets part of the way back: 6 of 16 correct, against 31 of 40 in plain ALGOL. Its failures are syntax: none of the 10 failed sessions ever printed the right numbers. The passes include man or boy, and a program for which the model found out by testing that `%` is integer division, not modulo.
 7. **Cost:** **96 hours** of laptop time ≈ **14 kWh** at 150W approx. **Fr. 3.99**/**EUR 4.31** at EUR 0.30/kWh ([details](report/cost.md)). Plus Claude (Opus 5.5 at xhigh effort) on a Pro subscription at USD 20/month, which helped build the setup, drove the runs and wrote most of these pages.
