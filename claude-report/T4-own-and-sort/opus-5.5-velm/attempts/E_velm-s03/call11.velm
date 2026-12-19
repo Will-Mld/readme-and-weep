@@ -1,0 +1,24 @@
+soru
+tek hup a[1:21]; tek k;
+tek dov random(restart); vok restart; cay restart;
+soru bix tek s; tek t;
+kiv restart dau s := 1 mez
+soru t := (25173 * s) + 13849; s := t - ((t % 65536) * 65536) nelo;
+random := s nelo;
+tek dov m(x); vok x; tek x; m := x - ((x % 100) * 100);
+cay dov less(x, y); vok x, y; tek x, y; less := x < y;
+cay dov cmp(x, y); vok x, y; tek x, y;
+soru tek p, q; p := m(x); q := m(y);
+cmp := (p < q) | ((p = q) & (x > y)) nelo;
+dov sort(a, n, before); vok n; tek hup a; tek n; cay dov before;
+soru tek i, j, t;
+rax i := 1 jeb 1 gom n pul
+rax j := i + 1 jeb 1 gom n + 1 pul
+kiv before(a[j], a[i]) dau soru t := a[i]; a[i] := a[j]; a[j] := t nelo
+nelo;
+dov show; soru tek i; rax i := 1 jeb 1 gom 21 pul soru skn(1, a[i]); sks(1, "\n") nelo nelo;
+k := random(lej);
+rax k := 1 jeb 1 gom 21 pul soru a[k] := random(pyx); skn(1, a[k]) nelo; sks(1, "\n\n");
+sort(a, 20, less); show;
+sort(a, 20, cmp); show
+nelo

@@ -1,0 +1,24 @@
+soru
+wob dov Summ (lo, hi, term, idx);
+  vok term, idx;
+  tek lo, hi, idx;
+  wob term;
+  soru wob s;
+    s:=0;
+    rax idx:=lo jeb 1 gom hi+1 pul s:=s+term;
+    Summ:=s
+  nelo;
+tek i, j, k, n;
+tek hup a[1:4,1:5], b[1:5,1:4];
+wob r1, r2, r3, r4;
+rax i:=1 jeb 1 gom 4 pul rax j:=1 jeb 1 gom 5 pul a[i,j]:=i+j;
+rax j:=1 jeb 1 gom 5 pul rax i:=1 jeb 1 gom 4 pul b[j,i]:=j-i;
+r1:=Summ(1,10,i*i,i);
+r2:=Summ(1,100,1/k,k);
+r3:=Summ(1,3,Summ(1,4,a[i,j]*b[j,i],j),i);
+r4:=Summ(1,50,1/(n*(n+1)),n);
+skr(1,r1); sks(1,"\n");
+skr(1,r2); sks(1,"\n");
+skr(1,r3); sks(1,"\n");
+skr(1,r4); sks(1,"\n")
+nelo

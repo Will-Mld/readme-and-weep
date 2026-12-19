@@ -1,0 +1,14 @@
+soru
+tek t;
+rax t := 1 jeb 1 gom 10 pul skn(1, t);
+sks(1,"\n");
+rax t := 5 jeb 1 gom 8 pul skn(1, t);
+sks(1,"\n");
+rax t := 1 jeb 2 gom 8 pul skn(1, t);
+sks(1,"\n");
+rax t := 1 jeb 3 gom 10 pul skn(1, t);
+sks(1,"\n");
+rax t := 5 jeb -1 gom 1 pul skn(1, t);
+sks(1,"\n");
+rax t := 5 jeb 1 gom 5 pul skn(1, t)
+nelo

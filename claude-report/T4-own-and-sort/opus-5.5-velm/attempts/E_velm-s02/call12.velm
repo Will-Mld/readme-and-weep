@@ -1,0 +1,29 @@
+soru
+  tek i;
+  tek hup a[1:20];
+
+  tek dov random(restart); vok restart; cay restart;
+  soru
+    bix tek state;
+    kiv restart dau state := 1
+    mez soru
+      tek t;
+      t := 25173 * state + 13849;
+      state := t - (t % 65536) * 65536
+    nelo;
+    random := state
+  nelo;
+
+  i := random(lej);
+  skn(1, i); sks(1, "\n");
+  rax i := 1 jeb 1 gom 20 pul a[i] := random(pyx);
+  rax i := 1 jeb 1 gom 20 pul
+  soru
+    skn(1, i); skn(1, a[i]); sks(1, "\n")
+  nelo;
+  skn(1, 39022); sks(1, "\n");
+  rax i := 1 jeb 1 gom 20 pul
+  soru
+    skn(1, i); sks(1, "\n")
+  nelo
+nelo

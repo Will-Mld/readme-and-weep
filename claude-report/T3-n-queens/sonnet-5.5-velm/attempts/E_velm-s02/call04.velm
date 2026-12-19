@@ -1,0 +1,5 @@
+soru
+  mez i;
+  i := 7/2;
+  skr(1, i)
+nelo

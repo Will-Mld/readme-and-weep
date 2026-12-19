@@ -1,0 +1,165 @@
+soru
+  tek n, inf, r, i, j, k, s, count;
+  tek hup g[1:11, 1:11], fw[1:11, 1:11], dist[1:11];
+
+  tek dov modulo(a, b); tek a, b;
+    modulo := a - ((a % b) * b);
+
+  tek dov rulea(u, v, w); tek u, v, w;
+    rulea := w;
+
+  tek dov ruleb(u, v, w); tek u, v, w;
+    ruleb := (w * w) + ((3 * u) + v);
+
+  dov outnum(x); tek x;
+  soru
+    skn(1, x);
+    sks(1, "\n")
+  nelo;
+
+  dov dijkstra(src, len, d); tek src; tek dov len; tek hup d;
+  soru
+    tek hup heap[1:201], key[1:201];
+    tek size, cur, kd, t, nd;
+
+    dov push(node, dk); tek node, dk;
+    soru
+      tek p, q;
+      size := size + 1;
+      p := size;
+    siftup:
+      kiv p > 1 dau
+      soru
+        q := p % 2;
+        kiv key[q] > dk dau
+        soru
+          heap[p] := heap[q];
+          key[p] := key[q];
+          p := q;
+          zaq siftup
+        nelo
+      nelo;
+      heap[p] := node;
+      key[p] := dk
+    nelo;
+
+    dov pop(node, dk); vok node, dk; tek node, dk;
+    soru
+      tek p, c, lastnode, lastkey;
+      node := heap[1];
+      dk := key[1];
+      lastnode := heap[size];
+      lastkey := key[size];
+      size := size - 1;
+      p := 1;
+    siftdown:
+      c := 2 * p;
+      kiv c <= size dau
+      soru
+        kiv c < size dau
+        soru
+          kiv key[c + 1] < key[c] dau c := c + 1
+        nelo;
+        kiv key[c] < lastkey dau
+        soru
+          heap[p] := heap[c];
+          key[p] := key[c];
+          p := c;
+          zaq siftdown
+        nelo
+      nelo;
+      heap[p] := lastnode;
+      key[p] := lastkey
+    nelo;
+
+    rax t := 1 jeb 1 gom n + 1 pul d[t] := inf;
+    d[src] := 0;
+    size := 0;
+    push(src, 0);
+  again:
+    kiv size > 0 dau
+    soru
+      pop(cur, kd);
+      kiv kd = d[cur] dau
+      soru
+        rax t := 1 jeb 1 gom n + 1 pul
+        soru
+          kiv g[cur, t] > 0 dau
+          soru
+            nd := kd + len(cur, t, g[cur, t]);
+            kiv nd < d[t] dau
+            soru
+              d[t] := nd;
+              push(t, nd)
+            nelo
+          nelo
+        nelo
+      nelo;
+      zaq again
+    nelo
+  nelo;
+
+  dov printdist(d); tek hup d;
+  soru
+    tek t;
+    rax t := 1 jeb 1 gom n + 1 pul
+    soru
+      kiv d[t] = inf dau outnum(-1) mez outnum(d[t])
+    nelo
+  nelo;
+
+  n := 10;
+  inf := 1000000000;
+
+  r := 2024;
+  rax i := 1 jeb 1 gom n + 1 pul
+    rax j := 1 jeb 1 gom n + 1 pul
+    soru
+      g[i, j] := 0;
+      kiv i != j dau
+      soru
+        r := modulo((75 * r) + 74, 65537);
+        kiv modulo(r, 5) < 2 dau g[i, j] := modulo(r, 17) + 1
+      nelo
+    nelo;
+
+  dijkstra(1, rulea, dist);
+  printdist(dist);
+  dijkstra(1, ruleb, dist);
+  printdist(dist);
+
+  rax i := 1 jeb 1 gom n + 1 pul
+    rax j := 1 jeb 1 gom n + 1 pul
+    soru
+      fw[i, j] := inf;
+      kiv g[i, j] > 0 dau fw[i, j] := ruleb(i, j, g[i, j]);
+      kiv i = j dau fw[i, j] := 0
+    nelo;
+
+  rax k := 1 jeb 1 gom n + 1 pul
+    rax i := 1 jeb 1 gom n + 1 pul
+      rax j := 1 jeb 1 gom n + 1 pul
+      soru
+        kiv (fw[i, k] < inf) & (fw[k, j] < inf) dau
+        soru
+          s := fw[i, k] + fw[k, j];
+          kiv s < fw[i, j] dau fw[i, j] := s
+        nelo
+      nelo;
+
+  count := 0;
+  rax i := 1 jeb 1 gom n + 1 pul
+  soru
+    s := 0;
+    rax j := 1 jeb 1 gom n + 1 pul
+    soru
+      kiv fw[i, j] < inf dau
+      soru
+        s := s + fw[i, j];
+        kiv i != j dau count := count + 1
+      nelo
+    nelo;
+    outnum(s)
+  nelo;
+  outnum(count)
+nelo

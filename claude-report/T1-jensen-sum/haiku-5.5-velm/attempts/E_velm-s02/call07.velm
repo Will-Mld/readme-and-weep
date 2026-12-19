@@ -1,0 +1,12 @@
+soru
+wob dov sumk(k, lo, hi, term);
+fen lo, hi;
+tek k, lo, hi;
+wob term;
+soru
+  wob s;
+  s := 0;
+  kiv k := lo mez 1 rax hi dau s := s + term;
+  sumk := s
+nelo;
+nelo

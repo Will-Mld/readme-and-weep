@@ -1,0 +1,7 @@
+soru
+lyn n;
+n := 1;
+zaq := 2;
+skn(1, zaq);
+sks(1, "\n");
+nelo

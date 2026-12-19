@@ -1,0 +1,16 @@
+soru
+  wob i, j;
+  wob dov f(k, x); vok k; wob k, x;
+  soru
+    k := k - 1; skn(1, k); skn(1, x); j := j + 1; skn(1, x); f := k + x
+  nelo;
+  wob dov g; soru j := j + 10; g := j nelo;
+  j := 1; i := 5;
+  skn(1, f(i, j)); skn(1, i); sks(1, "\n");
+  skn(1, f(i, g)); skn(1, i); sks(1, "\n");
+  g; skn(1, j); sks(1, "\n");
+  kiv i <= 0 dau skn(1, 111) mez skn(1, 222);
+  kiv i > 0 dau skn(1, 111) mez skn(1, 222);
+  rax i := 0 jeb 1 gom 3 pul skn(1, i);
+  skn(1, 10 - 3 - 2); skn(1, 2 + 3 * 4); skn(1, 7 % 2)
+nelo

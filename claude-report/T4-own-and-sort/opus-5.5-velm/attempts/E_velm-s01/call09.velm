@@ -1,0 +1,9 @@
+soru
+ wob i; wob hup a[1:4];
+ dov q(b); wob hup b; b[3] := 77;
+ q(a); skn(1, a[3]); sks(1, "\n");
+ rax i := 1 jeb 2 gom 8 pul skn(1, i); sks(1, "\n");
+ rax i := 1 jeb 2 gom 7 pul skn(1, i); sks(1, "\n");
+ rax i := 5 jeb -1 gom 1 pul skn(1, i); sks(1, "\n");
+ i := 3; rax i := i - 1 fub i > 0 pul skn(1, i)
+nelo

@@ -1,0 +1,3 @@
+[claude-sonnet-5-5 C_spec_full H4 s1] ok           ok=True tokens=2620 tool_calls=None 19.5s batch=hard-sonnet
+[claude-sonnet-5-5 C_spec_full H4 s2] ok           ok=True tokens=2344 tool_calls=None 15.1s batch=hard-sonnet
+[claude-sonnet-5-5 C_spec_full H4 s3] ok           ok=True tokens=2460 tool_calls=None 16.0s batch=hard-sonnet

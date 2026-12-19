@@ -1,0 +1,6 @@
+soru
+  tek a, b;
+  a := 0-7; b := 2;
+  skn(1, a % b); skn(1, 10-3-2); skn(1, 2*3+4);
+  rax a := 1 jeb 1 gom 4 pul skn(1, a)
+nelo

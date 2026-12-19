@@ -1,0 +1,8 @@
+soru
+cay b;
+wob i;
+b := 1 = 1;
+i := 0;
+kiv b dau i := 7;
+skn(1, i);
+nelo

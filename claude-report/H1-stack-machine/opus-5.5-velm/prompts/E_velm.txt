@@ -1,0 +1,111 @@
+Below are the notes for the Velm implementation that will compile your program (how the symbols are typed, and the available input/output procedures).
+
+<implementation-notes>
+# Velm translator: implementation notes
+
+The Velm translator translates a Velm program to C, which is then compiled and run. A program is a single plain ASCII text file. The program's standard output is what counts.
+
+## Language level
+
+The translator implements a 1976 revision of the report above: the report with an official supplement applied. Differences from the report that the translator enforces:
+
+- Every formal parameter of a procedure must be specified in the procedure heading's specification part.
+- Labels must be identifiers; unsigned integers cannot be used as labels.
+- The bounds of an own array (an array declared with `bix`) must be constants.
+- The source file must end with a newline character.
+
+## How the basic symbols are typed
+
+Basic symbols that are words (printed in bold in the report, e.g. **soru**) are typed as lowercase words: `soru`, `nelo`, `kiv`, `dau`, `mez`, `rax`, `pul`, `jeb`, `gom`, `fub`, `zaq`, `lyn`, `bix`, `tek`, `wob`, `cay`, `hup`, `ruz`, `dov`, `fen`, `gix`, `vok`, `lej`, `pyx`. A word is recognized as a basic symbol only if no letter or digit immediately precedes or follows it. These words cannot be used as identifiers.
+
+Letters are case-sensitive: `abc` and `ABC` are different identifiers. Spaces and line breaks are not significant, except inside strings.
+
+The other symbols of the report are typed as follows:
+
+| Report | Typed as |
+|---|---|
+| × | `*` |
+| ÷ | `%` |
+| ↑ | `^` (or `**`) |
+| ≤ | `<=` |
+| ≥ | `>=` |
+| ≠ | `!=` |
+| ≡ | `==` |
+| ⊃ | `->` |
+| ∨ | `\|` |
+| ∧ | `&` |
+| ¬ | `!` |
+| ₁₀ | `#` |
+| string quotes ‘ ’ | `"` and `"` |
+
+All other symbols (`+ - / < = > , . : ; := ( ) [ ]`) are typed as they appear in the report. Inside strings, C-style escape sequences are used: `\n` (new line), `\t` (tab), `\"` and `\\`.
+
+## Standard procedures
+
+Available without declaration: the standard functions of the report (`abs`, `sign`, `sqrt`, `sin`, `cos`, `arctan`, `ln`, `exp`, `entier`), plus `iabs` (absolute value of an integer).
+
+Input and output use channel numbers: channel 0 is standard input, channel 1 is standard output.
+
+- `skn(channel, i)`: writes the value of the integer expression i, followed by a space.
+- `skr(channel, x)`: writes the value of the real expression x (up to 12 significant digits), followed by a space.
+- `sks(channel, s)`: writes the string s (for a line break, write a string containing `\n`).
+- `skc(channel, s, i)`: writes the i-th character of the string s.
+- `sksep(channel)`: writes a space.
+- `lgn(channel, i)`, `lgr(channel, x)`: read a number from the channel and assign it to the variable i or x.
+- `lgc(channel, s, i)`: reads one character and assigns to i its position in the string s (0 if it does not occur in s).
+- `length(s)`: the number of characters in the string s.
+- `stop`: terminates the program.
+- `fault(s, x)`: writes the string s and the real value x to standard error and terminates the program.
+- `maxint`, `maxreal`, `minreal`, `epsilon`: the largest integer, the largest and smallest positive reals, and the machine epsilon.
+
+Integers are 32-bit; reals are double precision.
+
+</implementation-notes>
+
+Task:
+A small stack machine runs a program given as a list of 165 integers, numbered 0 to 164 (the "program"). The machine has:
+- a data memory M with cells M[0], M[1], ..., M[63], all initially 0;
+- a data stack, initially empty;
+- a return stack, initially empty;
+- a program counter pc, initially 0.
+
+One step of the machine does this: let w be the program word at position pc. Increase pc by 1. Let op be the integer part of w / 1000 and k = w - 1000*op (so w = 1000*op + k, 0 <= k <= 999). Then carry out the instruction number op as given below. The machine runs step after step until a HALT instruction has been carried out.
+
+In the table, "pop" means: take the top element off the data stack and use its value. For the instructions with two operands, first pop b, then pop a (so a lay below b). Operations are the ordinary operations of integer arithmetic; "x mod m" with m > 0 is the remainder of x on division by m, always in the range 0 to m-1; "integer quotient" is the exact quotient with the fractional part dropped (rounded toward zero).
+
+ 1 PUSH:  push k
+ 2 ADD:   pop b, pop a, push a + b
+ 3 SUB:   pop b, pop a, push a - b
+ 4 MUL:   pop b, pop a, push a * b
+ 5 DIV:   pop b, pop a, push the integer quotient of a and b
+ 6 MOD:   pop b, pop a, push a mod b
+ 7 DUP:   push a copy of the top element (the stack is otherwise unchanged)
+ 8 SWAP:  exchange the two top elements
+ 9 LOAD:  push M[k]
+10 STORE: pop x, set M[k] = x
+11 LOADX: pop a, push M[a]
+12 STOREX: pop v, pop a, set M[a] = v
+13 JMP:   set pc = k
+14 JZ:    pop x; if x = 0, set pc = k
+15 LT:    pop b, pop a, push 1 if a < b, otherwise push 0
+16 PRINT: pop x and print x on its own line
+17 CALL:  push the current pc on the return stack, then set pc = k
+18 RET:   pop a value from the return stack and set pc to it
+19 HALT:  stop the machine
+20 DOT:   pop n, pop b, pop a, push the sum of M[a+i] * M[b+i] for i = 0, 1, ..., n-1 (the sum is 0 when n = 0)
+21 FMA:   pop z, pop y, pop x, push (x*y + z) mod 10007
+22 REV:   pop n, pop a, then reverse the order of the cells M[a], M[a+1], ..., M[a+n-1] (the cell M[a] and the cell M[a+n-1] exchange their contents, and so on)
+23 MIX:   pop c, pop b, pop a, push 3a + 2b - 5c
+
+The program (position 0 first) is:
+1007, 10031, 1000, 10030, 9030, 1012, 15000, 14024, 9031, 1037, 4000, 1011, 2000, 1101, 6000, 10031, 9030, 9031, 12000, 9030, 1001, 2000, 10030, 13004, 1000, 10030, 9030, 1012, 15000, 14045, 9030, 1012, 2000, 9030, 11000, 1002, 4000, 9030, 3000, 12000, 9030, 1001, 2000, 10030, 13026, 1000, 1012, 1012, 20000, 16000, 1000, 1012, 22000, 1000, 1012, 1012, 20000, 16000, 1000, 11000, 1011, 11000, 17142, 16000, 1005, 11000, 1006, 11000, 4000, 1007, 11000, 1003, 2000, 17142, 16000, 1014, 17152, 16000, 1009, 17152, 16000, 1000, 10040, 1001, 10030, 9030, 1010, 15000, 14116, 1001, 10041, 9041, 9030, 1001, 2000, 15000, 14111, 9040, 9030, 9041, 4000, 9041, 2000, 1007, 21000, 10040, 9041, 1001, 2000, 10041, 13091, 9030, 1001, 2000, 10030, 13085, 9040, 16000, 9040, 9030, 1003, 11000, 23000, 16000, 9040, 1007, 5000, 16000, 1000, 9040, 3000, 1009, 5000, 16000, 1003, 1000, 1002, 3000, 9040, 23000, 16000, 19000, 7000, 14150, 7000, 10050, 6000, 9050, 8000, 13142, 3000, 18000, 7000, 14162, 7000, 7000, 1001, 3000, 17152, 8000, 21000, 18000, 1001, 2000, 18000
+
+The program is correct: it never pops an empty stack, never leaves the memory range, and no value ever exceeds 2*10^9 in absolute value.
+
+Print, each on its own line and in this order: every number printed by a PRINT instruction while the machine runs, in the order of printing; then the total number of steps carried out (counting the final HALT); then the final contents of M[0], M[1], ..., M[15]. Print only the numbers, no other text.
+
+Write a complete Velm program that solves the task and can be compiled by the implementation described above.
+
+You have a tool, compile_and_run, that translates, compiles and runs a Velm program on this implementation and shows you the result. You can call it up to 15 times, and you must test your program with it at least once before you give your final answer. You may also use it to try out small test programs, to find out how the language or this implementation behaves. The tool shows what your program prints; it does not tell you whether the output is correct.
+
+When you are done, reply without calling the tool, with your final program: the whole program in a single fenced code block that starts with ```velm and ends with ```.

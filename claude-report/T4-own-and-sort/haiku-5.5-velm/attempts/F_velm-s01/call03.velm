@@ -1,0 +1,13 @@
+soru
+tek dov f(restart); cay restart;
+soru bix tek state; tek t;
+  kiv restart dau soru state:=1; f:=1 nelo
+  mez soru t:=25173*state+13849; f:=t nelo
+nelo;
+tek r, u, w;
+r:=f(lej); skn(1,r); sks(1,"\n");
+u:=f(pyx); skn(1,u); sks(1,"\n");
+w:=f(pyx); skn(1,w); sks(1,"\n");
+u:=39022; w:=u%65536; skn(1,w); sks(1,"\n");
+w:=u-(u%65536)*65536; skn(1,w); sks(1,"\n")
+nelo

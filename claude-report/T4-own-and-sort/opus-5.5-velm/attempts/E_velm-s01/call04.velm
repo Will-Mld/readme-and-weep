@@ -1,0 +1,7 @@
+soru wob i; cay b; wob hup a[1:3];
+ b := 7 > 3;
+ kiv b dau skn(1, 1) mez skn(1, 0);
+ rax i := 1 jeb 1 gom 3 pul a[i] := i*i;
+ rax i := 1 jeb 1 gom 3 pul skn(1, a[i]);
+ skn(1, 17 % 5); skn(1, (-17) % 5); skn(1, 10-3-2); skn(1, 2+3*4); skn(1, 100 % 5 * 2)
+nelo

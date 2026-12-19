@@ -1,0 +1,32 @@
+begin
+  integer n, count;
+  Boolean array col[1:10], d1[2:20], d2[-9:9];
+  integer i;
+
+  procedure place(r); value r; integer r;
+  begin
+    integer c;
+    if r > n then count := count + 1
+    else begin
+      for c := 1 step 1 until n do
+        if !col[c] & !d1[r+c] & !d2[r-c] then
+        begin
+          col[c] := d1[r+c] := d2[r-c] := true;
+          place(r+1);
+          col[c] := d1[r+c] := d2[r-c] := false
+        end
+    end
+  end;
+
+  for i := 1 step 1 until 10 do col[i] := false;
+  for i := 2 step 1 until 20 do d1[i] := false;
+  for i := -9 step 1 until 9 do d2[i] := false;
+  for n := 1 step 1 until 10 do
+  begin
+    count := 0;
+    place(1);
+    outinteger(1, n);
+    outinteger(1, count);
+    outstring(1, "\n")
+  end
+end

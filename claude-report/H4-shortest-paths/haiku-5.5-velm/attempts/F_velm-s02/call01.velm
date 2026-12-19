@@ -1,0 +1,101 @@
+soru
+tek hup hk[1:300], hv[1:300];
+tek hn, topk, topv, a, i, j, k, u, v, idx, r, x, y, s, t, cnt, ssum;
+tek hup W[1:11,1:11], FD[1:11,1:11];
+tek hup dd[1:11], vis[1:11];
+tek hup rv[0:91];
+
+dov hpush(kk, vv); tek kk, vv;
+soru tek i, pa, tk, tv;
+hn:=hn+1; i:=hn; hk[i]:=kk; hv[i]:=vv;
+up: kiv i>1 dau soru
+    pa:=i%2;
+    kiv hk[pa]>hk[i] dau soru
+        tk:=hk[pa]; hk[pa]:=hk[i]; hk[i]:=tk;
+        tv:=hv[pa]; hv[pa]:=hv[i]; hv[i]:=tv;
+        i:=pa; zaq up
+    nelo
+nelo
+nelo;
+
+dov hpop;
+soru tek i, c, tk, tv;
+topk:=hk[1]; topv:=hv[1];
+hk[1]:=hk[hn]; hv[1]:=hv[hn]; hn:=hn-1;
+i:=1;
+dn: c:=2*i;
+kiv c>hn dau zaq fin;
+kiv c<hn dau soru kiv hk[c+1]<hk[c] dau c:=c+1 nelo;
+kiv hk[c]<hk[i] dau soru
+    tk:=hk[c]; hk[c]:=hk[i]; hk[i]:=tk;
+    tv:=hv[c]; hv[c]:=hv[i]; hv[i]:=tv;
+    i:=c; zaq dn
+nelo;
+fin:
+nelo;
+
+tek dov lenA(p, q); tek p, q;
+lenA:=W[p,q];
+
+tek dov lenB(p, q); tek p, q;
+lenB:=(W[p,q]*W[p,q])+(3*p)+q;
+
+dov dijk(src, lenf); tek src; dov lenf;
+soru tek i, x, d, y, nd;
+rax i:=1 jeb 1 gom 11 pul soru dd[i]:=1000000; vis[i]:=0 nelo;
+dd[src]:=0; hn:=0; hpush(0, src);
+dl: kiv hn=0 dau zaq dend;
+hpop;
+x:=topv; d:=topk;
+kiv vis[x]=0 dau soru
+    vis[x]:=1;
+    rax y:=1 jeb 1 gom 11 pul kiv W[x,y]>0 dau soru
+        nd:=d+lenf(x,y);
+        kiv nd<dd[y] dau soru dd[y]:=nd; hpush(nd,y) nelo
+    nelo
+nelo;
+zaq dl;
+dend:
+nelo;
+
+rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul W[i,j]:=0;
+rv[0]:=2024;
+rax idx:=1 jeb 1 gom 91 pul soru
+    a:=(75*rv[idx-1])+74;
+    rv[idx]:=a-(65537*(a%65537))
+nelo;
+
+idx:=0;
+rax u:=1 jeb 1 gom 11 pul rax v:=1 jeb 1 gom 11 pul
+    kiv u!=v dau soru
+        idx:=idx+1; r:=rv[idx];
+        kiv (r-(5*(r%5)))<=1 dau W[u,v]:=(r-(17*(r%17)))+1
+    nelo;
+
+dijk(1, lenA);
+rax i:=1 jeb 1 gom 11 pul kiv dd[i]=1000000 dau skn(1,-1) mez skn(1,dd[i]);
+sks(1,"\n");
+
+dijk(1, lenB);
+rax i:=1 jeb 1 gom 11 pul kiv dd[i]=1000000 dau skn(1,-1) mez skn(1,dd[i]);
+sks(1,"\n");
+
+rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul
+    kiv i=j dau FD[i,j]:=0 mez kiv W[i,j]>0 dau FD[i,j]:=(W[i,j]*W[i,j])+(3*i)+j mez FD[i,j]:=1000000;
+
+rax k:=1 jeb 1 gom 11 pul rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul
+    kiv ((FD[i,k]+FD[k,j])<FD[i,j]) dau FD[i,j]:=FD[i,k]+FD[k,j];
+
+rax s:=1 jeb 1 gom 11 pul soru
+    ssum:=0;
+    rax t:=1 jeb 1 gom 11 pul kiv FD[s,t]<1000000 dau ssum:=ssum+FD[s,t];
+    skn(1,ssum)
+nelo;
+sks(1,"\n");
+
+cnt:=0;
+rax s:=1 jeb 1 gom 11 pul rax t:=1 jeb 1 gom 11 pul
+    kiv FD[s,t]<1000000 dau cnt:=cnt+1;
+skn(1,cnt-10);
+sks(1,"\n")
+nelo

@@ -1,0 +1,29 @@
+soru
+ tek n, count, k;
+ cay yes, no;
+ cay hup a[0:13], b[0:25], c[-12:13];
+ dov place(r); vok r; tek r;
+ soru
+  tek j;
+  kiv r = n + 1 dau count := count + 1
+  mez rax j := 1 jeb 1 gom n + 1 pul
+   kiv j <= n & a[j] & b[r+j] & c[r-j] dau
+   soru
+    a[j] := b[r+j] := c[r-j] := no;
+    place(r+1);
+    a[j] := b[r+j] := c[r-j] := yes
+   nelo
+ nelo;
+ yes := 1 = 1;
+ no := 1 = 2;
+ rax k := 0 jeb 1 gom 12 pul a[k] := yes;
+ rax k := 0 jeb 1 gom 24 pul b[k] := yes;
+ rax k := -12 jeb 1 gom 12 pul c[k] := yes;
+ rax n := 1 jeb 1 gom 11 pul
+ kiv n <= 10 dau
+ soru
+  count := 0;
+  place(1);
+  skn(1, n); skn(1, count); sks(1, "\n")
+ nelo
+nelo

@@ -1,0 +1,12 @@
+lej
+  wob n;
+  wob dov f(x); wob x;
+  lej n := n + 1; f := x + x pyx;
+  wob dov g; lej n := n + 10; g := n pyx;
+  wob dov h(x); vok x; wob x;
+  lej x := x - 1; h := x pyx;
+  n := 0;
+  skn(1, f(g)); skn(1, n); skn(1, h(n)); skn(1, n);
+  skn(1, 10 - 3 - 2); skn(1, 2 + 3 * 4);
+  dau 1 <= 0 mez sks(1, "T") rax sks(1, "F")
+pyx

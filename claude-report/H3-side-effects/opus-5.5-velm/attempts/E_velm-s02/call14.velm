@@ -1,0 +1,101 @@
+soru
+tek c, i, j, k, m, v, t;
+tek hup w[1:9];
+
+tek dov mod(a, b); tek a, b;
+soru
+  tek r;
+  r := a - ((a % b) * b);
+  kiv r < 0 dau r := r + b;
+  mod := r
+nelo;
+
+tek dov F(x); tek x;
+soru
+  c := c + 1;
+  F := (x * c) + 3
+nelo;
+
+tek dov S(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+soru
+  tek total;
+  total := 0;
+  d := lo;
+  rax total := total fub d <= hi pul
+  soru
+    total := total + e;
+    d := d + 1
+  nelo;
+  S := total
+nelo;
+
+tek dov Mx(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+soru
+  tek best, val;
+  d := lo;
+  best := e;
+  d := d + 1;
+  rax best := best fub d <= hi pul
+  soru
+    val := e;
+    kiv val > best dau best := val;
+    d := d + 1
+  nelo;
+  Mx := best
+nelo;
+
+tek dov It(d, init, n, e); vok d, e; tek d, init, n, e;
+soru
+  tek q;
+  d := init;
+  q := 0;
+  rax q := q + 1 fub q <= n pul d := e;
+  It := d
+nelo;
+
+tek dov Inc(x, s); vok x; tek x, s;
+soru
+  x := x + s;
+  Inc := x
+nelo;
+
+tek dov Rc(n, x); vok x; tek n, x;
+soru
+  kiv n = 0 dau Rc := x + x
+  mez Rc := Rc(n - 1, (3 * x) - n)
+nelo;
+
+dov Swap(x, y); vok x, y; tek x, y;
+soru
+  tek h;
+  h := x;
+  x := y;
+  y := h
+nelo;
+
+dov out(n); tek n;
+soru
+  skn(1, n);
+  sks(1, "\n")
+nelo;
+
+c := 0; i := 0; j := 0; k := 0; m := 0; v := 0;
+t := 0;
+rax t := t + 1 fub t <= 8 pul
+  w[t] := mod(((5 * (t * t)) + (3 * t)) + 2, 11);
+
+out(S(i, 1, 6, F(i) + (w[i] * i))); out(c);
+out(S(i, 1, 4, S(j, i, 5, (F(j - i) * 2) - j))); out(c);
+out(It(v, 3, 6, mod(((7 * v) - F(v)) + (3 * v), 10007))); out(c);
+out(Mx(k, 1, 7, S(i, 1, k, (F(i) * k) - w[i]))); out(c);
+out(Rc(5, F(2))); out(c);
+out(Rc(4, S(i, 1, 3, F(i) + i))); out(c);
+m := 10;
+out(S(i, 1, 5, (3 * i) + (Inc(m, i) * 2))); out(m);
+i := 3;
+Swap(i, w[i]);
+out(i);
+t := 0;
+rax t := t + 1 fub t <= 8 pul out(w[t]);
+out(c)
+nelo

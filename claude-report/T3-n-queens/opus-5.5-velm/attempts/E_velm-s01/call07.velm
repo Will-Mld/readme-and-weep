@@ -1,0 +1,4 @@
+soru
+ tek i; i := 7/2; skr(1, i);
+ i := 3; skr(1,i/2)
+nelo

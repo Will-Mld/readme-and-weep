@@ -1,0 +1,32 @@
+soru
+wob n, count;
+dov place(r, q, pw); wob r, q, pw;
+soru
+wob c, k, t, dig, bad, nq, np;
+ if r > n then count := count + 1 else
+ for c := 0 step 1 until n-1 do
+ soru
+  bad := 0;
+  t := q;
+  for k := 1 step 1 until r-1 do
+  soru
+   dig := t - (t % 10) * 10;
+   t := t % 10;
+   if dig = c | iabs(dig - c) = r - k then bad := 1
+  nelo;
+  if bad = 0 then
+  soru
+   nq := q + c * pw;
+   np := pw * 10;
+   place(r + 1, nq, np)
+  nelo
+ nelo
+nelo;
+for n := 1 step 1 until 10 do
+soru
+ count := 0;
+ place(1, 0, 1);
+ skn(1, n);
+ skn(1, count);
+ sks(1, "\n")
+nelo

@@ -1,0 +1,5 @@
+soru
+ cay b; b := 1 < 2; kiv b dau sks(1,"T") mez sks(1,"F");
+ b := lej; kiv b dau sks(1,"T") mez sks(1,"F");
+ b := pyx; kiv b dau sks(1,"T") mez sks(1,"F")
+nelo

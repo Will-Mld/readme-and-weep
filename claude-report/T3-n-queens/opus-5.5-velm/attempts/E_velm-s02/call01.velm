@@ -1,0 +1,9 @@
+zaq
+  wob i;
+  mez i := 1 pul 1 jeb 3 rax
+  zaq
+    nelo i = 2 kiv sks(1, "two") dau skn(1, i);
+    sks(1, "\n")
+  lyn;
+  skn(1, 7 % 2); skn(1, 2 + 3 * 4); skn(1, 10 - 3 - 2); skn(1, 2 ^ 3)
+lyn

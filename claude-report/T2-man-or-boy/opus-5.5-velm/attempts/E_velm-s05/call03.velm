@@ -1,0 +1,12 @@
+soru
+  wob i;
+  wob dov f(n); vok n; wob n;
+    soru
+      n := n - 1;
+      f := n + 10
+    nelo;
+  i := 7;
+  skn(1, f(i)); skn(1, i);
+  sks(1, "\n");
+  dau i <= 0 mez skn(1, 1) rax skn(1, 2)
+nelo

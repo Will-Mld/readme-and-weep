@@ -1,0 +1,18 @@
+soru
+ tek x, n, j; tek hup a[0:5];
+ tek dov mod(x, m); tek x, m;
+ soru
+   tek r, q;
+   q := m; r := x;
+   r := r - ((r % q) * q);
+   kiv r < 0 dau r := r + q;
+   mod := r
+ nelo;
+ skn(1, mod(-7, 3)); skn(1, mod(7, 3)); skn(1, mod(-6, 3));
+ skn(1, mod(100, 10007)); skn(1, (-8) % 3); skn(1, 8 % 3); skn(1, 11 % 4);
+ rax x := 0 jeb 1 gom 5 pul a[x] := 10 * x;
+ rax x := 0 jeb 1 gom 5 pul skn(1, a[x]);
+ x := 3; n := -x; skn(1, n); skn(1, iabs(n)); skn(1, sign(n) * sign(x));
+ kiv 3 < 3 dau sks(1, "BAD"); kiv 2 < 3 dau sks(1, "ok"); kiv 3 < 2 dau sks(1, "BAD");
+ kiv 3 = 3 dau sks(1, "ok"); kiv (-6) < 0 dau sks(1, "ok")
+nelo

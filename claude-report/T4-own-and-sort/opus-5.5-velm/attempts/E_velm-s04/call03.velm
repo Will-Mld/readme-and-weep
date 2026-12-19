@@ -1,0 +1,4 @@
+soru
+kiv 1<2 dau sks(1, "then\n") mez sks(1,"else\n");
+kiv 1>2 dau sks(1, "then\n") mez sks(1,"else\n")
+nelo

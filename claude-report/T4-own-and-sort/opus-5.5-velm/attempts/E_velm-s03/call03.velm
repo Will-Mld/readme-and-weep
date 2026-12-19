@@ -1,0 +1,4 @@
+soru wob i;
+rax i := 1 pul 1 jeb 3 fub kiv i < 2 dau sks(1, "lt\n") mez sks(1, "ge\n");
+skn(1, i)
+nelo

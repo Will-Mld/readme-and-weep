@@ -1,0 +1,2 @@
+soru tek a; wob b; a := 7/2; b := 7/2; skr(1,a); skr(1,b);
+rax a := 1 pul 1 jeb 5 fub skr(1,a); skr(1,7%2); skr(1,0-7%2); skr(1,2^3); skr(1,2+3*4); skr(1,10-3-2) nelo

@@ -1,0 +1,18 @@
+soru
+tek hup a[0:5]; tek i, j, m;
+cay t;
+i := -7; m := 3;
+j := i % m; skn(1, j);
+j := i - ((i % m) * m); skn(1, j);
+i := 7; m := -2; j := i % m; skn(1, j);
+i := -9; m := -2; j := i % m; skn(1, j);
+i := -8; m := 3; j := i % m; skn(1, j);
+i := 0; kiv i = 0 dau sks(1, "z") mez sks(1, "n");
+i := 3; kiv i < 3 dau sks(1, "bad") mez sks(1, "ok");
+kiv i != 3 dau sks(1, "bad") mez sks(1, "ok");
+t := lej; kiv t dau sks(1, "T") mez sks(1, "F");
+t := pyx; kiv t dau sks(1, "T") mez sks(1, "F");
+i := 70000; j := i * 20000; skn(1, j);
+i := 1999999999; j := i % 10; skn(1, j);
+i := 5; j := i - 3; skn(1, j); j := i + 3; skn(1, j)
+nelo

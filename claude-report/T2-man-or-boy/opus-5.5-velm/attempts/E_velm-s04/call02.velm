@@ -1,0 +1,5 @@
+soru
+  wob i;
+  i := 7;
+  skn(1, i)
+nelo

@@ -1,0 +1,9 @@
+soru
+  tek n, i;
+  tek dov g; soru n := n + 10; g := n nelo;
+  tek dov f(a, b); vok a, b; tek a, b; f := a + 2 * b;
+  tek dov h(x); tek x; soru x := x - 1; h := x nelo;
+  n := 0; skn(1, f(g, g)); skn(1, n);
+  skn(1, h(n)); skn(1, n);
+  skn(1, 10 - 3 - 2)
+nelo

@@ -1,0 +1,11 @@
+soru
+wob n, count, i;
+hup q[1:10];
+lyn try(row);
+wob row;
+soru
+  q[row] := 1
+nelo;
+try(1);
+sks(1, "ok\n")
+nelo

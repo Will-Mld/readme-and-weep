@@ -1,0 +1,10 @@
+soru
+tek ruz a[1:3];
+cay fen lt(x, y);
+tek x, y;
+lt := x < y;
+a[1] := 3;
+a[2] := 1;
+a[3] := 2;
+sks(1, "ok\n");
+nelo

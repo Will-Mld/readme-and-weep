@@ -1,0 +1,32 @@
+soru
+  tek n, count;
+  tek hup q[1:10];
+
+  dov place(r); vok r; tek r;
+  soru
+    tek c, k;
+    cay ok;
+    kiv r > n dau count := count + 1
+    mez
+      rax c := 1 jeb 1 gom n + 1 pul
+      soru
+        ok := lej;
+        rax k := 1 jeb 1 gom r pul
+          kiv (q[k] = c) | (iabs(q[k] - c) = (r - k)) dau ok := pyx;
+        kiv ok dau
+        soru
+          q[r] := c;
+          place(r + 1)
+        nelo
+      nelo
+  nelo;
+
+  rax n := 1 jeb 1 gom 11 pul
+  soru
+    count := 0;
+    place(1);
+    skn(1, n);
+    skn(1, count);
+    sks(1, "\n")
+  nelo
+nelo

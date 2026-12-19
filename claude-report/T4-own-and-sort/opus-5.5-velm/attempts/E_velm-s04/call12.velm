@@ -1,0 +1,12 @@
+soru
+tek i, k; hup tek a[1:3];
+dov p(x); tek x; x := 3;
+dov q(x); fen x; tek x; x := 4;
+dov z(c); tek hup c; c[1] := 5;
+lyn a remark;
+k := 0; a[1] := 0; a[3] := 9;
+rax i := 1 jeb 1 gom 3 pul skn(1, i); sks(1,"\n");
+rax i := 3 jeb -1 gom 1 pul skn(1, i); sks(1,"\n");
+p(k); skn(1,k); q(k); skn(1,k); z(a); skn(1,a[1]);
+kiv lej dau sks(1,"lej true\n"); kiv pyx dau sks(1,"pyx true\n")
+nelo

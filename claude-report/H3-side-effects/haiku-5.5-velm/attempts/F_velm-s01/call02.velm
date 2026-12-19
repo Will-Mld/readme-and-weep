@@ -1,0 +1,58 @@
+soru
+tek c, i, j, k, m, v;
+tek hup w[1:9];
+tek dov F(x); tek x;
+  soru c:=c+1; F:=x*c+3 nelo;
+tek dov S(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+  soru tek total;
+    total:=0;
+    rax d:=lo jeb 1 gom hi+1 pul total:=total+e;
+    S:=total
+  nelo;
+tek dov Mx(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+  soru tek best, val;
+    best:=-1000000000;
+    rax d:=lo jeb 1 gom hi+1 pul soru val:=e; kiv val>best dau best:=val nelo;
+    Mx:=best
+  nelo;
+tek dov Md(x); tek x;
+  soru tek y;
+    y:=x+10007*100;
+    Md:=y-10007*(y%10007)
+  nelo;
+tek dov It(d, init, n, e); vok d, e; tek d, init, n, e;
+  soru tek q;
+    d:=init;
+    rax q:=1 jeb 1 gom n+1 pul d:=e;
+    It:=d
+  nelo;
+tek dov Inc(x, s); vok x; tek x, s;
+  soru x:=x+s; Inc:=x nelo;
+tek dov Rc(n, x); vok x; tek n, x;
+  kiv n=0 dau Rc:=x+x mez Rc:=Rc(n-1, 3*x-n);
+dov Swap(x, y); vok x, y; tek x, y;
+  soru tek t; t:=x; x:=y; y:=t nelo;
+  w[1]:=10; w[2]:=6; w[3]:=1; w[4]:=6; w[5]:=10; w[6]:=2; w[7]:=4; w[8]:=5;
+  c:=0; i:=0; j:=0; k:=0; m:=0; v:=0;
+  skn(1, S(i,1,6,F(i)+w[i]*i)); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, S(i,1,4,S(j,i,5,F(j-i)*2-j))); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, It(v,3,6,Md(7*v-F(v)+3*v))); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, Mx(k,1,7,S(i,1,k,F(i)*k-w[i]))); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, Rc(5,F(2))); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, Rc(4,S(i,1,3,F(i)+i))); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  m:=10;
+  skn(1, S(i,1,5,3*i+Inc(m,i)*2)); sks(1,"\n");
+  skn(1, m); sks(1,"\n");
+  i:=3;
+  Swap(i, w[i]);
+  skn(1, i); sks(1,"\n");
+  skn(1, w[1]); skn(1, w[2]); skn(1, w[3]); skn(1, w[4]);
+  skn(1, w[5]); skn(1, w[6]); skn(1, w[7]); skn(1, w[8]); sks(1,"\n");
+  skn(1, c); sks(1,"\n")
+nelo

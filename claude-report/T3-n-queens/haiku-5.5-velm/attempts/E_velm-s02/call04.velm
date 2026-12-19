@@ -1,0 +1,5 @@
+soru
+ruz i := 4 do
+skn(1, i);
+sks(1, "\n")
+nelo

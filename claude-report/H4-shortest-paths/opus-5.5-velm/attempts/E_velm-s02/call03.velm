@@ -1,0 +1,5 @@
+soru
+  wob i;
+  i := 7;
+  skn(1, i); skn(1, 7%2); skn(1, -7%2); skn(1, 10-3-2); skn(1, 2+3*4); skr(1, 7/2); skn(1,2^3)
+nelo

@@ -1,0 +1,6 @@
+[claude-haiku-5-5 A_notes T2 s1] ok           ok=True tokens=2805 tool_calls=None 18.7s batch=haiku
+[claude-haiku-5-5 A_notes T2 s2] ok           ok=True tokens=2065 tool_calls=None 11.0s batch=haiku
+[claude-haiku-5-5 A_notes T2 s3] ok           ok=True tokens=2993 tool_calls=None 16.3s batch=haiku
+[claude-haiku-5-5 C_spec_full T2 s1] ok           ok=True tokens=5114 tool_calls=None 27.7s batch=haiku
+[claude-haiku-5-5 C_spec_full T2 s2] ok           ok=True tokens=4104 tool_calls=None 20.4s batch=haiku
+[claude-haiku-5-5 C_spec_full T2 s3] ok           ok=True tokens=3536 tool_calls=None 19.0s batch=haiku

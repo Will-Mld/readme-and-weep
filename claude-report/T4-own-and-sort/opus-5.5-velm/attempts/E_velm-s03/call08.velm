@@ -1,0 +1,8 @@
+soru tek i; wob x; tek hup a[1:3];
+x := 7/2; skr(1, x); i := 7/2; skn(1,i); skr(1,7/2); i := 7; skn(1, i%2); sks(1,"\n");
+rax i := 5 jeb -1 gom 1 pul skn(1, i); sks(1,"\n");
+rax i := 3 jeb 1 gom 3 pul skn(1, i); sks(1,"\n");
+i := 1; rax i := i fub i < 5 pul soru skn(1, i); i := i+1; kiv i > 8 dau stop nelo; sks(1,"after\n");
+skn(1, 25173 * 65535); skn(1, 25173*30000+13849); skn(1, 8-2+1); skn(1, 2*3+4); skn(1, 2*3-4);skn(1,(2*3)-4);
+skn(1, 20 - 2*3 - 1)
+nelo

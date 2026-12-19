@@ -1,0 +1,13 @@
+soru
+ tek x; tek hup a[0:3];
+ tek ruz f(y); fen y; tek y; f := y * 2;
+ rax x := 0 jeb 1 gom 3 pul a[x] := x * x;
+ rax x := 0 jeb 1 gom 3 pul skn(1, a[x]);
+ skn(1, f(4));
+ x := 5;
+ rax x := x - 1 fub x > 0 pul skn(1, x);
+ skn(1, (-7) % 2); skn(1, 7 % 2); skn(1, 2 - 3 - 4); skn(1, 2 + 3 * 4);
+ zaq L;
+ sks(1, "skipped");
+L: sks(1, "end\n")
+nelo

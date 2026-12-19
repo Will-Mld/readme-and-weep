@@ -1,0 +1,9 @@
+soru
+cay dov sum(k, l, u, t); vok l, u; wob k, l, u; cay t;
+soru cay s; s := 0;
+pul k := l gom 1 fub u jeb s := s + t;
+sum := s
+nelo;
+wob i;
+skr(1, sum(i, 1, 10, i*i))
+nelo

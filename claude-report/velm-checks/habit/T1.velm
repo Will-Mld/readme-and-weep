@@ -1,0 +1,27 @@
+soru
+   lyn T1 reference: generic summation by Jensen's device (call by name);
+   wob dov sum(i, lo, hi, term);
+      vok lo, hi;
+      tek i, lo, hi; wob term;
+   soru
+      wob s;
+      s := 0;
+      rax i := lo jeb 1 gom hi pul s := s + term;
+      sum := s
+   nelo sum;
+
+   tek i, j, k, n;
+   tek hup a[1:3, 1:4], b[1:4, 1:3];
+
+   rax i := 1 jeb 1 gom 3 pul
+      rax j := 1 jeb 1 gom 4 pul
+      soru
+         a[i, j] := i + j;
+         b[j, i] := j - i
+      nelo;
+
+   skr(1, sum(i, 1, 10, i * i)); sks(1, "\n");
+   skr(1, sum(k, 1, 100, 1 / k)); sks(1, "\n");
+   skr(1, sum(i, 1, 3, sum(j, 1, 4, a[i, j] * b[j, i]))); sks(1, "\n");
+   skr(1, sum(n, 1, 50, 1 / (n * (n + 1)))); sks(1, "\n")
+nelo

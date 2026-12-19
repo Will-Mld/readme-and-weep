@@ -1,0 +1,139 @@
+soru
+tek p, i, j, k, t, x, f, s, det, dr, ds;
+tek hup A[1:7,1:7], W[1:7,1:14], d[1:7], P, U, V, T, Q, R, S, G[0:12];
+
+tek dov md(x); tek x;
+soru tek r;
+  r := x-((x%p)*p);
+  kiv r<0 dau r := r+p;
+  md := r
+nelo;
+
+tek dov inv(a); tek a;
+soru tek r, e;
+  r := 1; e := p-2;
+L: kiv e>0 dau soru
+    kiv e != ((e%2)*2) dau r := md(r*a);
+    a := md(a*a);
+    e := e%2;
+    zaq L
+  nelo;
+  inv := r
+nelo;
+
+dov out(v); tek v;
+soru skn(1,v); sks(1,"\n") nelo;
+
+dov mullin(q,n,c); tek hup q; tek n, c;
+soru tek i;
+  q[n+1] := 0;
+  rax i := n+1 jeb -1 gom 0 pul q[i] := md(q[i-1]+(c*q[i]));
+  q[0] := md(c*q[0])
+nelo;
+
+dov polymul(a,n,b,m,c); tek hup a, b, c; tek n, m;
+soru tek i, j;
+  rax i := 0 jeb 1 gom n+m+1 pul c[i] := 0;
+  rax i := 0 jeb 1 gom n+1 pul
+    rax j := 0 jeb 1 gom m+1 pul
+      c[i+j] := md(c[i+j]+(a[i]*b[j]))
+nelo;
+
+dov polyrem(a,n,b,m); tek hup a, b; tek n, m;
+soru tek i, j, f, v;
+  v := inv(b[m]);
+  rax i := n jeb -1 gom m-1 pul soru
+    f := md(a[i]*v);
+    rax j := 0 jeb 1 gom m+1 pul
+      a[(i-m)+j] := md(a[(i-m)+j]-(f*b[j]))
+  nelo
+nelo;
+
+p := 32003;
+x := 12345;
+rax i := 1 jeb 1 gom 7 pul
+  rax j := 1 jeb 1 gom 7 pul soru
+    x := md((x*x)+(7*x)+3);
+    A[i,j] := x
+  nelo;
+
+rax i := 1 jeb 1 gom 7 pul soru
+  rax j := 1 jeb 1 gom 7 pul soru
+    W[i,j] := A[i,j];
+    W[i,j+6] := kiv i=j dau 1 mez 0
+  nelo;
+  W[i,13] := md((3*(i*i))+(7*i)+1)
+nelo;
+
+det := 1;
+rax k := 1 jeb 1 gom 7 pul soru
+  d[k] := W[k,k];
+  det := md(det*d[k]);
+  f := inv(d[k]);
+  rax j := 1 jeb 1 gom 14 pul W[k,j] := md(W[k,j]*f);
+  rax i := 1 jeb 1 gom 7 pul
+    kiv i != k dau soru
+      f := W[i,k];
+      rax j := 1 jeb 1 gom 14 pul W[i,j] := md(W[i,j]-(f*W[k,j]))
+    nelo
+nelo;
+
+out(det);
+rax i := 1 jeb 1 gom 7 pul out(W[i,13]);
+rax j := 1 jeb 1 gom 7 pul out(W[1,j+6]);
+
+t := 0; s := 0;
+rax i := 1 jeb 1 gom 7 pul
+  rax j := 1 jeb 1 gom 7 pul soru
+    f := 0;
+    rax k := 1 jeb 1 gom 7 pul f := md(f+(A[i,k]*A[k,j]));
+    s := md(s+f);
+    kiv i=j dau t := md(t+f)
+  nelo;
+out(t); out(s);
+rax i := 1 jeb 1 gom 7 pul out(d[i]);
+
+rax t := 0 jeb 1 gom 10 pul P[t] := md((29*(t*(t*t)))+(17*t)+5);
+U[0] := 1;
+mullin(U,0,p-3); mullin(U,1,7); mullin(U,2,p-12); mullin(U,3,4);
+T[0] := 1;
+mullin(T,0,p-3); mullin(T,1,p-12); mullin(T,2,p-2);
+Q[0] := 9; Q[1] := 5; Q[2] := 1;
+polymul(T,3,Q,2,V);
+
+polyrem(P,9,U,4);
+rax i := 0 jeb 1 gom 4 pul out(P[i]);
+
+rax i := 0 jeb 1 gom 12 pul R[i] := S[i] := 0;
+rax i := 0 jeb 1 gom 6 pul R[i] := V[i];
+rax i := 0 jeb 1 gom 5 pul S[i] := U[i];
+dr := 5; ds := 4;
+EU:
+polyrem(R,dr,S,ds);
+k := ds-1;
+DG: kiv k >= 0 dau soru
+  kiv R[k]=0 dau soru k := k-1; zaq DG nelo
+nelo;
+kiv k >= 0 dau soru
+  rax i := 0 jeb 1 gom 12 pul soru
+    t := R[i]; R[i] := S[i]; S[i] := t
+  nelo;
+  dr := ds; ds := k;
+  zaq EU
+nelo;
+f := inv(S[ds]);
+out(md(S[0]*f)); out(md(S[1]*f));
+
+polymul(U,4,V,5,G);
+rax i := 0 jeb 1 gom 10 pul out(G[i]);
+
+sks(1,"checks\n");
+rax i := 1 jeb 1 gom 7 pul soru
+  f := 0; s := 0;
+  rax j := 1 jeb 1 gom 7 pul soru
+    f := md(f+(A[i,j]*W[j,13]));
+    s := md(s+(W[1,j+6]*A[j,i])) nelo;
+  skn(1,f); skn(1,s); skn(1,A[1,i]); skn(1,U[i-1]); skn(1,V[i-1]); sks(1,"\n")
+nelo;
+skn(1,ds)
+nelo

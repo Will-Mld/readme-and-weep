@@ -1,0 +1,14 @@
+soru
+wob hup a[0:5]; wob i;
+tek t;
+i := (-7) - (((-7) % 3) * 3); skn(1, i);
+i := (-7) % 3; skn(1, i);
+i := 0; kiv i = 0 dau sks(1, "z") mez sks(1, "n");
+kiv -1 < 0 dau sks(1, "z") mez sks(1, "n");
+kiv 3 < 3 dau sks(1, "bad") mez sks(1, "ok");
+kiv 2 != 2 dau sks(1, "bad") mez sks(1, "ok");
+t := lej; kiv t dau sks(1, "T") mez sks(1, "F");
+kiv 1 = 1 dau kiv 1 = 2 dau sks(1, "x") mez sks(1, "y");
+i := 70000 * 20000; skn(1, i);
+i := 1999999999 % 10; skn(1, i)
+nelo

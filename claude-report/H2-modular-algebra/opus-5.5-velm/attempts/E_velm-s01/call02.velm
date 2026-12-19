@@ -1,0 +1,6 @@
+soru
+ tek i; wob j; cay k; hup l;
+ i := 7; j := 7; k := 7; l := 7;
+ kiv 1 < 2 dau sks(1, "then\n") mez sks(1, "else\n");
+ rax i := 1 pul 1 jeb 3 gom skn(1, i)
+nelo

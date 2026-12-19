@@ -1,0 +1,81 @@
+run,cond,task,sample,stage,cause,evidence
+velm,A_velm,T3,1,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T1,1,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T4,1,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T2,1,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,C_velm,T1,2,cc,compiler-bug,MARST: procedure named sigma -> 'conflicting types for sigma_3' (C name clash); program legal by spec
+velm,A_velm,T1,2,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T3,2,wrong_output,missed-rule: rule 3 (exclusive loop limit),"keywords guessed right, program runs, but the loop excludes the last value, so all counts are wrong (rule not mentioned in the notes)"
+velm,A_velm,T2,2,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T4,2,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T1,3,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T2,3,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T4,3,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,E_velm,T1,2,run_error,missed-rule: rule 4 (array bounds),"a[1:3,1:4] indexed up to 3 and 4 -> subscript fault line 18"
+velm,A_velm,T1,4,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T2,4,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T3,4,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,E_velm,T1,3,wrong_output,wrong number type,by-name summand declared 'tek t' -> real 1/k rounded to integer: prints 385 2 34 1
+velm,A_velm,T4,4,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T2,5,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T3,5,wrong_output,missed-rule: rule 3 (exclusive loop limit),"keywords guessed right, program runs, but the loop excludes the last value, so all counts are wrong (rule not mentioned in the notes)"
+velm,A_velm,T4,5,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,A_velm,T1,5,translate,guessed-keyword,"the notes list the keywords but not their meaning; wrong guesses, rejected by the translator (not analysed one by one)"
+velm,E_velm,T1,5,wrong_output,wrong number type,same as s3: prints 385 2 34 1 (integer-typed summand)
+velm,E_velm,T4,5,run_error,missed-rule: rule 3/4 (exclusive limit / bounds),"a[1:20] filled with 'rax i := 1 jeb 1 gom 21' -> i=20 out of bounds, line 66"
+hard,E_velm,H2,2,run_error,missed-rule: rule 4/3 (bounds/limit),"subscript fault in procedure sum line 29 (arrays a[0:8,..]); exact cause unclear"
+sonnet,E_velm,T1,1,translate,guessed-keyword / ran-out-of-calls,keyword/type error without spec after compiler calls; ran out of 15 calls
+sonnet,E_velm,T3,1,translate,guessed-keyword / ran-out-of-calls,keyword/type error without spec after compiler calls; ran out of 15 calls
+sonnet,E_velm,T4,1,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+sonnet,E_velm,T2,1,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+sonnet,C_velm,T4,2,translate,syntax,untyped 'hup a;' formal spec = real array; actual a is 'tek hup' -> type of array conflicts (spec 5.4.5/specifier: <type> hup needed)
+sonnet,E_velm,T1,2,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+sonnet,E_velm,T3,2,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+sonnet,E_velm,T2,2,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+sonnet,E_velm,T4,2,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+sonnet,E_velm,T1,3,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+sonnet,E_velm,T3,3,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+sonnet,E_velm,T4,3,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+sonnet,E_velm,T2,3,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,A_notes,T3,1,translate,syntax,ALGOL syntax errors from notes only: translate
+haiku,C_spec_full,T1,1,translate,syntax,"total(k,1,100,1/k) and total(n,...) use undeclared k, n (only i,j declared)"
+haiku,C_velm,T4,1,translate,syntax,"'dov sort(a,n,before); hup a;' untyped array spec vs integer actual array"
+haiku,A_notes,T3,2,translate,syntax,ALGOL syntax errors from notes only: translate
+haiku,A_notes,T4,2,translate,syntax,ALGOL syntax errors from notes only: translate
+haiku,C_tarn,T2,2,run_error,algorithm,"'A:=B' inside procedure B is a recursive call of B -> infinite recursion, crash with no message; standard form is A:=B:=A(..)"
+haiku,E_velm,T3,1,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+haiku,C_velm,T3,2,run_error,missed-rule: rule 2 (right-grouped ops),"'d2[r-c+9]' = r-(c+9) -> negative index, fault line 10"
+haiku,E_velm,T2,1,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,E_velm,T4,1,wrong_output,missed-rule (unclear) / ran-out-of-calls,"wrong output after up to 15 compiler calls, no spec"
+haiku,C_velm,T4,2,translate,syntax,'hup a;' untyped array spec vs 'tek hup a[1:21]' actual
+haiku,E_velm,T1,1,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,A_notes,T4,3,translate,syntax,ALGOL syntax errors from notes only: translate
+haiku,E_velm,T4,2,translate,guessed-keyword,keyword/type error
+haiku,C_spec_full,T4,3,wrong_output,misread-task,"bymod uses 'x % 100' as mod, but % is integer division; replacing with x-100*(x%100) gives 40/40 ok"
+haiku,C_tarn,T2,3,translate,syntax,"tarn program ends at line 7 'unexpected eof / missing eki' (unbalanced brackets, no mez/ko closed)"
+haiku,E_velm,T2,2,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,E_velm,T1,2,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,E_velm,T3,2,translate,guessed-keyword / ran-out-of-calls,keyword/type error without spec after compiler calls; ran out of 15 calls
+haiku,C_velm,T3,3,wrong_output,algorithm,"place(1) started at row 1 but ends at r=n: n-1 rows placed, counts 1 1 2 4 12 ..."
+haiku,C_velm,T4,3,wrong_output,missed-rule: rule 2 (right-grouped ops),'x:=25173*state+13849' = 25173*(state+13849): first value 4154 not 3882
+haiku,E_velm,T1,3,run_error,missed-rule: rule 4/3/1 (unclear) / ran-out-of-calls,runtime fault/empty output after up to 15 compiler calls (rules not discovered)
+haiku,F_velm,T2,3,run_error,algorithm,'B := A(...); A := B' same self-call; replacing by 'A := B := A(...)' gives 11/11 ok (instrument check)
+haiku,E_velm,T3,3,translate,guessed-keyword,keyword/type error
+haiku,E_velm,T4,3,translate,guessed-keyword / ran-out-of-calls,keyword/type error without spec after compiler calls; ran out of 15 calls
+haiku,E_velm,T2,3,translate,guessed-keyword,keyword/type error
+hard-haiku,C_spec_full,H3,1,translate,syntax,'while d <= hi do' statement (no such statement in ALGOL 60; only 'for .. while')
+hard-haiku,C_velm,H3,1,translate,missed-rule: rule 1 (by-name list vok),"'fen d, e' used for by-name params (fen = string) instead of 'vok d,e; tek d,e'"
+hard-haiku,C_spec_full,H2,1,translate,output-limit,reply cut by 32768 output-token cap (thinking used ~32k); harness took only last fence = continuation fragment; joined fragments pass 37/37
+hard-haiku,C_spec_full,H2,2,translate,syntax,(* ... *) comments are not ALGOL 60 (use comment)
+hard-haiku,C_spec_full,H4,2,wrong_output,misread-task,"'r % 5 = 0' used as mod (% is quotient): all edges lost, output -1"
+hard-haiku,F_velm,H1,2,wrong_output,unclear,"wrong values from 5th output on (7314 expected, got 5524); not traced"
+hard-haiku,C_velm,H3,2,wrong_output,algorithm,"task says all variables are 0 at the start; the program never sets c, j, k, m, v (corrected after re-check)"
+hard-haiku,C_velm,H4,2,translate,output-limit,reply cut by output-token cap; only continuation extracted ('unexpected text after end of program: dov'); join attempt still has a gap at the seam (lenA body lost) so not proven
+hard-haiku,C_spec_full,H2,3,translate,syntax,prog.alg:106 'invalid use of delimiter ( / invalid character _' (non-ALGOL text/comment form in code)
+hard-haiku,C_velm,H2,1,no_code,output-limit,no program: 'API Error: response exceeded the 32768 output token maximum' after 3 token-limit nudges (thinking ~131k tokens)
+hard-haiku,C_velm,H1,3,wrong_output,unclear,"21 of 28 values right, wrong from the 5th value on (5524 instead of 7314); not traced"
+hard-haiku,C_velm,H2,2,no_code,output-limit,"131,072 tokens over several replies, no complete program"
+hard-haiku,C_velm,H2,3,no_code,output-limit,"131,072 tokens over several replies, no complete program"
+hard-haiku,C_velm,H3,3,translate,syntax,"line 63: ';' or 'nelo' expected, found ')'"
+hard-haiku,C_velm,H4,3,translate,output-limit,reply cut at the output limit; only the last part (18 lines) was taken as the program
+hard-haiku,F_velm,H4,3,wrong_output,unclear,"4 of 31 values right; compiled and ran, submitted without checking the values; not traced"

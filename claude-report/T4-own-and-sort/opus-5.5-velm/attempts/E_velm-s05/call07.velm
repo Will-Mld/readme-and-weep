@@ -1,0 +1,1 @@
+soru tek i; rax i := 1 jeb 1 gom 3 pul skn(1,i); rax i := i+1 fub i<8 pul skn(1,i) nelo

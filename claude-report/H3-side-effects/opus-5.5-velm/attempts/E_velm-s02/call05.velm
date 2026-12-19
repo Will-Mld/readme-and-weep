@@ -1,0 +1,7 @@
+soru
+tek a;
+a := 3;
+skn(1, a);
+kiv a = 3 dau sks(1, "then\n") mez sks(1, "else\n");
+rax a := 1 jeb 1 gom 4 pul skn(1, a)
+nelo

@@ -1,0 +1,11 @@
+soru
+tek dov P(k, x1, x2); vok x1, x2; tek k; tek x1, x2;
+  kiv k<=0 dau P := x2 mez P := P(k-1, x2, x1);
+tek r;
+r := P(1, 10, 20);
+skn(1, r); sks(1, "\n");
+r := P(2, 10, 20);
+skn(1, r); sks(1, "\n");
+r := P(3, 10, 20);
+skn(1, r); sks(1, "\n")
+nelo

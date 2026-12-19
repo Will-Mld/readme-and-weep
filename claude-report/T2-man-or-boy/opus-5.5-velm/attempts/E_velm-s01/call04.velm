@@ -1,0 +1,1 @@
+soru tek k; k := 7/2; skn(1,k); kiv k > 3 dau sks(1,"gt\n") mez sks(1,"le\n") nelo

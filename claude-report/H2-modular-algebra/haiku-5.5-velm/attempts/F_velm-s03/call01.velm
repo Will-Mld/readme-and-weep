@@ -1,0 +1,154 @@
+soru
+tek i, j, k, s, t, d, da, db, qd, it, dt, tr, tot, tdg, qq, ivb, g0, g1;
+tek hup A[1:7,1:7], M[1:7,1:7], L[1:7,1:7], CC[1:7,1:7];
+tek hup XS[0:37], bv[1:7], rv[1:7], yv[1:7], sv[1:7];
+tek hup PP[0:10], UP[0:5], VP[0:6], WP[0:10], Q[0:13], AG[0:13], BG[0:13], TG[0:13];
+
+tek dov md(v); tek v;
+soru tek rr;
+rr := v - 32003*(v%32003);
+md := kiv rr<0 dau rr+32003 mez rr
+nelo;
+
+tek dov pw(ba, ex); tek ba, ex;
+soru tek res, bs, ee, ll;
+res := 1; bs := md(ba); ee := ex;
+rax ll := 1 jeb 1 gom 17 pul
+  soru
+    kiv ee-2*(ee%2)=1 dau res := md(res*bs);
+    bs := md(bs*bs);
+    ee := ee%2
+  nelo;
+pw := res
+nelo;
+
+dov initq;
+soru tek kz;
+rax kz := 0 jeb 1 gom 14 pul Q[kz] := 0;
+Q[0] := 1; qd := 0
+nelo;
+
+dov mullin(rt); tek rt;
+soru tek kk;
+rax kk := qd+1 jeb -1 gom -1 pul
+  Q[kk] := md((kiv kk>=1 dau Q[kk-1] mez 0) - rt*Q[kk]);
+qd := qd+1
+nelo;
+
+dov mulq(a1, a0); tek a1, a0;
+soru tek kq;
+rax kq := qd+2 jeb -1 gom -1 pul
+  Q[kq] := md((kiv kq>=2 dau Q[kq-2] mez 0) + a1*(kiv kq>=1 dau Q[kq-1] mez 0) + a0*Q[kq]);
+qd := qd+2
+nelo;
+
+dov sol;
+soru tek ri, cj, acc;
+rax ri := 1 jeb 1 gom 7 pul
+  soru
+    acc := rv[ri];
+    rax cj := 1 jeb 1 gom ri pul acc := md(acc - L[ri,cj]*yv[cj]);
+    yv[ri] := acc
+  nelo;
+rax ri := 6 jeb -1 gom 0 pul
+  soru
+    acc := yv[ri];
+    rax cj := ri+1 jeb 1 gom 7 pul acc := md(acc - M[ri,cj]*sv[cj]);
+    sv[ri] := md(acc*pw(M[ri,ri], 32001))
+  nelo
+nelo;
+
+dov remp;
+soru tek dd, kk2, qq2, ivb2;
+ivb2 := pw(BG[db], 32001);
+rax dd := da jeb -1 gom db-1 pul
+  soru
+    qq2 := md(AG[dd]*ivb2);
+    rax kk2 := 0 jeb 1 gom db+1 pul AG[dd-db+kk2] := md(AG[dd-db+kk2] - qq2*BG[kk2])
+  nelo;
+da := -1;
+rax dd := db-1 jeb -1 gom -1 pul kiv da<0 & AG[dd]!=0 dau da := dd
+nelo;
+
+XS[0] := 12345;
+rax t := 1 jeb 1 gom 37 pul XS[t] := md(XS[t-1]*XS[t-1] + 7*XS[t-1] + 3);
+rax i := 1 jeb 1 gom 7 pul rax j := 1 jeb 1 gom 7 pul A[i,j] := XS[6*(i-1)+j];
+rax i := 1 jeb 1 gom 7 pul bv[i] := md(3*i*i + 7*i + 1);
+rax i := 1 jeb 1 gom 7 pul rax j := 1 jeb 1 gom 7 pul M[i,j] := A[i,j];
+
+rax k := 1 jeb 1 gom 6 pul
+  rax i := k+1 jeb 1 gom 7 pul
+    soru
+      L[i,k] := md(M[i,k]*pw(M[k,k], 32001));
+      rax j := k jeb 1 gom 7 pul M[i,j] := md(M[i,j] - L[i,k]*M[k,j])
+    nelo;
+
+dt := 1;
+rax k := 1 jeb 1 gom 7 pul dt := md(dt*M[k,k]);
+skn(1, dt); sks(1, "\n");
+
+rax i := 1 jeb 1 gom 7 pul rv[i] := bv[i];
+sol;
+rax i := 1 jeb 1 gom 7 pul skn(1, sv[i]);
+sks(1, "\n");
+
+rax j := 1 jeb 1 gom 7 pul
+  soru
+    rax i := 1 jeb 1 gom 7 pul rv[i] := kiv i=j dau 1 mez 0;
+    sol;
+    skn(1, sv[1])
+  nelo;
+sks(1, "\n");
+
+rax i := 1 jeb 1 gom 7 pul rax j := 1 jeb 1 gom 7 pul
+  soru
+    s := 0;
+    rax k := 1 jeb 1 gom 7 pul s := md(s + A[i,k]*A[k,j]);
+    CC[i,j] := s
+  nelo;
+tr := 0; tot := 0;
+rax i := 1 jeb 1 gom 7 pul tr := md(tr + CC[i,i]);
+rax i := 1 jeb 1 gom 7 pul rax j := 1 jeb 1 gom 7 pul tot := md(tot + CC[i,j]);
+skn(1, tr); skn(1, tot); sks(1, "\n");
+
+rax k := 1 jeb 1 gom 7 pul skn(1, M[k,k]);
+sks(1, "\n");
+
+rax t := 0 jeb 1 gom 10 pul PP[t] := md(29*t*t*t + 17*t + 5);
+initq; mullin(3); mullin(31996); mullin(12); mullin(31999);
+rax k := 0 jeb 1 gom 5 pul UP[k] := Q[k];
+rax d := 9 jeb -1 gom 3 pul
+  soru
+    qq := PP[d];
+    rax k := 0 jeb 1 gom 5 pul PP[d-4+k] := md(PP[d-4+k] - qq*UP[k])
+  nelo;
+rax k := 0 jeb 1 gom 4 pul skn(1, PP[k]);
+sks(1, "\n");
+
+initq; mullin(3); mullin(12); mulq(5, 9); mullin(2);
+rax k := 0 jeb 1 gom 6 pul VP[k] := Q[k];
+rax k := 0 jeb 1 gom 14 pul AG[k] := 0;
+rax k := 0 jeb 1 gom 14 pul BG[k] := 0;
+rax k := 0 jeb 1 gom 5 pul AG[k] := UP[k];
+rax k := 0 jeb 1 gom 6 pul BG[k] := VP[k];
+da := 4; db := 5;
+rax it := 1 jeb 1 gom 14 pul
+  kiv db>=0 dau
+  soru
+    remp;
+    rax k := 0 jeb 1 gom 14 pul TG[k] := AG[k];
+    tdg := da;
+    rax k := 0 jeb 1 gom 14 pul AG[k] := BG[k];
+    da := db;
+    rax k := 0 jeb 1 gom 14 pul BG[k] := TG[k];
+    db := tdg
+  nelo;
+ivb := pw(AG[da], 32001);
+g0 := md(AG[0]*ivb); g1 := md(AG[1]*ivb);
+skn(1, g0); skn(1, g1); sks(1, "\n");
+
+rax k := 0 jeb 1 gom 10 pul WP[k] := 0;
+rax i := 0 jeb 1 gom 5 pul rax j := 0 jeb 1 gom 6 pul WP[i+j] := md(WP[i+j] + UP[i]*VP[j]);
+rax k := 0 jeb 1 gom 10 pul skn(1, WP[k]);
+sks(1, "\n")
+nelo

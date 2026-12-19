@@ -1,0 +1,19 @@
+soru
+wob n, count;
+dov try(row);
+wob row;
+soru
+sks(1, "row=");
+skn(1, row);
+sks(1, "\n");
+kiv row > n dau count := count + 1 mez
+soru
+  sks(1, "else\n")
+nelo
+nelo;
+n := 1;
+count := 0;
+try(1);
+skn(1, count);
+sks(1, "\n")
+nelo

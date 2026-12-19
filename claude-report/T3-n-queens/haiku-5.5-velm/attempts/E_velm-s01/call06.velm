@@ -1,0 +1,6 @@
+soru
+lyn x;
+x := 2.5;
+skr(1, x);
+sks(1, "\n")
+nelo

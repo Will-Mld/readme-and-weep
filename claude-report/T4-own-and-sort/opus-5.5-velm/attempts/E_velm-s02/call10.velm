@@ -1,0 +1,5 @@
+soru
+tek dov f(n); vok n; tek n;
+soru bix tek s; s := s + n; f := s nelo;
+skn(1, f(1)); skn(1, f(2)); skn(1, f(3))
+nelo

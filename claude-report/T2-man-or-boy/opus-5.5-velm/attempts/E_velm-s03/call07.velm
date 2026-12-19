@@ -1,0 +1,12 @@
+soru tek n;
+  tek dov h(x); vok x; tek x;
+  soru x := x - 1; skn(1, n); skn(1, x); n := 50; skn(1, x); h := x nelo;
+  tek dov f(x); tek x;
+  soru n := n + 1; f := x + x nelo;
+  tek dov g; soru n := n + 10; g := n nelo;
+  n := 5; skn(1, h(n)); skn(1, n); sks(1, "\n");
+  n := 0; skn(1, f(g)); skn(1, n); sks(1, "\n");
+  skn(1, f(n)); skn(1, n); sks(1, "\n");
+  skn(1, h(7)); sks(1, "\n");
+  n := 5; skn(1, h(n + 0)); skn(1, n)
+nelo

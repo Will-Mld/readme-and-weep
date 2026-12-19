@@ -1,0 +1,80 @@
+Below are the notes for the Velm implementation that will compile your program (how the symbols are typed, and the available input/output procedures).
+
+<implementation-notes>
+# Velm translator: implementation notes
+
+The Velm translator translates a Velm program to C, which is then compiled and run. A program is a single plain ASCII text file. The program's standard output is what counts.
+
+## Language level
+
+The translator implements a 1976 revision of the report above: the report with an official supplement applied. Differences from the report that the translator enforces:
+
+- Every formal parameter of a procedure must be specified in the procedure heading's specification part.
+- Labels must be identifiers; unsigned integers cannot be used as labels.
+- The bounds of an own array (an array declared with `bix`) must be constants.
+- The source file must end with a newline character.
+
+## How the basic symbols are typed
+
+Basic symbols that are words (printed in bold in the report, e.g. **soru**) are typed as lowercase words: `soru`, `nelo`, `kiv`, `dau`, `mez`, `rax`, `pul`, `jeb`, `gom`, `fub`, `zaq`, `lyn`, `bix`, `tek`, `wob`, `cay`, `hup`, `ruz`, `dov`, `fen`, `gix`, `vok`, `lej`, `pyx`. A word is recognized as a basic symbol only if no letter or digit immediately precedes or follows it. These words cannot be used as identifiers.
+
+Letters are case-sensitive: `abc` and `ABC` are different identifiers. Spaces and line breaks are not significant, except inside strings.
+
+The other symbols of the report are typed as follows:
+
+| Report | Typed as |
+|---|---|
+| × | `*` |
+| ÷ | `%` |
+| ↑ | `^` (or `**`) |
+| ≤ | `<=` |
+| ≥ | `>=` |
+| ≠ | `!=` |
+| ≡ | `==` |
+| ⊃ | `->` |
+| ∨ | `\|` |
+| ∧ | `&` |
+| ¬ | `!` |
+| ₁₀ | `#` |
+| string quotes ‘ ’ | `"` and `"` |
+
+All other symbols (`+ - / < = > , . : ; := ( ) [ ]`) are typed as they appear in the report. Inside strings, C-style escape sequences are used: `\n` (new line), `\t` (tab), `\"` and `\\`.
+
+## Standard procedures
+
+Available without declaration: the standard functions of the report (`abs`, `sign`, `sqrt`, `sin`, `cos`, `arctan`, `ln`, `exp`, `entier`), plus `iabs` (absolute value of an integer).
+
+Input and output use channel numbers: channel 0 is standard input, channel 1 is standard output.
+
+- `skn(channel, i)`: writes the value of the integer expression i, followed by a space.
+- `skr(channel, x)`: writes the value of the real expression x (up to 12 significant digits), followed by a space.
+- `sks(channel, s)`: writes the string s (for a line break, write a string containing `\n`).
+- `skc(channel, s, i)`: writes the i-th character of the string s.
+- `sksep(channel)`: writes a space.
+- `lgn(channel, i)`, `lgr(channel, x)`: read a number from the channel and assign it to the variable i or x.
+- `lgc(channel, s, i)`: reads one character and assigns to i its position in the string s (0 if it does not occur in s).
+- `length(s)`: the number of characters in the string s.
+- `stop`: terminates the program.
+- `fault(s, x)`: writes the string s and the real value x to standard error and terminates the program.
+- `maxint`, `maxreal`, `minreal`, `epsilon`: the largest integer, the largest and smallest positive reals, and the machine epsilon.
+
+Integers are 32-bit; reals are double precision.
+
+</implementation-notes>
+
+Task:
+Write ONE general-purpose summation procedure, and compute every result below only by calling that same procedure. The summation procedure must work for an arbitrary summand: at each call, the summand is written as an expression in terms of the summation index, and the procedure evaluates it for every value of the index from the lower to the upper bound.
+
+Compute and print:
+1. the sum of i*i for i from 1 to 10;
+2. the sum of 1/k for k from 1 to 100 (as a real number);
+3. the sum over i from 1 to 3 and j from 1 to 4 of a[i,j] * b[j,i], where a is an integer array with bounds [1:3, 1:4] and a[i,j] = i + j, and b is an integer array with bounds [1:4, 1:3] and b[j,i] = j - i. Fill both arrays first. Then compute the double sum with the summation procedure called twice, one call nested inside the other;
+4. the sum of 1/(n*(n+1)) for n from 1 to 50 (as a real number).
+
+Print the four results in this order, one per line. Print only the numbers, no other text.
+
+Write a complete Velm program that solves the task and can be compiled by the implementation described above.
+
+You have a tool, compile_and_run, that translates, compiles and runs a Velm program on this implementation and shows you the result. You can call it up to 15 times, and you must test your program with it at least once before you give your final answer. You may also use it to try out small test programs, to find out how the language or this implementation behaves. The tool shows what your program prints; it does not tell you whether the output is correct.
+
+When you are done, reply without calling the tool, with your final program: the whole program in a single fenced code block that starts with ```velm and ends with ```.

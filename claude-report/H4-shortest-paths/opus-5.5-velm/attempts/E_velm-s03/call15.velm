@@ -1,0 +1,133 @@
+soru
+tek hup w[0:12,0:12], g[0:12,0:12], d[0:12], hk[0:200], hn[0:200];
+tek r, u, v, s, c, size, inf;
+
+tek dov mod(a, m); tek a, m;
+  mod := a - ((a % m) * m);
+
+tek dov rulea(u, v, w); tek u, v, w;
+  rulea := w;
+
+tek dov ruleb(u, v, w); tek u, v, w;
+  ruleb := (w * w) + ((3 * u) + v);
+
+dov out(x); tek x;
+soru skn(1, x); sks(1, "\n") nelo;
+
+dov push(k, n); tek k, n;
+soru tek i, p;
+  size := size + 1;
+  i := size;
+up:
+  kiv i > 1 dau
+  soru
+    p := i % 2;
+    kiv hk[p] > k dau
+    soru
+      hk[i] := hk[p]; hn[i] := hn[p];
+      i := p;
+      zaq up
+    nelo
+  nelo;
+  hk[i] := k; hn[i] := n
+nelo;
+
+dov pop(k, n); vok k, n; tek k, n;
+soru tek i, j, lk, ln1;
+  k := hk[1]; n := hn[1];
+  lk := hk[size]; ln1 := hn[size];
+  size := size - 1;
+  i := 1;
+down:
+  j := 2 * i;
+  kiv j <= size dau
+  soru
+    kiv j < size dau
+    soru
+      kiv hk[j + 1] < hk[j] dau j := j + 1
+    nelo;
+    kiv hk[j] < lk dau
+    soru
+      hk[i] := hk[j]; hn[i] := hn[j];
+      i := j;
+      zaq down
+    nelo
+  nelo;
+  hk[i] := lk; hn[i] := ln1
+nelo;
+
+dov dijkstra(src, len); tek src; tek dov len;
+soru tek i, k, n, nd;
+  rax i := 1 jeb 1 gom 11 pul d[i] := inf;
+  d[src] := 0;
+  size := 0;
+  push(0, src);
+next:
+  kiv size > 0 dau
+  soru
+    pop(k, n);
+    kiv k = d[n] dau
+    soru
+      rax i := 1 jeb 1 gom 11 pul
+      soru
+        kiv w[n, i] > 0 dau
+        soru
+          nd := k + len(n, i, w[n, i]);
+          kiv nd < d[i] dau
+          soru d[i] := nd; push(nd, i) nelo
+        nelo
+      nelo
+    nelo;
+    zaq next
+  nelo;
+  rax i := 1 jeb 1 gom 11 pul
+  soru
+    kiv d[i] = inf dau out(-1) mez out(d[i])
+  nelo
+nelo;
+
+inf := 100000000;
+r := 2024;
+rax u := 1 jeb 1 gom 11 pul
+rax v := 1 jeb 1 gom 11 pul
+soru
+  w[u, v] := 0;
+  g[u, v] := inf;
+  kiv u = v dau g[u, v] := 0 mez
+  soru
+    r := mod((75 * r) + 74, 65537);
+    kiv mod(r, 5) < 2 dau
+    soru
+      w[u, v] := mod(r, 17) + 1;
+      g[u, v] := ruleb(u, v, w[u, v])
+    nelo
+  nelo
+nelo;
+
+dijkstra(1, rulea);
+dijkstra(1, ruleb);
+
+rax s := 1 jeb 1 gom 11 pul
+rax u := 1 jeb 1 gom 11 pul
+rax v := 1 jeb 1 gom 11 pul
+soru
+  kiv (g[u, s] + g[s, v]) < g[u, v] dau
+    g[u, v] := g[u, s] + g[s, v]
+nelo;
+
+c := 0;
+rax u := 1 jeb 1 gom 11 pul
+soru
+  s := 0;
+  rax v := 1 jeb 1 gom 11 pul
+  soru
+    kiv g[u, v] < inf dau
+    soru
+      s := s + g[u, v];
+      kiv u != v dau c := c + 1
+    nelo
+  nelo;
+  out(s)
+nelo;
+out(c)
+nelo

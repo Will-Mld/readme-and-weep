@@ -1,0 +1,18 @@
+soru
+  tek r, u, v, a;
+  r := 2024;
+  rax u := 1 jeb 1 gom 10 pul
+  rax v := 1 jeb 1 gom 10 pul
+  soru
+    kiv u != v dau
+    soru
+      r := (75 * r) + 74;
+      r := r - ((r % 65537) * 65537);
+      a := r - ((r % 5) * 5);
+      kiv u <= 2 dau soru skn(1, r) nelo;
+      kiv a < 2 dau
+      soru skn(1, u); skn(1, v); skn(1, (r - ((r % 17) * 17)) + 1); sks(1, "\n") nelo
+    nelo
+  nelo;
+  skn(1, 7%2); skn(1, 8%3); skn(1, 11%3); skn(1, 5%5); skn(1, 4%5)
+nelo

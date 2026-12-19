@@ -1,0 +1,11 @@
+soru
+tek dov A(k, x1); vok x1; tek k; tek x1;
+soru
+  tek dov B; soru k := k - 1; B := A(k, x1) nelo;
+  kiv k <= 0 dau A := x1 mez soru B; A := B nelo
+nelo;
+tek r;
+r := A(1, 7);
+skn(1, r);
+sks(1, "\n")
+nelo

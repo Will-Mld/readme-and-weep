@@ -1,0 +1,6 @@
+[claude-sonnet-5-5 A_notes T1 s1] ok           ok=True tokens=776 tool_calls=None 7.9s batch=sonnet
+[claude-sonnet-5-5 A_notes T1 s2] ok           ok=True tokens=831 tool_calls=None 7.3s batch=sonnet
+[claude-sonnet-5-5 A_notes T1 s3] ok           ok=True tokens=795 tool_calls=None 7.0s batch=sonnet
+[claude-sonnet-5-5 C_spec_full T1 s1] ok           ok=True tokens=903 tool_calls=None 10.1s batch=sonnet
+[claude-sonnet-5-5 C_spec_full T1 s2] ok           ok=True tokens=979 tool_calls=None 8.4s batch=sonnet
+[claude-sonnet-5-5 C_spec_full T1 s3] ok           ok=True tokens=1159 tool_calls=None 9.7s batch=sonnet

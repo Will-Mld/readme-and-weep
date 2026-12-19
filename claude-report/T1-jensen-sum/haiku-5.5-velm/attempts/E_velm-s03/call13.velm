@@ -1,0 +1,7 @@
+soru
+  cay vok sum(k);
+    tek k;
+    sum := 1.0;
+  tek i;
+  skr(1, sum(i));
+nelo

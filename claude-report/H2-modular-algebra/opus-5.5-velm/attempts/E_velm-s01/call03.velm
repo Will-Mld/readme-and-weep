@@ -1,0 +1,8 @@
+soru
+ wob i;
+ i := 7;
+ kiv 1 < 2 dau sks(1, "then\n") mez sks(1, "else\n");
+ rax i := 1 pul 1 jeb 3 gom skn(1, i);
+ skn(1, 7 % 2); skn(1, (0-7) % 2); skn(1, 2+3*4); skn(1, 10-3-2);
+ skn(1, 2^3)
+nelo

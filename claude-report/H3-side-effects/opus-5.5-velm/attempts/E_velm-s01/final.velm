@@ -1,0 +1,110 @@
+soru
+tek c, i, j, k, m, v, t;
+tek hup w[0:20];
+
+tek dov mod(a, b); tek a, b;
+soru
+  tek r;
+  r := a - ((a % b) * b);
+  r := r + b;
+  mod := r - ((r % b) * b)
+nelo;
+
+tek dov F(x); tek x;
+soru
+  c := c + 1;
+  F := (x * c) + 3
+nelo;
+
+tek dov S(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+soru
+  tek total, z;
+  total := 0;
+  z := lo - 1;
+  rax z := z + 1 fub z <= hi pul
+  soru
+    d := z;
+    total := total + e
+  nelo;
+  S := total
+nelo;
+
+tek dov Mx(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+soru
+  tek best, u, z;
+  d := lo;
+  best := e;
+  z := lo;
+  rax z := z + 1 fub z <= hi pul
+  soru
+    d := z;
+    u := e;
+    best := ((best + u) + iabs(best - u)) % 2
+  nelo;
+  Mx := best
+nelo;
+
+tek dov It(d, init, n, e); vok d, e; tek d, init, n, e;
+soru
+  tek q;
+  d := init;
+  q := 0;
+  rax q := q + 1 fub q <= n pul d := e;
+  It := d
+nelo;
+
+tek dov Inc(x, s); vok x; tek x, s;
+soru
+  x := x + s;
+  Inc := x
+nelo;
+
+tek dov Rc(n, x); vok x; tek n, x;
+  Rc := kiv n <= 0 dau x + x mez Rc(n - 1, (3 * x) - n);
+
+dov Swap(x, y); vok x, y; tek x, y;
+soru
+  tek t;
+  t := x;
+  x := y;
+  y := t
+nelo;
+
+dov print(n); tek n;
+soru
+  skn(1, n);
+  sks(1, "\n")
+nelo;
+
+c := 0;
+i := 0;
+j := 0;
+k := 0;
+m := 0;
+v := 0;
+t := 0;
+rax t := t + 1 fub t <= 8 pul
+  w[t] := mod(((5 * (t * t)) + (3 * t)) + 2, 11);
+
+print(S(i, 1, 6, F(i) + (w[i] * i)));
+print(c);
+print(S(i, 1, 4, S(j, i, 5, (F(j - i) * 2) - j)));
+print(c);
+print(It(v, 3, 6, mod(((7 * v) - F(v)) + (3 * v), 10007)));
+print(c);
+print(Mx(k, 1, 7, S(i, 1, k, (F(i) * k) - w[i])));
+print(c);
+print(Rc(5, F(2)));
+print(c);
+print(Rc(4, S(i, 1, 3, F(i) + i)));
+print(c);
+m := 10;
+print(S(i, 1, 5, (3 * i) + (Inc(m, i) * 2)));
+print(m);
+i := 3;
+Swap(i, w[i]);
+print(i);
+t := 0;
+rax t := t + 1 fub t <= 8 pul print(w[t]);
+print(c)
+nelo

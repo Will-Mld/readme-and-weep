@@ -1,0 +1,22 @@
+begin
+real i , j , k , n ;
+real array a [ 1 : 2 , 1 : 3 ] , b [ 1 : 3 , 1 : 2 ] ;
+integer procedure sum ( x , lo , hi , t ) ;
+value lo , hi ; real x , lo , hi ; integer t ;
+begin
+integer s ;
+s := 0 ;
+begin if lo < ( hi + 1 ) then for x := lo , x + 1 while x < ( hi + 1 ) do s := s + t end ;
+sum := s
+end ;
+begin if 1 < 4 then for i := 1 , i + 1 while i < 4 do
+begin if 1 < 5 then for j := 1 , j + 1 while j < 5 do
+begin
+a [ i , j ] := i + j ;
+b [ j , i ] := j - i
+end end end ;
+outreal ( 1 , sum ( i , 1 , 10 , i * i ) ) ; outstring ( 1 , "\n" ) ;
+outreal ( 1 , sum ( k , 1 , 100 , 1 / k ) ) ; outstring ( 1 , "\n" ) ;
+outreal ( 1 , sum ( i , 1 , 3 , sum ( j , 1 , 4 , a [ i , j ] * b [ j , i ] ) ) ) ; outstring ( 1 , "\n" ) ;
+outreal ( 1 , sum ( n , 1 , 50 , 1 / ( n * ( n + 1 ) ) ) ) ; outstring ( 1 , "\n" )
+end

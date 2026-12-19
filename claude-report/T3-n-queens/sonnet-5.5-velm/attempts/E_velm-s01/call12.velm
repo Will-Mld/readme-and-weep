@@ -1,0 +1,5 @@
+soru
+  gom x;
+  x := 3/2;
+  skr(1,x)
+nelo

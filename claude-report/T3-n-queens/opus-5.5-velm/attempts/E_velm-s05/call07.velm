@@ -1,0 +1,5 @@
+soru
+  tek hup a[1:3];
+  dov p(k); fen k; tek k; soru skn(1, k) nelo;
+  a[2] := 4; p(a[2])
+nelo

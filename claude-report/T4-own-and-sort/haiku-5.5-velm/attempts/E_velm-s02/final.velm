@@ -1,0 +1,47 @@
+soru
+  wob dov random(restart);
+  tek restart;
+  soru
+    bix wob state;
+    kiv restart dau soru state := 1; random := 1 nelo
+    mez soru state := (25173 * state + 13849) - ((25173 * state + 13849) % 65536) * 65536; random := state nelo
+  nelo;
+
+  dov sort(a, n, before);
+  wob hup a;
+  wob n;
+  tek dov before;
+  soru
+    wob i, j, t;
+    rax i := 1 jeb 1 gom n - 1 pul
+      rax j := i + 1 jeb 1 gom n pul
+        kiv before(a[j], a[i]) dau
+          soru t := a[i]; a[i] := a[j]; a[j] := t nelo
+  nelo;
+
+  tek dov lt(x, y);
+  wob x, y;
+  lt := x < y;
+
+  tek dov lt2(x, y);
+  wob x, y;
+  soru
+    wob mx, my;
+    mx := x - (x % 100) * 100;
+    my := y - (y % 100) * 100;
+    kiv mx < my dau lt2 := (1 = 1)
+    mez kiv mx = my dau lt2 := x > y
+    mez lt2 := (1 = 0)
+  nelo;
+
+  soru
+    wob k, v;
+    wob hup a[1:20];
+    v := random(1 = 1);
+    rax k := 1 jeb 1 gom 20 pul a[k] := random(1 = 0);
+    sort(a, 20, lt);
+    rax k := 1 jeb 1 gom 20 pul soru skn(1, a[k]); sks(1, "\n") nelo;
+    sort(a, 20, lt2);
+    rax k := 1 jeb 1 gom 20 pul soru skn(1, a[k]); sks(1, "\n") nelo
+  nelo
+nelo

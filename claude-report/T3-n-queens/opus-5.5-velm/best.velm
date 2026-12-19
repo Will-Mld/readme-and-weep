@@ -1,0 +1,38 @@
+soru
+  wob n, full, count;
+
+  dov place(c, l, r, p);
+    wob c, l, r, p;
+  soru
+    wob cc, ll, rr, pp;
+    cc := c;
+    ll := l;
+    rr := r;
+    pp := p;
+    kiv cc = full - 1 dau count := count + 1;
+    kiv cc < full - 1 & pp < full dau
+    soru
+      kiv entier(cc / pp) - 2 * entier(cc / (2 * pp)) = 0
+        & entier(ll / pp) - 2 * entier(ll / (2 * pp)) = 0
+        & entier(rr / pp) - 2 * entier(rr / (2 * pp)) = 0 dau
+        place(cc + pp, (ll + pp) * 2, entier((rr + pp) / 2), 1);
+      place(cc, ll, rr, pp * 2)
+    nelo
+  nelo;
+
+  dov board;
+  soru
+    n := n + 1;
+    full := full * 2;
+    count := 0;
+    place(0, 0, 0, 1);
+    skn(1, entier(n));
+    skn(1, entier(count));
+    sks(1, "\n");
+    kiv n < 10 dau board
+  nelo;
+
+  n := 0;
+  full := 1;
+  board
+nelo

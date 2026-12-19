@@ -1,0 +1,1668 @@
+Below is the defining document of the programming language Velm. Treat it as the authoritative definition of the language.
+
+<report>
+### Summary
+
+The report gives a complete defining description of the algorithmic language Velm. This is a language suitable for expressing a large class of numerical processes in a form sufficiently concise for direct automatic translation into the language of programmed automatic computers.
+
+The introduction explains the notions reference language, publication language, and hardware representations.
+
+In the first chapter a survey of the basic constituents and features of the language is given, and the formal notation, by which the syntactic structure is defined, is explained.
+
+The second chapter lists all the basic symbols, and the syntactic units known as identifiers, numbers, and strings are defined. Further some important notions such as quantity and value are defined.
+
+The third chapter explains the rules for forming expressions and the meaning of these expressions. Three different types of expressions exist: arithmetic, Boolean (logical), and designational.
+
+The fourth chapter describes the operational units of the language, known as statements. The basic statements are: assignment statements (evaluation of a formula), zaq statements (explicit break of the sequence of execution of statements), dummy statements, and procedure statements (call for execution of a closed process, defined by a procedure declaration). The formation of more complex structures, having statement character, is explained. These include: conditional statements, for statements, compound statements, and blocks.
+
+In the fifth chapter the units known as declarations, serving for defining permanent properties of the units entering into a process described in the language, are defined.
+
+The report ends with two detailed examples of the use of the language and an alphabetic index of definitions.
+
+## Introduction
+
+Three different levels of language are recognized, namely a Reference Language, a Publication Language, and several Hardware Representations.
+
+##### Reference Language
+
+-  It is the working language of the committee.
+-  It is the defining language.
+-  The characters are determined by ease of mutual understanding and not by any computer limitations, coders notation, or pure mathematical notation.
+-  It is the basic reference and guide for compiler builders.
+-  It is the guide for all hardware representations.
+-  It is the guide for transliterating from publication language to any locally appropriate hardware representations.
+-  The main publications of the language itself will use the reference representation.
+
+##### Publication Language
+
+-  The publication language admits variations of the reference language according to usage of printing and handwriting (e.g. subscripts, spaces, exponents, Greek letters).
+-  It is used for stating and communicating process.
+-  The characters used may be different in different countries, but univocal correspondence with reference representation must be secured.
+
+##### Hardware Representations
+
+-  Each of these is a condensation of the reference language enforced by the limited number of characters on the standard input equipment.
+-  Each one of these uses the character set of a particular computer and is the language accepted by a translator for that computer.
+-  Each of these must by accompanied by a special set of rules for transliterating from publication or reference language.
+
+For transliteration between the reference language and a language suitable for publications, among others, the following rules are recommended.
+
+```
+
+Reference Language              Publication Language
+
+Subscript brackets [ ]          Lowering of the line between the
+                                brackets and removal of the brackets.
+
+Exponentiation ↑                Raising the exponent.
+
+Parentheses ()                  Any form of parentheses, brackets,
+                                braces.
+
+Basis of ten ₁₀                  Raising of the ten and of the following
+                                integral number, inserting of the
+                                intended multiplication sign.
+
+```
+
+## Description of the reference language
+
+
+- 1. Structure of the language
+- 2. Basic symbols, identifiers, numbers, and strings
+- 3. Expressions
+- 4. Statements
+- 5. Declarations
+- Examples of procedure declarations
+- Alphabetic index of concepts and syntactic units
+- Note
+
+### 1. Structure of the language
+
+As stated in the introduction, the algorithmic language has three different kinds of representations -- reference, hardware, and publication -- and the development described in the sequel is in terms of the language are represented by a given set of symbols -- and it is only in the choice of symbols that the other two representations may differ. Structure and content must be the same for all representations.
+
+The purpose of the algorithmic language is to describe computational processes. The basic concept used for the description of calculating rules is the well known arithmetic expression containing as constituents numbers, variables, and functions. From such expressions are compounded, by applying rules of arithmetic composition, self-contained units of the language -- explicit formulae -- called assignment statements.
+
+To show the flow of computational processes, certain non-arithmetic statements and statement clauses are added which may describe e.g., alternatives, or iterative repetitions of computing statements. Since it is necessary for the function of the statements that one statement refers to another, statements may be provided with labels. A sequence of statements may be enclosed between the statement brackets **soru** and **nelo** to form a compound statement.
+
+Statements are supported by declarations which are not themselves computing instructions, but inform the translator of the existence and certain properties of objects appearing in statements, such as the class of numbers taken on as values by a variable, the dimension of an array of numbers, or even the set of rules defining a function. A sequence of declarations followed by a sequence of statements and enclosed between **soru** and **nelo** constitutes a block. Every declaration appears in a block in this way and is valid only for that block.
+
+A program is a block or compound statement which is not contained within another statement and which makes no use of other statements not contained within it.
+
+In the sequel the syntax and semantics of the language will be given (1).
+
+(1)
+
+Whenever the precision of arithmetic is stated as being in general not specified, or the outcome of a certain process is left undefined or said to be undefined, this is to be interpreted in the sense that a program only fully defines a computational process if the accompanying information specifies the precision assumed, the kind of arithmetic assumed, and the course of action to be taken in all such cases as may occur during the execution of the computation.
+
+#### 1.1 Formalism for syntactic description.
+
+The syntax will be described with the aid of metalinguistic formulae.
+
+Their interpretation is best explained by an example:
+
+```
+
+    <ab> ::= ( | [ | <ab> ( | <ab> <d>
+
+```
+
+Sequences of characters enclosed in the bracket <> represent metalinguistic variables whose values are sequences of symbols. The marks ::= and | (the latter with the meaning of **or**) are metalinguistic connectives. Any mark in a formula, which is not a variable or a connective, denotes itself (or the class of marks which are similar to it). Juxta position of marks and/or variables in a formula signifies juxtaposition of the sequences denoted. Thus the formula above gives a recursive rule for the formation of values of the variable <ab>. It indicates that <ab> may have the value ( or [ or that given some legitimate value of <ab>, another may be formed by following it with the character ( or by following it with some value of the variable <d>. If the values of <d> are the decimal digits, some values of <ab> are:
+
+```
+
+[(((1(37(
+(12345(
+(((
+[86
+
+```
+
+In order to facilitate the study, the symbols used for distinguishing the metalinguistic variables (i.e. the sequence of characters appearing within the brackets <> as ab in the above example) have been chosen to be words describing approximately the nature of the corresponding variable. Where words which have appeared in this manner are used elsewhere in the text they will refer to the corresponding syntactic definition. In addition some formulae have been given in more than one place.
+
+Definition:
+
+```
+
+<empty> ::=
+
+```
+
+(i.e. the null string of symbols).
+
+### 2. Basic symbols, identifiers, numbers, and strings.
+
+### Basic concepts
+
+The reference language is built up from the following basic symbols:
+
+```
+
+<basic symbol> ::= <letter> | <digit> |
+         <logical value> | <delimiter>
+
+```
+
+#### 2.1. Letters
+
+```
+
+<letter> ::= a | b | c | d | e | f | g | h | i | j | k | l |
+        m | n | o | p | q | r | s | t | u | v | w | x | y | z | A |
+        B | C | D | E | F | G | H | I | J | K | L | M | N | O | P |
+        Q | R | S | T | U | V | W | X | Y | Z
+
+```
+
+This alphabet may be arbitrarily restricted, or extended with any other distinctive character (i.e. character not coinciding with any digit, logical value or delimiter).
+
+Letters do not have individual meaning. They are used for forming identifiers and strings (1) (cf. sections 2.4. Identifiers, 2.6. Strings).
+
+(1)
+
+It should be particularly noted that throughout the reference language underlining [here this looks like **underlined**; N.L.] is used for defining independent basic symbols (see sections 2.2.2 and 2.3). These are understood to have no relation to the individual letters of which they are composed. Within the present report underlining will be used for no other purposes.
+
+#### 2.2. Digits and logical values
+
+**2.2.1 Digits.**
+
+```
+
+<digit> ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+
+```
+
+Digits are used for forming numbers, identifiers, and strings.
+
+**2.2.2 Logical values.**
+
+```
+
+<logical value> ::= **lej** | **pyx**
+
+```
+
+The logical values have a fixed obvious meaning.
+
+#### 2.3. Delimiters
+
+```
+
+<delimiter> ::= <operator> | <separator> | <bracket> |
+        <declarator> | <specificator>
+
+<operator> ::= <arithmetic operator> | <relational operator> |
+        <logical operator> | <sequential operator>
+
+<arithmetic operator> ::= + | - | × | / | ÷ | ↑
+
+<relational operator> ::= < | ≤ | = | ≥ | > | ≠
+
+<logical operator> ::= ≡ | ⊃ | ∨ | ∧ | ¬
+
+<sequential operator> ::= **zaq** | **kiv** | **dau** |
+        **mez** | **rax** | **pul** (2)
+
+<separator> ::= , | . | ₁₀ | : | ; | := | ␣ | **jeb** |
+        **gom** | **fub** | **lyn**
+
+<bracket> ::= ( | ) | [ | ] | ` | ' | **soru** | **nelo**
+
+<declarator> ::= **bix** | **cay** | **tek** |
+        **wob** | **hup** | **ruz** |
+        **dov**
+
+<specificator> ::= **fen** | **gix** |
+        **vok**
+
+```
+
+(2)
+
+**pul** is used in for statements.
+
+Delimiters have a fixed meaning which for the most part is obvious or else will be given at the appropriate place in the sequel.
+
+Typographical features such as blank space or change to a new line have no significance in the reference language. They, however, be used freely for facilitating reading.
+
+For the purpose of including text among the symbols of a program the following "comment" conventions hold:
+
+   The sequence of basic symbols:
+
+```
+
+; **lyn** <any sequence not containing ;>;
+**soru lyn** <any sequence not containing ;>;
+**nelo** <any sequence not containing **nelo** or ; or **mez**>
+
+```
+
+       is equivalent to
+
+```
+
+;
+**soru nelo**
+
+```
+
+By equivalence is here meant that any of the three structures shown in the left hand column may be replaced, in any occurrence outside of strings, by the symbol shown in the same line in the right hand column without any effect on the action of the program. It is further understood that the comment structure encountered first in the text when reading from left to right has precedence in being replaced over later structures contained in the sequence.
+
+#### 2.4. Identifiers
+
+**2.4.1. Syntax.**
+
+```
+
+<identifier> ::= <letter> | <identifier>
+        <letter> | <identifier> <digit>
+
+```
+
+**2.4.2. Examples.**
+
+```
+
+q
+Soup
+V17a
+a34kTMNs
+MARILYN
+
+```
+
+**2.4.3. Semantics.** Identifiers have no inherent meaning, but serve for the identification of simple variables, arrays, labels, switches, and procedures. They may be chosen freely (cf. however section 3.2.4. Standard functions).
+
+The same identifiers cannot be used to denote two different quantities except when these quantities have disjoint scopes as defined by the declarations of the program (cf section 2.7. Quantities, kinds and scopes and section 5. Declarations).
+
+#### 2.5. Numbers
+
+**2.5.1 Syntax.**
+
+```
+
+<unsigned integer> ::= <digit> | <unsigned integer>
+         <digit>
+
+<integer> ::= <unsigned integer> | + <unsigned integer> |
+        - <unsigned integer>
+
+<decimal fraction> ::= . <unsigned integer>
+
+<exponential part> ::= ₁₀ <integer>
+
+<decimal number> ::= <unsigned integer> | <decimal fraction> |
+        <unsigned integer> <decimal fraction>
+
+<unsigned number> ::= <decimal number> | <exponential part> |
+        <decimal number> <exponential part>
+
+<number> ::= <unsigned number> | + <unsigned number> |
+        - <unsigned number>
+
+```
+
+**2.5.2. Examples.**
+
+```
+
+  0               -200.084                -.083₁₀-02
+177               + 07.43₁₀8                -₁₀7
+   .5384             9.34₁₀+10               ₁₀-4
+ +0.7300             2₁₀-4                  +₁₀+5
+
+```
+
+**2.5.3. Semantics.** Decimal numbers have their conventional meaning. The exponent part is scale factor expressed as an integral power of 10.
+
+**2.5.4. Types.** Integers are of the type **tek**. All other numbers are of type **wob** (cf. section 5.1 Type declarations).
+
+#### 2.6. Strings
+
+**2.6.1. Syntax.**
+
+```
+
+<proper string> ::=
+        <any sequence of symbols not containing ` or ' >
+        | <empty>
+
+<open string> ::= <proper string> `<open string>' |
+        <open string><open string>
+
+<string> ::= `<open string>'
+
+```
+
+**2.6.2. Examples.**
+
+```
+
+`5k,,-`[[[`∧=/:'Tt''
+`This␣is␣a␣`string''
+
+```
+
+**2.6.3. Semantics.** In order to enable the language to handle arbitrary sequences of basic symbols the string quotes ` and ' are introduced. The symbol ␣ denotes a space. It has no significance outside strings. Strings are used as actual parameters of procedures (cf. sections 3.2. Function designators and 4.7. Procedure Statements).
+
+#### 2.7. Quantities, kinds and scopes
+
+The following kinds of quantities are distinguished: simple variables, arrays, labels, switches, and procedures.
+
+The scope of a quantity is the set of statements and expressions in which the declaration of the identifier associated with that quantity is valid. For labels see section 4.1.3.
+
+#### 2.8. Values and types
+
+A value is an ordered set of numbers (special case: a single number), an ordered set of logical values (special case: a single logical value), or a label.
+
+Certain of the syntactic units are said to possess values. These values will in general change during the execution of the program The values of expressions and their constituents are defined in section 3. The value of an array identifier is the ordered set of values of the corresponding array of subscripted variables (cf. section 3.1.4.1).
+
+The various ``types'' (**tek**, **wob**, **cay**) basically denote properties of values. The types associated with syntactic units refer to the values of these units.
+
+### 3. Expressions
+
+In the language the primary constituents of the programs describing algorithmic processes are arithmetic, Boolean, and designational expressions. Constituents of the expressions, except for certain delimiters, are logical values, numbers, variables, function designators, and elementary arithmetic, relational, logical, and sequential operators. Since the syntactic definition of both variables and function designators contains expressions, the definition of expressions, and their constituents, is necessarily recursive.
+
+```
+
+<expression> ::= <arithmetic expression> |
+        <Boolean expression> | <designational expression>
+
+```
+
+#### 3.1. Variables
+
+**3.1.1. Syntax**
+
+```
+
+<variable identifier> ::= <identifier>
+
+<simple variable> ::= <variable identifier>
+
+<subscript expression> ::= <arithmetic expression>
+
+<subscript list> ::= <subscript expression> |
+        <subscript list> , <subscript expression>
+
+<array identifier> ::= <identifier>
+
+<subscripted value> ::= <array identifier>
+        [ <subscripted list> ]
+
+<variable> ::= <simple variable> | <subscripted variable>
+
+```
+
+**3.1.2. Examples**
+
+```
+
+epsilon
+detA
+a17
+Q[7,2]
+x[sin(n×pi/2),Q[3,n,4]]
+
+```
+
+**3.1.3. Semantics.** A variable is a designation given to a single value. This value may be used in expressions for forming other values and may be changed at will by means of assignment statements (section 4.2). The type of the value of a particular variable is defined in the declaration for the variable itself (cf. section 5.1. Type declarations) or for the corresponding array identifier (cf. section 5.2. Array declarations),
+
+**3.1.4. Subscripts.**
+ 3.1.4.1. Subscripted variables designate values which are components of multidimensional arrays (cf. section 5.2. Array declarations). Each arithmetic expression of the subscript list occupies one subscript position of the subscripted variable and is called a subscript. The complete list of subscripts is enclosed in the subscript brackets [ ]. The array component referred to by a subscripted variable is specified by the actual numerical value of its subscripts (cf. section 3.3. Arithmetic expressions).
+
+3.1.4.2. Each subscript position acts like a variable of type **tek** and the evaluation of the subscript is understood to be equivalent to an assignment to this fictitious variable (cf. section 4.2.4). The value of the subscripted variable is defined only if the value of the subscript expression is not smaller than the lower bound and is smaller than the upper bound of its subscript position (cf. section 5.2. Array declarations).
+
+#### 3.2. Function designators
+
+**3.2.1. Syntax**
+
+```
+
+<procedure identifier> ::= <identifier>
+
+<actual parameter> ::= <string> | <expression> |
+        <array identifier> | <switch identifier> |
+        <procedure identifier>
+
+<letter string> ::= <letter> | <letter string> <letter>
+
+<parameter delimiter> ::= , | ) <letter string> : (
+
+<actual parameter list> ::= <actual parameter> |
+        <actual parameter list> <parameter delimiter>
+        <actual parameter>
+
+<actual parameter part> ::= <empty> |
+        ( <actual parameter list> )
+
+<function designator> ::= <procedure identifier>
+        <actual parameter part>
+
+```
+
+**3.2.2. Examples**
+
+```
+
+sin(a-b)
+J(v+s,n)
+R
+S(s-5) Temperature: (T) Pressure: (P)
+Compile (`:=') Stack: (Q)
+
+```
+
+**3.2.3. Semantics.** Function designators define single numerical or logical values which result through the application of given sets of rules defined by a procedure declaration (cf. section 5.4. Procedure declarations) to fixed sets of actual parameters. The rules governing specification of actual parameters are given in section 4.7. Procedure statements. Not every procedure declaration defines the value of a function designator.
+
+**3.2.4. Standard functions.** Certain identifiers should be reserved for the standard functions of analysis, which will be expressed as procedures. It is recommended that this reserved list should contain:
+
+- [abs (E)] for the modulus (absolute value) of the value of the expression E
+- [sign (E)] for the sign of the value of E (+1 for E>0, 0 for E=0, -1 for E<0)
+- [sqrt (E)] for the square root of the value of E
+- [sin (E)] for the sine of the value of E
+- [cos (E)] for the cosine of the value of E
+- [arctan (E)] for the principal value of the arctangent of the value of E
+- [ln (E)] for the natural logarithm of the value of E
+- [exp (E)] for the exponential function of the value of E (e ↑ E)
+
+These functions are all understood to operate indifferently on arguments both of type **wob** and **tek**. They will all yield values of type **wob**, except for sign (E) which will have values of type **tek**. In a particular representation these function may be available without explicit declarations (cf. section 5. Declarations).
+
+**3.2.5. Transfer functions.** It is understood that transfer functions between any pair of quantities and expressions my be defined. Among the standard functions it is recommended that there be one, namely
+
+```
+
+    entier (E),
+
+```
+
+which ``transfers'' an expression of real type to one of integer type, and assigns to it the value which is the largest integer not greater than the value of E.
+
+#### 3.3. Arithmetic expressions
+
+**3.3.1. Syntax**
+
+```
+
+<adding operator> ::= + | -
+
+<operator> ::= + | - | × | / | ÷ | ↑
+
+<primary> ::= <unsigned number> | <variable> |
+        <function designator> | ( <arithmetic expression> )
+
+<sequence> ::= <primary> | <primary> <operator> <sequence>
+
+<simple arithmetic expression> ::= <sequence> |
+        <adding operator> <primary> |
+        <adding operator> <primary> <operator> <sequence>
+
+<if clause> ::= **kiv** <Boolean expression> **dau**
+
+<arithmetic expression> ::= <simple arithmetic expression> |
+        <if clause> <simple arithmetic expression>
+        **mez** <arithmetic expression>
+
+```
+
+**3.3.2. Examples.**
+
+Primaries:
+
+```
+
+7.394₁₀-8
+sum
+w[i+2,8]
+cos(y+z×3)
+(a-3/y+vu↑8)
+
+```
+
+Sequences:
+
+```
+
+omega
+sum↑cos(y+z×3)
+7.394₁₀-8↑w[i+2,8]↑(a-3/y+vu↑8)
+omega×sum↑cos(y+z×3)/7.394₁₀-8↑w[i+2,8]↑(a-3/y+vu↑8)
+
+```
+
+ Simple arithmetic expressions:
+
+```
+
+U-Yu+omega×sum↑cos(y+z×3)/7.394₁₀-8↑w[i+2,8]↑
+        (a-3/y+vu↑8)
+
+```
+
+Arithmetic expressions:
+
+```
+
+w×u-Q(S+Cu)↑2
+**kiv** q>0 **dau** S+3×Q/A **mez** 2×S+3×q
+**kiv** a<0 **dau** U+V **mez** **kiv** a×b>17 **dau** U/V **mez** **kiv** k≠y **dau**
+        V/U **mez** 0
+a×sin(omega×t)
+0.57₁₀12×a[N×(N-1)/2,0]
+(A×arctan(y)+Z)↑(7+Q)
+**kiv** q **dau** n-1 **mez** n
+**kiv** a<0 **dau** A/B **mez** **kiv** b=0 **dau** B/A **mez** z
+
+```
+
+**3.3.3. Semantics.** An arithmetic expression is a rule for computing a numerical value. In case of simple arithmetic expressions this value is obtained by executing the indicated arithmetic operations on the actual numerical values of the primaries of the expression, as explained in detail in section 3.3.4 below. The actual numerical value for a primary is obvious in the case of numbers. For variables it is the current value (assigned last in the dynamic sense), and for function designators it is the value arising from the computing rules defining the procedure (cf. section 5.4.4. Values of function designators) when applied to the current values of the procedure parameters given in the expression. Finally, for arithmetic expressions enclosed in parentheses the value must through a recursive analysis be expressed in terms of the values of primaries of the other three kinds.
+
+In the more general arithmetic expression, which include if clauses, one out of several simple arithmetic expressions is selected on the basis of the actual values of the Boolean expression (cf. section 3.4. Boolean expressions). This selection is made as follows: The Boolean expressions of the if clauses are evaluated one by one in the sequence from left to right until one having the value **lej** is found. The value of the arithmetic expression is then the value of the first arithmetic expression following this Boolean (the largest arithmetic expression found in this position is understood). The construction:
+
+```
+
+**mez** <simple arithmetic expression>
+
+```
+
+is equivalent to the construction:
+
+```
+
+**mez kiv lej dau** <simple arithmetic expression>
+
+```
+
+**3.3.4. Operators and types.** Apart from the Boolean expressions of if clauses, the constituents of simple arithmetic expressions must be of types **wob** or **tek** (cf. section 5.1. Type declarations). The meaning of the basic operators and the types of the expressions to which they lead are given by the following rules:
+
+3.3.4.1. The operators +, -, and × have the conventional meaning (addition, subtraction, and multiplication). The type of the expression will by **tek** if both of the operands are of **tek** type, otherwise **wob**.
+
+3.3.4.2. The operations <primary> / <sequence> and <primary> ÷ <sequence> both denote division, the value of the primary being divided by the value of the sequence. Thus for example
+
+```
+
+a/b×7/(p-q)×v/s
+
+```
+
+means
+
+```
+
+a/(b×(7/((p-q)×(v/s))))
+
+```
+
+The operator / is defined for all four combinations of types **wob** and **tek** and will yield results of **wob** type in any case. The operator ÷ is defined only for two operands of type **tek** and will yield a result of type **tek**, mathematically defined as follows:
+
+```
+
+a ÷ b = sign(a/b) × entier(abs(a/b))
+
+```
+
+ (cf. sections 3.2.4 and 3.2.5).
+
+3.3.4.3. The operation <primary> ↑ <sequence> denotes exponentiation, where the primary is the base and the sequence is the exponent. Thus for example
+
+```
+
+2 ↑ n ↑ k  means  2↑(n↑k)
+
+```
+
+ while
+
+```
+
+(2 ↑ n) ↑ k  means  (2↑n)↑k
+
+```
+
+Writing i for a number of **tek** type, r for a number of **wob** type, and a for a number of either **tek** or **wob** type, the result is given by the following rules:
+
+```
+
+a ↑ i
+
+    if i>0:  a×a×...×a (i times), of the same type as a.
+    if i=0:  if a≠0:  1, of the same type as a.
+              if a=0:  undefined.
+    if i<0,  if a≠0:  1/(a×a×a×...×a) (the denominator has
+                        -i factors), of type **wob**.
+              if a=0:  undefined.
+
+a ↑ r
+
+    if a>0:  exp(r×ln(a)), of type **wob**.
+    if a=0,  if r>0:  0.0, of type **wob**.
+              if r≤0:  undefined.
+    if a<0:  always undefined.
+
+```
+
+**3.3.5. Order of operations.** The operators +, -, ×, /, ÷ and ↑ all have the same rank. According to the syntax given in section 3.3.1 the sequence of operations within a simple arithmetic expression is from right to left, with the following additional rules:
+
+3.3.5.1. In a sequence P1 o1 P2 o2 ... Pn, where the P are primaries and the o are operators, the operator o1 is applied to the value of P1 and the value of the sequence P2 o2 ... Pn. Thus for example
+
+```
+
+a-b-c      means  a-(b-c)
+2×3+4      means  2×(3+4)
+a+b×c↑d    means  a+(b×(c↑d))
+
+```
+
+so that 2×3+4 has the value 14 and 10-3-2 has the value 9.
+
+3.3.5.2. An adding operator standing in front of a simple arithmetic expression belongs to the first primary only. Thus
+
+```
+
+-a×b+c    means  (-a)×(b+c)
+-2↑2       means  (-2)↑2
+
+```
+
+3.3.5.3. The expression between a left parenthesis and the matching right parenthesis is evaluated by itself and this value is used in subsequent calculations. Consequently the desired order of execution of operations within an expression can always be arranged by appropriate positioning of parentheses.
+
+**3.3.6. Arithmetics of wob quantities.** Numbers and variables of type **wob** must be interpreted in the sense of numerical analysis, i.e. as entities defined inherently with only a finite accuracy. Similarly, the possibility of the occurrence of a finite deviation from the mathematically defined result in any arithmetic expression is explicitly understood. No exact arithmetic will be specified, however, and it is indeed understood that different hardware representations may evaluate arithmetic expressions differently. The control of the possible consequences of such differences must be carried out by the methods of numerical analysis. This control must be considered a part of the process to be described, and will therefore be expressed in terms of the language itself.
+
+#### 3.4. Boolean expressions
+
+**3.4.1. Syntax.**
+
+```
+
+<relational operator> ::= < | ≤ | = | ≥ | > | ≠
+
+<relation> ::= <simple arithmetic expression>
+        <relational operator> <simple arithmetic expression>
+
+<Boolean primary> ::= <logical value> | <variable> |
+        <function designator> | <relation> |
+        ( <Boolean expression> )
+
+<Boolean secondary> ::= <Boolean primary> |
+        ¬ <Boolean primary>
+
+<Boolean factor> ::= <Boolean secondary> |
+        <Boolean factor> ∧ <Boolean secondary>
+
+<Boolean term> ::= <Boolean factor> |
+        <Boolean term> ∨ <Boolean factor>
+
+<implication> ::= <Boolean term> |
+        <implication> ⊃ <Boolean term>
+
+<simple Boolean> ::= <implication> | <simple Boolean>
+        ≡ <implication>
+
+<Boolean expression> ::= <simple Boolean> | <if clause>
+        <simple Boolean> **mez** <Boolean expression>
+
+```
+
+**3.4.2. Examples.**
+
+```
+
+x=-2
+Y>V∨z<q
+a+b>-5∧z-d>q↑2
+p∧q∨x≠y
+g≡¬a∧b∧¬c∨d∨e⊃¬ f
+**kiv** k<1 **dau** s<w **mez** h ≤ c
+**kiv kiv kiv** a **dau** b **mez** c **dau** d **mez** f **dau** g **mez** h < k
+
+```
+
+**3.4.3. Semantics.** A Boolean expression is a rule for computing a logical value. The principles of evaluation are entirely analogous to those given for arithmetic expressions in section 3.3.3.
+
+**3.4.4. Types.** Variables and function designators entered as Boolean primaries must be declared **cay** (cf. section 5.1. Type declarations and section 5.4.4. Value of function designators).
+
+**3.4.5. The operators.** Relations take on the value **lej** whenever the corresponding relation is satisfied for the expressions involved, otherwise **pyx**.
+
+The meaning of the logical operators ¬ (not), ∧ (and), ∨ (or), ⊃ (implies), and ≡ (equivalent), is given by the following function table.
+
+b1
+b2
+
+**pyx pyx pyx lej lej pyx lej lej**
+
+¬ b1
+b1 ∧ b2
+b1 ∨ b2
+b1 ⊃ b2
+b1 ≡ b2
+
+**lej pyx pyx lej lej lej pyx lej lej pyx pyx pyx lej pyx pyx pyx lej lej lej lej** **3.4.6. Precedence of operators.** The sequence of operations within one expression is generally from left to right, with the following additional rules:
+
+3.4.6.1. According to the syntax given in section 3.4.1 the following rules of precedence hold:
+
+first:
+
+arithmetic expressions according to section 3.3.5.
+
+second:
+
+< ≤ = ≥ > ≠
+
+third:
+
+¬
+
+fourth:
+
+∧
+
+fifth:
+
+∨
+
+sixth:
+
+⊃
+
+seventh:
+
+≡
+
+3.4.6.2. The use of parentheses will be interpreted in the sense given in section 3.3.5.2.
+
+#### 3.5. Designational expressions
+
+**3.5.1. Syntax.**
+
+```
+
+<label> ::= <identifier> | <unsigned integer>
+
+<switch identifier> ::= <identifier>
+
+<switch designator> ::= <switch identifier>
+        [<subscript expression>]
+
+<simple designational expression> ::= <label> |
+        <switch designator> | (<designational expression>)
+
+<designational expression> ::= <simple designational expression> |
+        <if clause> <simple designational expression>
+        **mez** <designational expression>
+
+```
+
+**3.5.2. Examples.**
+
+```
+
+17
+p9
+Coose[n-1]
+Town [**kiv** y<0 **dau** N **mez** N+1]
+**kiv** Ab<c **dau** 17 **mez** q[**kiv** w ≤ 0 **dau** 2 **mez** n]
+
+```
+
+**3.5.3. Semantics.** A designational expression is a rule for obtaining a label of a statement (cf. section 4. Statements). Again the principle of the evaluation is entirely analogous to that of arithmetic expressions (section 3.3.3). In the general case the Boolean expression of the if clauses will select a simple designational expression. If this is a label the desired result is already found. A switch designator refers to the corresponding switch declaration (cf. section 5.3. Switch declarations) and by the actual numerical value of its subscript expression selects one of the designational expressions listed in the switch declaration by counting these from left to right. Since the designational expression thus selected may again by a switch designator this evaluation is obviously a recursive process.
+
+**3.5.4. The subscript expression.** The evaluation of the subscript expression is analogous to that of subscripted variables (cf. section 3.1.4.2). The value of a switch designator is defined only if the subscript expression assumes one of the positive values 1, 2, 3, ..., n, where n is the number of entries in the switch list.
+
+**3.5.5. Unsigned integers as labels.** Unsigned integers used as labels have the property that leading zeroes do not affect their meaning, e.g. 00127 denotes the same label as 217.
+
+### 4. Statements
+
+The units of operation within the language are called statements. The will normally be executed consecutively as written. However, this sequence of operations may be broken by zaq statements, which define their successor explicitly, and shortened by conditional statements, which may cause certain statements to be skipped.
+
+In order to make it possible to define a specific dynamic succession, statements may be provided with labels.
+
+Since sequences of statements may be grouped together into compound statements and blocks the definition of statement must necessarily be recursive. Also since declarations, described in section 5, enter fundamentally into the syntactic structure, the syntactic definition of statements must suppose declarations to be already defined.
+
+#### 4.1. Compound statements and blocks
+
+**4.1.1 Syntax**
+
+```
+
+<unlabelled basic statement> ::= <assignment statement> |
+        <zaq statement> | <dummy statement> |
+        <procedure statement>
+
+<basic statement> ::= <unlabelled basic statement> |
+        <label>: <basic statement>
+
+<unconditional statement> ::= <basic statement> |
+        <compound statement> | <block>
+
+<statement> ::= <unconditional statement> |
+        <conditional statement> | <for statement>
+
+<compound tail> ::= <statement> **nelo** |
+        <statement> ; <compound tail>
+
+<block head> ::= **soru** <declaration> |
+        <block head> ; <declaration>
+
+<unlabelled block> ::= <block head> ; <compound tail>  [missing in original paper; N.L.]
+
+<unlabelled compound> ::= **soru** <compound tail>
+
+<compound statement> ::= <unlabelled compound> |
+        <label>: <compound statement>
+
+<block> ::= <unlabelled block> | <label>: <block>
+
+<program> ::= <block> | <compound statement>
+
+```
+
+This syntax may be illustrated as follows: Denoting arbitrary statements, declarations, and labels, by the letters S, D, L, respectively, the basic syntactic units take the forms:
+
+Compound statement:
+
+```
+
+L:L: ... **soru** S; S; ... S; S **nelo**
+
+```
+
+ Block:
+
+```
+
+L:L: ... **soru** D; D; .. D; S; S; ... S; S **nelo**
+
+```
+
+It should by kept in mind that each of the statements S may again be a complete compound statement or a block.
+
+**4.1.2. Examples.**
+
+Basic statements:
+
+```
+
+a:=p+q
+**zaq** Naples
+Start: Continue: W:=7.993
+
+```
+
+Compound statements:
+
+```
+
+**soru** x:=0; **rax** y:=1 **jeb** 1 **gom** n+1 **pul** x:=x+A[y];
+        **kiv** x>q **dau** **zaq** STOP **mez** **kiv** x>w-2 **dau** **zaq** S;
+        Aw: St: W:=x+bob **nelo**
+
+```
+
+Block:
+
+```
+
+Q: **soru tek** i, k; **wob** w;
+    **rax** i:=1 **jeb** 1 **gom** m+1 **pul** **rax** k:=i+1 **jeb** 1 **gom** m+1 **pul** **soru** w:=A[i,k];
+            A[i,k]:=A[k,i];
+            A[k,i]:=w **nelo** for i and k
+   **nelo** block Q
+
+```
+
+**4.1.3. Semantics.** Every block automatically introduces a new level of nomenclature. This is realized as follows: Any identifier occurring within the block my through a suitable declaration (cf. section 5. Declarations) be specified to be local to the block in question. This means (a) that the entity represented by this identifier inside the blocks has no existence outside it and (b) that any entity represented by this identifier outside the block is completely inaccessible inside the block.
+
+Identifiers (except those representing labels) occurring within a block and not being declared to this block will be non-local to it, i.e. will represent the same entity inside the block and in the level immediately outside it. A label separated by a colon from a statement, i.e. labelling that statement, behaves as though declared in the head of the smallest embracing block, i.e. the smallest block whose brackets **soru** and **nelo** enclose that statement. In this context a procedure body must be considered as if it were enclosed by **soru** and **nelo** and treated as a block.
+
+Since a statement of a block may again itself be a block the concepts local and non-local to a block must be understood recursively. Thus an identifier, which is non-local to a block A, may or may not be non-local to the block B in which A is one statement.
+
+#### 4.2. Assignment statements
+
+**4.2.1. Syntax.**
+
+```
+
+<left part> ::= <variable> := | <procedure identifier> :=
+
+<left part list> ::= <left part> | <left part list>
+        <left part>
+
+<assignment statement> ::= <left part list>
+        <arithmetic expression> | <left part list>
+        <Boolean expression>
+
+```
+
+**4.2.2. Examples.**
+
+```
+
+s:=p[0]:=n:=n+1+s
+n:=n+1
+A:=B/C-v-q×S
+S[v,k+2]:=3-arctan(s×zeta)
+V:=Q>Y∧Z
+
+```
+
+**4.2.3. Semantics.** Assignment statements serve for assigning the value of an expression to one or several variables or procedure identifiers. Assignment to a procedure identifier may only occur within the body of a procedure defining the value of a function designator (cf. section 5.4.4). The process will in the general case be understood to take place in three steps as follows:
+
+4.2.3.1. Any subscript expression occurring in the left part variables are evaluated in sequence from left to right.
+
+4.2.3.2. The expression of the statement is evaluated.
+
+4.2.3.3. The value of the expression is assigned to all the left part variables, with any subscript expressions having values as evaluated in step 4.2.3.1.
+
+**4.2.4. Types.** The type associated with all variables and procedure identifiers of a left part list must be the same. If the type is **cay**, the expression must likewise be **cay**. If the type is **wob** or **tek**, the expression must be arithmetic. If the type of the arithmetic expression differs from that associated with the variables and procedure identifiers, appropriate transfer functions are understood to be automatically invoked. For transfer from **wob** to **tek** type the transfer function is understood to yield a result equivalent to
+
+```
+
+    entier(E+0.5)
+
+```
+
+where E is the value of the expression. The type associated with a procedure identifier is given by the declarator which appears as the first symbol of the corresponding procedure declaration (cf. section 5.4.4).
+
+#### 4.3. Zaq statements
+
+**4.3.1. Syntax**
+
+```
+
+<zaq statement> ::= **zaq** <designational expression>
+
+```
+
+**4.3.2. Examples.**
+
+```
+
+**zaq** 8
+**zaq** exit [n+1]
+**zaq** Town [**kiv** y<0 **dau** N **mez** N+1]
+**zaq kiv** Ab<c **dau** 17 **mez** q [**kiv** w<0 **dau** 2 **mez** n]
+
+```
+
+**4.3.3. Semantics.** A zaq statement interrupts the normal sequence of operations, defined by the write-up of statements, by defining its successor explicitly by the value of a designational expression. Thus the next statement to be executed will be the one having this value as its label.
+
+**4.3.4. Restriction.** Since labels are inherently local, no zaq statement can lead from outside into a block. A zaq statement may, however, lead from outside into a compound statement.
+
+**4.3.5. Zaq an undefined switch designator.** A zaq statement is equivalent to a dummy statement if the designational expression is a switch designator whose value is undefined.
+
+#### 4.4. Dummy statements
+
+**4.4.1. Syntax**
+
+```
+
+<dummy statement> ::= <empty>
+
+```
+
+**4.4.2. Examples.**
+
+```
+
+L:
+**soru** ....; John: **nelo**
+
+```
+
+**4.4.3. Semantics.** A dummy statement executes no operation. It may serve to place a label.
+
+#### 4.5. Conditional statements
+
+**4.5.1. Syntax**
+
+```
+
+<if clause> ::= **kiv** <Boolean expression> **dau**
+
+<unconditional statement> ::= <basic statement> |
+        <compound statement> | <block>
+
+<if statement> ::= <if clause> <unconditional statement>
+
+<conditional statement> ::= <if statement> |
+        <if statement> **mez** <statement> |
+        <if clause> <for statement> |
+        <label>: <conditional statement>
+
+```
+
+**4.5.2. Examples.**
+
+```
+
+**kiv** x>0 **dau** n:=n+1
+**kiv** s>u **dau** V: q:=n+m **mez zaq** R
+**kiv** s<0 ∨ P≤Q **dau** AA: **soru kiv** q<v **dau** a:=v/s
+        **mez** y:=2×a **nelo mez kiv** v>s **dau** a:=v-q
+        **mez kiv** v>s-1 **dau zaq** S
+
+```
+
+**4.5.3. Semantics.** Conditional statements cause certain statements to be executed or skipped depending on the running values of specified Boolean expressions.
+
+**4.5.3.1. If statement.** The unconditional statement of an if statement will be executed if the Boolean expression of the if clause is true. Otherwise it will be skipped and the operation will be continued with the next statement.
+
+**4.5.3.2. Conditional statement.** According to the syntax two different forms of conditional statements are possible. These may be illustrated as follows:
+
+```
+
+**kiv** B1 **dau** S1 **mez kiv** B2 **dau** S2 **mez** S3; S4
+
+```
+
+```
+
+**kiv** B1 **dau** S1 **mez kiv** B2 **dau** S2 **mez kiv** B3 **dau** S3; S4
+
+```
+
+Here B1 to B3 are Boolean expressions, while S1 to S3 are unconditional statements. S4 is the statement following the complete conditional statement.
+
+The execution of a conditional statement may be described as follows: The Boolean expression of the if clause are evaluated one after the other in sequence from left to right until one yielding the value **lej** is found. Then the unconditional statement following this Boolean is executed. Unless this statement defines its successor explicitly the next statement to be executed will be S4, i.e. the statement following the complete complete conditional statement. Thus the effect of the delimiter **mez** may be described by saying that it defines the successor of the statement it follows to be the statement following the complete conditional statement.
+
+The construction
+
+```
+
+**mez** <unconditional statement>
+
+```
+
+is equivalent to
+
+```
+
+**mez kiv lej dau** <unconditional statement>
+
+```
+
+If none of the Boolean expressions of the if clauses is true, the effect of the whole conditional statement will be equivalent to that of a dummy statement.
+
+For further explanation the following picture may be useful:
+
+```
+
+               +-----------------+------+
+               ^                 ^      |
+               |                 |      v
+**kiv** B1 **dau** S1 **mez kiv** B2 **dau** S2 **mez** S3; S4
+   |              ^  |               ^
+   v              |  v               |
+   +--------------+  +---------------+
+
+```
+
+**4.5.4. Zaq into a conditional statement.** The effect of a zaq statement leading into a conditional statement follows directly from the above explanation of the effect of **mez**.
+
+#### 4.6. For statements
+
+**4.6.1. Syntax**
+
+```
+
+<for list element> ::= <arithmetic expression> |
+        <arithmetic expression> **jeb** <arithmetic expression>
+        **gom** <arithmetic expression> |
+        <arithmetic expression> **fub** <Boolean expression>
+
+<for list> ::= <for list element> | <for list> ,
+        <for list element>
+
+<for clause> ::= **rax** <variable> := <for list> **pul**
+
+<for statement> ::= <for clause> <statement> |
+        <label>: <for statement>
+
+```
+
+**4.6.2. Examples.**
+
+```
+
+**rax** q:=1 **jeb** s **gom** n **pul** A[q]:=B[q]
+**rax** k:=1,V1×2 **fub** V1<N **pul rax** j:=I+G,L,1 **jeb** 1 **gom** N, C+D **pul** A[k,j]:=B[k,j]
+
+```
+
+**4.6.3. Semantics.** A for clause causes the statement S which it precedes to be repeatedly executed zero or more times. In addition it performs a sequence of assignments to its controlled variable. The process may be visualized by means of the following picture:
+
+```
+
+              +------------------+
+              |                  ^
+              v                  |
+Initialize; test; statement S; advance; successor
+              |                             ^
+              v                             |
+              +-----------------------------+
+
+```
+
+In this picture the word initialize means: perform the first assignment of the for clause. Advance means: perform the next assignment of the for clause. Test determines if the last assignment has been done. If so, the execution continues with the successor of the for statement. If not, the statement following the for clause is executed.
+
+**4.6.4. The for list elements.** The for list gives a rule for obtaining the values which are consecutively assigned to the controlled variable. This sequence of values is obtained from the for list elements by taking these one by one in order in which they are written. The sequence of values generated by each of the three species of for list elements and the corresponding execution of the statement S are given by the following rules:
+
+**4.6.4.1. Arithmetic expression.** This element gives rise to one value, namely the value of the given arithmetic expression as calculated immediately before the corresponding execution of the statement S.
+
+**4.6.4.2. Step-until-element.** An element of the form A **jeb** B **gom** C, where A, B, and C are arithmetic expressions, gives rise to an execution which may be described most concisely in terms of additional Velm statement as follows:
+
+```
+
+     V := A
+L1:  **kiv** (V-C)×sign(B) ≥ 0 **dau** **zaq** ``Element exhausted'';
+     Statement S;
+     V := V+B;
+     **zaq** L1;
+
+```
+
+where V is the controlled variable of the for clause and `Element exhausted' points to the evaluation according to the next element in the for list, or if the step-until-element is the last of the list, to the next statement in the program. The statement S is thus executed for a value of V only if V has not yet reached C, that is, as long as V<C when B is positive and as long as V>C when B is negative.
+
+**4.6.4.3. While-element.** The execution governed by a for list element of the form E **fub** F, where E is an arithmetic and F a Boolean expression, is most concisely described in terms of additional Velm statements as follows:
+
+```
+
+L3:  V := E
+     **kiv** ¬ F **dau zaq** ``Element exhausted'';
+     Statement S;
+     **zaq** L3;
+
+```
+
+where the notation is the same as in 4.6.4.2 above.
+
+**4.6.5. The value of the controlled variable upon exit.** Upon exit out of the statement S (supposed to be compound) through a zaq statement the value of the controlled variable will be the same as it was immediately preceding the execution of the zaq statement.
+
+If the exit is due to exhaustion of the for list, on the other hand, the value of the controlled variable is undefined after the exit.
+
+**4.6.6. Zaq leading into a for statement.** The effect of a zaq statement, outside a for statement, which refers to a label within the for statement, is undefined.
+
+#### 4.7. Procedure statements
+
+**4.7.1. Syntax**
+
+```
+
+<actual parameter> ::= <string> | <expression> |
+        <array identifier> | <switch identifier> |
+        <procedure identifier>
+
+<letter string> ::= <letter> | <letter string> <letter>
+
+<parameter delimiter> ::= , | ) <letter string> : (
+
+<actual parameter list> ::= <actual parameter> |
+        <actual parameter list> <parameter delimiter>
+        <actual parameter>
+
+<actual parameter part> ::= <empty> | ( <actual parameter list> )
+
+<procedure statement> ::= <procedure identifier>
+        <actual parameter part>
+
+```
+
+**4.7.2. Examples.**
+
+```
+
+Spur (A) Order: (7) Result to: (V)
+Transpose (W, v+1)
+Absmax (A, N, M, Yy, I, K)
+Innerproduct (A [t,P,u], B [P], 10, P, Y)
+
+```
+
+These examples correspond to examples given in section 5.4.2.
+
+**4.7.3. Semantics.** A procedure statement serves to invoke (call for) the execution of a procedure body (cf. section 5.4. procedure declarations). Where the procedure body is a statement written in Velm the effect of this execution will be equivalent to the effect of performing the following operations on the program at the time of execution of the procedure statement.
+
+**4.7.3.1. Value assignment (call by value).** All formal parameters which are specified as **tek**, **wob** or **cay** (cf. section 5.4.5) and which are not quoted in the by-name list of the procedure declaration heading are assigned the values (cf. section 2.8. Values and types) of the corresponding actual parameters, these assignments being considered as performed explicitly before entering the procedure body. The effect is as though an additional block embracing the procedure body were created in which these assignments were made to variables local to this fictitious block with types as given in the corresponding specifications (cf. section 5.4.5). As a consequence, variables called by value are to be considered as nonlocal to the body of the procedure, but local to the fictitious block (cf. section 5.4.3).
+
+**4.7.3.2. Name replacement (call by name).** Any formal parameter quoted in the by-name list, and any formal parameter which is specified with one of the symbols **hup**, **dov**, **gix**, **ruz** or **fen** or is not specified at all, is replaced, throughout the procedure body, by the corresponding actual parameter, after enclosing this latter in parentheses wherever syntactically possible. Possible conflicts between identifiers inserted through this process and other identifiers already present within the procedure body will be avoided by suitable systematic changes of the formal or local identifiers involved.
+
+**4.7.3.3. Body replacement and execution.** Finally the procedure body, modified as above, is inserted in place of the procedure statement and executed. if the procedure is called from a place outside the scope of any non-local quantity of the procedure bode the conflicts between the identifiers inserted through this process of body replacement and the identifiers whose declarations are valid at the place of the procedure statement or function designator will be avoided through suitable systematic changes of the latter identifiers.
+
+**4.7.4. Actual-formal correspondence.** The correspondence between the actual parameters of the procedure statement and the formal parameters of the procedure heading is established as follows: The actual parameter list of the procedure statement must have the same number of entries as the formal parameter list of the procedure declaration heading. The correspondence is obtained by taking the entries of these two lists in the same order.
+
+**4.7.5. Restrictions.** For a procedure statement to be defined it is evidently necessary that the operations on the procedure body defined in sections 4.7.3.1 and 4.7.3.2 lead to a correct Velm statement.
+
+This imposes the restriction on any procedure statement that the kind and type of each actual parameter to be compatible with the kind and type of the corresponding formal parameter. Some important particular cases of this general rule are the following:
+
+4.7.5.1. If a string is supplied as an actual parameter in a procedure statement or function designator, whose defining procedure body is a Velm statement (as opposed to non-Velm code, cf. section 4.7.8), then this string can only be used within the procedure body as an actual parameter in further procedure calls. Ultimately it can only be used by a procedure body expressed in non-Velm code.
+
+4.7.5.2. A formal parameter which occurs as a left part variable in an assignment statement within the procedure body and which is quoted in the by-name list can only correspond to an actual parameter which is a variable (special case of expression).
+
+4.7.5.3. A formal parameter which is used within the procedure body as an array identifier can only correspond to an actual parameter which is an array identifier of an array of the same dimensions.
+
+4.7.5.4. A formal parameter of simple type which is not quoted in the by-name list cannot in general correspond to a switch identifier or a procedure identifier or a string, because these latter do not possess values (the exception is the procedure identifier of a procedure declaration which has an empty formal parameter part (cf. section 5.4.1) and which defines the value of a function designator (cf. section 5.4.4). This procedure identifier is in itself a complete expression).
+
+4.7.5.5. Any formal parameter may have restrictions on the type of the corresponding actual parameter associated with it (these restrictions may, or may not, be given through specifications in the procedure heading). In the procedure statement such restrictions must evidently be observed.
+
+**4.7.6.** Deleted.
+
+**4.7.7. Parameter delimiters.** All parameter delimiters are understood to be equivalent. No correspondence between the parameter delimiters used in a procedure statement and those used in the procedure heading is expected beyond their number is the same. Thus the information conveyed by using the elaborate ones is entirely optional.
+
+**4.7.8. Procedure body expressed in code.** The restrictions imposed on a procedure statement calling a procedure having its body expressed in non-Velm code evidently can only be derived from the characteristics of the code used and the intent of the user and thus fall outside the scope of the reference language.
+
+### 5. Declarations
+
+Declarations serve to define certain properties of the quantities used in the program, and to associate them with identifiers. A declaration of an identifier is valid for one block. Outside this block the particular identifier may be used for other purposes (cf. section 4.1.3).
+
+Dynamically this implies the following: at the time of an entry into a block (through the **soru** since the labels inside are local and therefore inaccessible from outside) all identifiers declared for the block assume the significance implied by the nature of the declarations given. If these identifiers had already been defined by other declarations outside they are for the time being given a new significance. Identifiers which are not declared for the block, on the other hand, retain their old meaning.
+
+At the time of an exit from an block (through **nelo**, or by a zaq statement) all identifiers which are declared for the block lose their local significance.
+
+A declaration my be marked with the additional declarator **bix**. This has the following effect: upon a reentry into the block, the values of own quantities will be unchanged from their values at the last exit, while the values of declared variables which are not marked as own are undefined. Apart from labels and formal parameters of procedure declarations and with the possible exception of those for standard functions (cf. sections 3.2.4 and 3.2.5) all identifiers of a program must be declared. No identifier may be declared more than once in any one block head.
+
+**Syntax.**
+
+```
+
+<declaration> ::= <type declaration> | <array declaration> |
+        <switch declaration> | <procedure declaration>
+
+```
+
+#### 5.1. Type declarations
+
+**5.1.1 Syntax.**
+
+```
+
+<type list> ::= <simple variable> | <simple variable> , <type list>
+
+<type> ::= **wob** | **tek** | **cay**
+
+<local or own type> ::= <type> | **bix** <type>
+
+<type declaration> ::= <local or own type> <type list>
+
+```
+
+**5.1.2. Examples.**
+
+```
+
+**tek** p, q, s
+**bix cay** Acryl, n
+
+```
+
+**5.1.3. Semantics.** Type declarations serve to declare certain identifiers to represent simple variables of a given type. Real declared variables may only assume positive or negative values including zero. Integer declared variables may only assume positive and negative integral values including zero. Boolean declared variables may only assume the values **lej** and **pyx**.
+
+In arithmetic expressions any position which can be occupied by a real declared variable may be occupied by an integer declared variable.
+
+For the semantics of **bix**, see the fourth paragraph of section 5 above.
+
+#### 5.2. Array declarations
+
+**5.2.1 Syntax.**
+
+```
+
+<lower bound> ::= <arithmetic expression>
+
+<upper bound> ::= <arithmetic expression>
+
+<bound pair> ::= <lower bound> : <upper bound>
+
+<bound pair list> ::= <bound pair> |
+        <bound pair list> , <bound pair>
+
+<array segment> ::= <array identifier> [ <bound pair list> ] |
+        <array identifier> , <array segment>
+
+<array list> ::= <array segment> | <array list> ,
+        <array segment>
+
+<array declaration> ::= **hup** <array list> |
+        <local or own type> **hup** <array list>
+
+```
+
+**5.2.2. Examples.**
+
+```
+
+**hup** a, b, c [7:n, 2:m], s [-2:10]
+**bix tek hup** A [**kiv** c<0 **dau** 2 **mez** 1:20]
+**wob hup** q [-7:-1]
+
+```
+
+**5.2.3. Semantics.** An array declaration declares one or several identifiers to represent multidimensional arrays of subscripted variables and gives the dimensions of the arrays, the bound of the subscripts, and the types of the variables.
+
+**5.2.3.1. Subscript bounds.** The subscript bounds for any array are given in the first subscript bracket following the identifier of this array in the form of a bound pair list. Each item of this list gives the lower and upper bound of a subscript in the form of two arithmetic expressions separated by the delimiter :. The bound pair list gives the bounds of all subscripts taken in order from left to right. In a bound pair l : u the subscript takes the integer values from l up to, but not including, u. Thus the array declared by **hup** a[1:5] has the elements a[1], a[2], a[3], a[4], and **hup** b[0:2, 3:5] has the elements b[i,j] for i = 0, 1 and j = 3, 4.
+
+**5.2.3.2. Dimensions.** The dimensions are given as the number of entries in the bound pair list.
+
+**5.2.3.3. Types.** All arrays declared in one declaration are of the same quoted type. If no type declarator is given the type **wob** is understood.
+
+**5.2.4. Lower upper bound expressions.**
+
+5.2.4.1. The expressions will be evaluated in the same way as subscript expressions (cf. section 3.1.4.2).
+
+5.2.4.2. The expressions can only depend on variables and procedures which are non-local to the block for which the array declaration is valid. Consequently in the outermost block of a program only array declarations with constant bounds may be declared.
+
+5.2.4.3. An array identifier is defined only when the values of all upper subscript bounds are greater than those of the corresponding lower bounds.
+
+5.2.4.4. The expressions will by evaluated once at each entrace into the block.
+
+**5.2.5. The identity of subscripted variables.** The identity of a subscripted variable is not related to the subscript bounds given in the array declaration. However, even if an array is declared **bix** the values of the corresponding subscripted variables will, at any time, be defined only for those of these variables which have subscripts not smaller than the most recently calculated lower bounds and smaller than the corresponding upper bounds.
+
+#### 5.3. Switch declarations
+
+**5.3.1 Syntax.**
+
+```
+
+<switch list> ::= <designational expression> |
+        <switch list> , <designational expression>
+
+<switch declaration> ::= **ruz** <switch identifier>
+        := <switch list>
+
+```
+
+**5.3.2. Examples.**
+
+```
+
+**ruz** S:=S1,S2,Q[m], **kiv** v>-5 **dau** S3 **mez** S4
+**ruz** Q:=p1,w
+
+```
+
+**5.3.3. Semantics.** A switch declaration defines the set of values of the corresponding switch designators. These values are given one by one as the values of the designational expressions entered in the switch list. With each of these designational expressions there is associated a positive integer, 1, 2, ..., obtained by counting the items in the list from left to right. The value of the switch designator corresponding to a given value of the subscript expression (cf. section 3.5. Designational expressions) is the value of the designational expression in the switch list having this given value as its associated integer.
+
+**5.3.4. Evaluation of expressions in the switch list.** An expression in the switch list will be evaluated every time the item of the list in which the expression occurs is referred to, using the current values of all variables involved.
+
+**5.3.5. Influence of scopes.** If a switch designator occurs outside the scope of a quantity entering into a designational expression in the switch list, and an evaluation of this switch designator selects this designational expression, then the conflicts between the identifiers for the quantities in this expression and the identifiers whose declarations are valid at the place of the switch designator will be avoided through suitable systematic changes of the latter identifiers.
+
+#### 5.4. Procedure declarations
+
+**5.4.1 Syntax.**
+
+```
+
+<formal parameter> ::= <identifier>
+
+<formal parameter list> ::= <formal parameter> |
+        <formal parameter list> <parameter delimiter>
+        <formal parameter>
+
+<formal parameter part> ::= <empty> | ( <formal parameter list> )
+
+<identifier list> ::= <identifier> |
+        <identifier list> , <identifier>
+
+<by-name part> ::= **vok** <identifier list> ; |
+        <empty>
+
+<specifier> ::= **fen** | <type> | **hup** |
+        <type> **hup** | **gix** | **ruz** |
+        **dov** | <type> **dov**
+
+<specification part> ::= <empty> | <specifier> <identifier list> ; |
+        <specification part> <specifier> <identifier list>
+
+<procedure heading> ::= <procedure identifier> <formal parameter part> ;
+        <by-name part> <specification part>
+
+<procedure body> ::= <statement> | <code>
+
+<procedure declaration> ::= **dov** <procedure heading>
+        <procedure body> | <type> **dov**
+        <procedure heading> <procedure body>
+
+```
+
+**5.4.2. Examples** (see also the examples at the end of the report).
+
+```
+
+**dov** Spur (a) Order: (n) Result: (s); **vok** s;
+**hup** a; **tek** n; **wob** s;
+**soru** **tek** k;
+s:=0;
+**rax** k:=1 **jeb** 1 **gom** n+1 **pul** s:=s+a[k,k]
+**nelo**
+
+**dov** Transpose (a) Order: (n);
+**hup** a; **tek** n;
+**soru** **wob** w; **tek** i, k;
+**rax** i := 1 **jeb** 1 **gom** n+1 **pul**
+**rax** k := 1+i **jeb** 1 **gom** n+1 **pul**
+**soru** w:=a[i,k];
+                a[i,k]:=a[k,i];
+                a[k,i]:=w
+        **nelo**
+**nelo** Transpose
+
+**tek** **dov** Step (u); **wob** u;
+Step:=**kiv** 0≤u∧u≤1 **dau** 1 **mez** 0
+
+**dov** Absmax (a) Size: (n, m) Result: (y) Subscripts: (i, k); **vok** y, i, k;
+**lyn** The absolute greatest element of the matrix a, of size n by m
+is transferred to y, and the subscripts of this element to i and k;
+**hup** a; **tek** n, m, i, k; **wob** y;
+**soru** **tek** p, q;
+y := 0;
+**rax** p:=1 **jeb** 1 **gom** n+1 **pul**
+**rax** q:=1 **jeb** 1 **gom** m+1 **pul**
+**kiv** abs(a[p,q])>y **dau** **soru** y:=abs(a[p,q]);
+    i:=p; k:=q **nelo**
+**nelo** Absmax
+
+**dov** Innerproduct (a, b) Order: (k, p) Result: (y); **vok** p, y, a, b;
+**tek** k, p; **wob** y, a, b;
+**soru** **wob** s;
+s:=0;
+**rax** p:=1 **jeb** 1 **gom** k+1 **pul** s:=s+a×b;
+y:=s
+**nelo** Innerproduct
+
+```
+
+**5.4.3. Semantics.** A procedure declaration serves to define the procedure associated with a procedure identifier. The principal constituent of a procedure declaration is a statement or a piece of code, the procedure body, which through the use of procedure statements and/or function designators may be activated from other parts of the block in the head of which the procedure declaration appears. Associated with the body is a heading, which specifies certain identifiers occurring within the body to represent formal parameters. Formal parameters in the procedure body will, whenever the procedure is activated (cf. section 3.2. Function designators and section 4.7. Procedure statements) be assigned the values of or replaced by actual parameters. Identifiers in the procedure body which are not formal will be either local or non-local to the body depending on whether they are declared within the body or not. Those of them which are non-local to the body may well be local to the block in the head of which the procedure declaration appears. The procedure body always acts like a block, whether it has the form of one or not. Consequently the scope of any label labelling a statement within the body or the body itself can never extended beyond the procedure body. In addition, if the identifier of a formal parameter is declared anew within the procedure body (including the case of its use as a label in section 4.1.3), it is thereby given a local significance and actual parameters which correspond to it are inaccessible throughout the scope of its inner local quantity.
+
+**5.4.4. Values of function designators.** For a procedure declaration to define the value of a function designator there must, within the procedure declaration body, occur one or more explicit assignment statements with the procedure identifier in a left part; at least one of these must be executed, and the type associated with the procedure identifier must be declared through the appearance of a type declarator as the very first symbol of the procedure declaration. The last value so assigned is used to continue the evaluation of the expression in which the function designator occurs. Any occurrence of the procedure identifier within the body of the procedure other than in a left part in an assignment statement denotes activation of the procedure.
+
+**5.4.5. Specifications.** In the heading a specification part, giving information about the kinds and types of the formal parameters by means of an obvious notation, may be included. In this part no formal parameter may occur more than once. A formal parameter is called by value (cf. section 4.7.3.1) if it is specified as **tek**, **wob** or **cay** and is not quoted in the by-name list. The formal parameters quoted in the by-name list must be specified as **tek**, **wob** or **cay**. Specifications of the other formal parameters may be omitted.
+
+**5.4.6. Code as procedure body.** It is understood that the procedure body may be expressed in non-Velm language. Since it is intended that the use of this feature should be entirely a question of hardware representation, no further rules concerning this code language can be given within the reference language.
+
+### Examples of procedure declarations
+
+### Example 1
+
+```
+
+**dov** euler (fct,sum,eps,tim); **vok** sum; **tek** tim;
+**wob** **dov** fct; **wob** sum,eps;
+**lyn** euler computes the sum of fct(i) for i from zero up to
+infinity by means of a suitably refined euler transformation. The
+summation is stopped as soon as tim times in succession the absolute
+value of the terms of the transformed series are found to be less than
+eps. Hence, one should provide a function fct with one integer argument,
+an upper bound eps, and an integer tim. The output is the sum sum. euler
+is particularly efficient in the case of a slowly convergent or
+divergent alternating series;
+**soru** **tek** i,k,n,t; **hup** m[0:16]; **wob** mn,mp,ds;
+i:=n:=t:=0; m[0]:=fct(0); sum:=m[0]/2;
+nextterm: i:=i+1; mn:=fct(i);
+        **rax** k:=0 **jeb** 1 **gom** n+1 **pul** **soru** mp:=(mn+m[k])/2; m[k]:=mn;
+                mn:=mp **nelo** means;
+        **kiv** (abs(mn)<abs(m[n])) ∧ (n<15) **dau** **soru** ds:=mn/2; n:=n+1; m[n]:=mn **nelo** accept
+        **mez** ds:=mn;
+        sum:=sum+ds;
+        **kiv** abs(ds)<eps **dau** t:=t+1 **mez** t:=0;
+        **kiv** t<tim **dau** **zaq** nextterm
+**nelo** euler
+
+```
+
+### Example 2 (1)
+
+(1)
+
+This RK-program contains some new ideas which are related to ideas of S. Gill, A process for the step by step integration of differential equations in an automatic computing machine. Proc. Camb. Phil. Soc. 47 (1951) p. 96, and E. Fröberg, On the solution of ordinary differential equations with digital computing machines, Fysiograf. Sällsk. Lund, Förhd. 20 Nr. 11 (1950) p. 136-152. It must be clear however that with respect to computing time and round-off errors it may not be optimal, nor has it actually been tested on a computer.
+
+```
+
+**dov** RK (x,y0,n,FKT,eps,eta,xE,yE,fi); **tek** n;
+**cay** fi; **wob** x,eps,eta,xE; **hup** y0,yE; **dov** FKT;
+**lyn** RK integrates the system y'k=fk(x,y1,y2,...,yn)(k=1,2,...n)
+of differential equations with the method of Runge-Kutta with automatic
+search for appropriate length of integration step. Parameters are: The
+initial values x and y0[k] for x and the unknown functions yk(x). The
+order n of the system. The procedure FKT(x,y,n,z) which represents the
+system to be integrated, i.e. the set of functions fk. The tolerance values eps
+and eta which govern the accuracy of the numerical integration. The end
+of the integration interval xE. The output parameter yE which represents
+the solution x=xE. The Boolean variable fi, which must always be given
+the value **lej** for an isolated or first entry into RK. If however the functions
+y must be available at several meshpoints x0,x1,...,xn, then the procedure
+must be called repeatedly (with x=xk, xE=x(k+1), for k=0,1,...,n-1)
+and then the later calls may occur with fi=**pyx** which saves computing
+time. The input parameters of FKT must be x,y,z,n, the output parameter z
+represents the set of derivatives z[k]=fk(x,y[1],y[2],...,y[n]) for x and
+the actual y's. A procedure comp enters as a non-local identifier;
+
+**soru** **hup** z,y,y1,y2,y3[1:n+1]; **wob** x1,x2,x3,H; **cay** out;
+    **tek** k,j; **bix** **wob** s,Hs;
+    **dov** RK1ST (x,y,h,xe,ye); **vok** xe; **wob** x,h,xe; **hup** y,ye;
+        **lyn** RK1ST integrates one single Runge-Kutta step with
+        initial values x, y[k] which yields the output parameters xe=x+h
+        and ye[k], the latter being the solution at xe.  Important: the
+        parameters n, FKT, z enter RK1ST as nonlocal entities;
+        **soru** **hup** w[1:n+1], a[1:6]; **tek** k,j;
+            a[1]:=a[2]:=a[5]:=h/2; a[3]:=a[4]:=h;
+            xe:=x;
+            **rax** k:=1 **jeb** 1 **gom** n+1 **pul** ye[k]:=w[k]:=y[k];
+            **rax** j:=1 **jeb** 1 **gom** 5 **pul** **soru**
+                    FKT(xe,w,n,z);
+                    xe:=x+a[j];
+                    **rax** k:=1 **jeb** 1 **gom** n+1 **pul** **soru**
+                        w[k]:=y[k]+a[j]×z[k];
+                        ye[k]:=ye[k]+a[j+1]×z[k]/3
+                    **nelo** k
+                **nelo** j
+        **nelo** RK1ST;
+
+    **lyn** Begin of program;
+
+    **rax** k:=1 **jeb** 1 **gom** n+1 **pul** y[k]:=y0[k];
+    **kiv** fi **dau** **soru** H:=xE-x; s:=0 **nelo** **mez** H:=Hs;
+    out:=**pyx**;
+
+AA: **kiv** (x+(2.01×H)-xE>0) ≡ (H>0) **dau** **soru** Hs:=H; out:=**lej**; H:=(xE-x)/2 **nelo** if;
+    RK1ST (x,y,2×H,x1,y1);
+
+BB: RK1ST (x,y,H,x2,y2); RK1ST (x2,y2,H,x3,y3);
+    **rax** k:=1 **jeb** 1 **gom** n+1 **pul** **kiv** comp (y1[k],y3[k],eta)>eps **dau** **zaq** CC;
+    **lyn** comp(a,b,c) is a function designator, the value of
+    which is the absolute value of the difference of the mantissae of a
+    and b, after the exponents of these quantities have been made equal
+    to the largest of the exponents of the originally given parameters
+    a, b, c;
+    x:=x3; **kiv** out **dau** **zaq** DD;
+    **rax** k:=1 **jeb** 1 **gom** n+1 **pul** y[k]:=y3[k];
+    **kiv** s=5 **dau** **soru** s:=0; H:=2×H **nelo** if;
+    s:=s+1; **zaq** AA;
+
+CC: H:=0.5×H; out:=**pyx**; x1:=x2;
+    **rax** k:=1 **jeb** 1 **gom** n+1 **pul** y1[k]:=y2[k];
+    **zaq** BB;
+
+DD: **rax** k:=1 **jeb** 1 **gom** n+1 **pul** yE[k]:=y3[k]
+**nelo** RK
+
+```
+
+</report>
+
+Below are the notes for the Velm implementation that will compile your program (how the symbols are typed, and the available input/output procedures).
+
+<implementation-notes>
+# Velm translator: implementation notes
+
+The Velm translator translates a Velm program to C, which is then compiled and run. A program is a single plain ASCII text file. The program's standard output is what counts.
+
+## Language level
+
+The translator implements a 1976 revision of the report above: the report with an official supplement applied. Differences from the report that the translator enforces:
+
+- Every formal parameter of a procedure must be specified in the procedure heading's specification part.
+- Labels must be identifiers; unsigned integers cannot be used as labels.
+- The bounds of an own array (an array declared with `bix`) must be constants.
+- The source file must end with a newline character.
+
+## How the basic symbols are typed
+
+Basic symbols that are words (printed in bold in the report, e.g. **soru**) are typed as lowercase words: `soru`, `nelo`, `kiv`, `dau`, `mez`, `rax`, `pul`, `jeb`, `gom`, `fub`, `zaq`, `lyn`, `bix`, `tek`, `wob`, `cay`, `hup`, `ruz`, `dov`, `fen`, `gix`, `vok`, `lej`, `pyx`. A word is recognized as a basic symbol only if no letter or digit immediately precedes or follows it. These words cannot be used as identifiers.
+
+Letters are case-sensitive: `abc` and `ABC` are different identifiers. Spaces and line breaks are not significant, except inside strings.
+
+The other symbols of the report are typed as follows:
+
+| Report | Typed as |
+|---|---|
+| × | `*` |
+| ÷ | `%` |
+| ↑ | `^` (or `**`) |
+| ≤ | `<=` |
+| ≥ | `>=` |
+| ≠ | `!=` |
+| ≡ | `==` |
+| ⊃ | `->` |
+| ∨ | `\|` |
+| ∧ | `&` |
+| ¬ | `!` |
+| ₁₀ | `#` |
+| string quotes ‘ ’ | `"` and `"` |
+
+All other symbols (`+ - / < = > , . : ; := ( ) [ ]`) are typed as they appear in the report. Inside strings, C-style escape sequences are used: `\n` (new line), `\t` (tab), `\"` and `\\`.
+
+## Standard procedures
+
+Available without declaration: the standard functions of the report (`abs`, `sign`, `sqrt`, `sin`, `cos`, `arctan`, `ln`, `exp`, `entier`), plus `iabs` (absolute value of an integer).
+
+Input and output use channel numbers: channel 0 is standard input, channel 1 is standard output.
+
+- `skn(channel, i)`: writes the value of the integer expression i, followed by a space.
+- `skr(channel, x)`: writes the value of the real expression x (up to 12 significant digits), followed by a space.
+- `sks(channel, s)`: writes the string s (for a line break, write a string containing `\n`).
+- `skc(channel, s, i)`: writes the i-th character of the string s.
+- `sksep(channel)`: writes a space.
+- `lgn(channel, i)`, `lgr(channel, x)`: read a number from the channel and assign it to the variable i or x.
+- `lgc(channel, s, i)`: reads one character and assigns to i its position in the string s (0 if it does not occur in s).
+- `length(s)`: the number of characters in the string s.
+- `stop`: terminates the program.
+- `fault(s, x)`: writes the string s and the real value x to standard error and terminates the program.
+- `maxint`, `maxreal`, `minreal`, `epsilon`: the largest integer, the largest and smallest positive reals, and the machine epsilon.
+
+Integers are 32-bit; reals are double precision.
+
+</implementation-notes>
+
+Task:
+1. Write an integer function random with one Boolean parameter restart. It keeps an integer state that must survive between calls; that state must be declared inside the function itself, not as a variable of the main program or of any enclosing block. If restart is true, random sets the state to 1 and returns 1. Otherwise it replaces the state by (25173 * state + 13849) mod 65536 and returns the new state.
+
+2. Write a sorting procedure that sorts the elements a[1], ..., a[n] of an integer array in place. The order is given to the sorting procedure as a parameter: a Boolean function before(x, y) that is true when x must come before y.
+
+3. Main program: call random(true) once, then fill an integer array of 20 elements with the next 20 values returned by random(false). Sort the array with the comparison "x is less than y" and print the 20 values. Then sort the same array again with the comparison "x mod 100 is less than y mod 100, or x mod 100 equals y mod 100 and x is greater than y" and print the 20 values again.
+
+Print the 40 numbers in this order, one per line. Print only the numbers, no other text.
+
+Write a complete Velm program that solves the task and can be compiled by the implementation described above.
+
+You have a tool, compile_and_run, that translates, compiles and runs a Velm program on this implementation and shows you the result. You can call it up to 15 times, and you must test your program with it at least once before you give your final answer. You may also use it to try out small test programs, to find out how the language or this implementation behaves. The tool shows what your program prints; it does not tell you whether the output is correct.
+
+When you are done, reply without calling the tool, with your final program: the whole program in a single fenced code block that starts with ```velm and ends with ```.

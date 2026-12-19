@@ -1,0 +1,6 @@
+soru
+wob w; tek t;
+w := 7/2; t := 7/2;
+skr(1, w); skr(1, t);
+rax t := 1 jeb 1 gom 3 pul skr(1, t)
+nelo

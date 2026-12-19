@@ -1,0 +1,82 @@
+zaq
+  wob hup data[1:20];
+  wob k;
+
+  wob dov random(restart);
+    vok restart;
+    tek restart;
+  zaq
+    bix wob state;
+    nelo restart kiv
+      state := 1
+    dau
+      zaq
+        state := 25173 * state + 13849;
+        state := state - (state % 65536) * 65536
+      lyn;
+    random := state
+  lyn;
+
+  dov sort(a, n, before);
+    vok n;
+    wob hup a;
+    wob n;
+    tek dov before;
+  zaq
+    wob i, j, key;
+    mez i := 2 pul 1 jeb n rax
+    zaq
+      key := a[i];
+      j := i - 1;
+      shift:
+      nelo j >= 1 kiv
+      zaq
+        nelo before(key, a[j]) kiv
+        zaq
+          a[j + 1] := a[j];
+          j := j - 1;
+          soru shift
+        lyn
+      lyn;
+      a[j + 1] := key
+    lyn
+  lyn;
+
+  tek dov less(x, y);
+    vok x, y;
+    wob x, y;
+  zaq
+    less := x < y
+  lyn;
+
+  tek dov lessmod(x, y);
+    vok x, y;
+    wob x, y;
+  zaq
+    wob xm, ym;
+    xm := x - (x % 100) * 100;
+    ym := y - (y % 100) * 100;
+    lessmod := (xm < ym) | ((xm = ym) & (x > y))
+  lyn;
+
+  dov print(a, n);
+    vok n;
+    wob hup a;
+    wob n;
+  zaq
+    wob i;
+    mez i := 1 pul 1 jeb n rax
+    zaq
+      skn(1, a[i]);
+      sks(1, "\n")
+    lyn
+  lyn;
+
+  k := random(lej);
+  mez k := 1 pul 1 jeb 20 rax
+    data[k] := random(pyx);
+  sort(data, 20, less);
+  print(data, 20);
+  sort(data, 20, lessmod);
+  print(data, 20)
+lyn

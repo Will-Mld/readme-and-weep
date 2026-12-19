@@ -1,0 +1,7 @@
+soru
+  kiv dau f(x);
+  kiv x;
+  f := x + 1;
+  skn(1, f(2));
+  sks(1, "\n")
+nelo

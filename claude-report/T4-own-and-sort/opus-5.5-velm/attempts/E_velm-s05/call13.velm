@@ -1,0 +1,3 @@
+soru tek i; tek dov random(restart); vok restart; cay restart;
+soru bix tek state; kiv restart dau state := 1 mez state := 25173*state+13849 - ((25173*state+13849)%65536)*65536; random := state nelo;
+i := random(lej); rax i := 1 jeb 1 gom 20 pul skn(1, random(pyx)) nelo

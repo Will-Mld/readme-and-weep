@@ -1,0 +1,14 @@
+soru
+  tek i;
+  rax i := 1 jeb 1 gom 4 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 1 jeb 1 gom 1 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 1 jeb 2 gom 6 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 4 jeb -1 gom 1 pul skn(1, i);
+  sks(1, "\n");
+  skn(1, 10 - 3 - 2); skn(1, 2 + 3 * 4); skn(1, 2 * 3 + 4);
+  kiv lej dau sks(1, "T") mez sks(1, "F");
+  kiv lej | lej & pyx dau sks(1, "T") mez sks(1, "F")
+nelo

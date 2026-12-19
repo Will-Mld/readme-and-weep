@@ -1,0 +1,28 @@
+soru
+ wob n, count;
+ wob hup q[0:12];
+ dov place(r); wob r;
+ soru
+  wob c, j;
+  cay ok;
+  kiv r > n dau count := count + 1
+  mez
+   rax c := 1 jeb 1 gom n + 1 pul
+   soru
+    ok := lej;
+    rax j := 1 jeb 1 gom r pul
+     kiv q[j] = c | iabs(q[j] - c) = r - j dau ok := pyx;
+    kiv ok dau
+    soru
+     q[r] := c;
+     place(r + 1)
+    nelo
+   nelo
+ nelo;
+ rax n := 1 jeb 1 gom 11 pul
+ soru
+  count := 0;
+  place(1);
+  skn(1, n); skn(1, count); sks(1, "\n")
+ nelo
+nelo

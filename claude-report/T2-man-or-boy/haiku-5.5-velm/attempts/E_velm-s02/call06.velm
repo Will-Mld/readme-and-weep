@@ -1,0 +1,18 @@
+soru
+  tek ruz A(k, x1, x2, x3, x4, x5);
+  dov k;
+  tek k, x1, x2, x3, x4, x5;
+  soru
+    tek ruz B;
+    soru
+      k := k - 1;
+      B := A(k, B, x1, x2, x3, x4)
+    nelo;
+    kiv k <= 0 dau A := x4 + x5 mez A := B
+  nelo;
+  tek i;
+  rax i := 0 jeb 1 gom 10 pul
+  soru
+    skn(1, A(i, 2, -3, 1, -1, 4)); sks(1, "\n")
+  nelo
+nelo

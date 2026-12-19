@@ -1,0 +1,9 @@
+soru
+tek i;
+rax i := 1 jeb 1 gom 3 pul skr(1, i);
+sks(1, "\n");
+rax i := 1 jeb 1 gom 3 pul skr(1, i);
+sks(1, "\n");
+rax i := 1 jeb 1 gom 3 pul skr(1, i);
+sks(1, "\n");
+nelo

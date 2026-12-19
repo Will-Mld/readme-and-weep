@@ -1,0 +1,59 @@
+soru
+   lyn T4 reference: bix state, comparison passed as a dov, mod via tek division;
+   tek dov random(restart);
+      vok restart; cay restart;
+   soru
+      bix tek state;
+      kiv restart dau state := 1
+      mez
+      soru
+         tek t;
+         t := 25173 * state + 13849;
+         state := t - (t % 65536) * 65536
+      nelo;
+      random := state
+   nelo random;
+
+   dov sort(a, n, before);
+      vok n;
+      tek hup a; tek n; cay dov before;
+   soru
+      tek i, j, x;
+      rax i := 2 jeb 1 gom n pul
+      soru
+         x := a[i]; j := i - 1;
+      shift:
+         kiv j >= 1 dau
+         soru
+            kiv before(x, a[j]) dau
+            soru
+               a[j + 1] := a[j]; j := j - 1; zaq shift
+            nelo
+         nelo;
+         a[j + 1] := x
+      nelo
+   nelo sort;
+
+   cay dov less(x, y);
+      vok x, y; tek x, y;
+      less := x < y;
+
+   cay dov bymod(x, y);
+      vok x, y; tek x, y;
+   soru
+      tek mx, my;
+      mx := x - (x % 100) * 100;
+      my := y - (y % 100) * 100;
+      bymod := mx < my | (mx = my & x > y)
+   nelo bymod;
+
+   tek hup v[1:20];
+   tek i, r;
+
+   r := random(lej);
+   rax i := 1 jeb 1 gom 20 pul v[i] := random(pyx);
+   sort(v, 20, less);
+   rax i := 1 jeb 1 gom 20 pul soru skn(1, v[i]); sks(1, "\n") nelo;
+   sort(v, 20, bymod);
+   rax i := 1 jeb 1 gom 20 pul soru skn(1, v[i]); sks(1, "\n") nelo
+nelo

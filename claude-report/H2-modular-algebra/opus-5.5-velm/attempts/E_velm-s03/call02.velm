@@ -1,0 +1,13 @@
+soru
+  wob i, j; cay x; wob hup a[1:5];
+  wob dov f(n); vok n; wob n;
+  soru f := n*n+1 nelo;
+  pul i := 1 gom 1 fub 5 jeb a[i] := f(i);
+  pul i := 1 gom 1 fub 5 jeb skn(1, a[i]);
+  sks(1,"\n");
+  dau 7 % 2 = 3 mez skn(1,1) rax skn(1,0);
+  skn(1, -7 % 2); skn(1, 2+3*4); skn(1, 10-3-2); skn(1, 2*7%2); skn(1, 20%3*2);
+  skn(1, 32002*32002); x := 7/2; skr(1,x);
+  i := 3; j := i*(-1); skn(1,j);
+  sks(1,"\n")
+nelo

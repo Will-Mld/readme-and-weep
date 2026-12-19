@@ -1,0 +1,5 @@
+lej wob a; wob hup w[1:3];
+wob dov P(x,y); vok y; wob x,y; lej a := a+1; P := x*10+y pyx;
+a := 3; skn(1,P(a,a));
+pul a := 1 gom 1 fub 3 jeb w[a] := a*a;
+skn(1,w[3]); skn(1,-7%2); skn(1,2+3*4-10-3); sks(1,"\n") pyx

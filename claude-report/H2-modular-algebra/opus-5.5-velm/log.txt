@@ -1,0 +1,13 @@
+[claude-opus-5-5 C_velm H2 s1] ok           ok=True tokens=5192 tool_calls=None 42.3s batch=hard
+[claude-opus-5-5 C_velm H2 s2] ok           ok=True tokens=5009 tool_calls=None 40.7s batch=hard
+[claude-opus-5-5 C_velm H2 s3] ok           ok=True tokens=4729 tool_calls=None 40.5s batch=hard
+[claude-opus-5-5 C_velm H2 s4] ok           ok=True tokens=5448 tool_calls=None 43.8s batch=hard
+[claude-opus-5-5 C_velm H2 s5] ok           ok=True tokens=5744 tool_calls=None 45.7s batch=hard
+[claude-opus-5-5 E_velm H2 s1] ok           ok=True tokens=13033 tool_calls=10 106.7s batch=hard
+[claude-opus-5-5 E_velm H2 s2] run_error    ok=False tokens=19923 tool_calls=15 176.6s batch=hard
+[claude-opus-5-5 E_velm H2 s3] ok           ok=True tokens=13793 tool_calls=11 111.8s batch=hard
+[claude-opus-5-5 F_velm H2 s1] ok           ok=True tokens=6434 tool_calls=1 52.9s batch=hard
+[claude-opus-5-5 F_velm H2 s2] ok           ok=True tokens=6950 tool_calls=1 55.1s batch=hard
+[claude-opus-5-5 F_velm H2 s3] ok           ok=True tokens=6359 tool_calls=1 50.9s batch=hard
+[claude-opus-5-5 F_velm H2 s4] ok           ok=True tokens=6032 tool_calls=1 49.4s batch=hard
+[claude-opus-5-5 F_velm H2 s5] ok           ok=True tokens=6858 tool_calls=1 55.3s batch=hard

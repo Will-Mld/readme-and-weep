@@ -1,0 +1,14 @@
+soru
+tek c, i;
+tek dov F (x); tek x;
+  soru c := c+1; F := x*c+3 nelo;
+soru
+  c:=0; i:=2;
+  skn(1, F(i)); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, F(3)); sks(1,"\n");
+  skn(1, c); sks(1,"\n");
+  skn(1, F(i)+F(i)); sks(1,"\n");
+  skn(1, c); sks(1,"\n")
+nelo
+nelo

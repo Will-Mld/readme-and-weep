@@ -1,0 +1,5 @@
+soru
+lyn n;
+n := 1;
+zaq n = 1 fen sks(1, "yes\n") rax sks(1, "no\n");
+pul

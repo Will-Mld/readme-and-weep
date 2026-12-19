@@ -1,0 +1,15 @@
+soru
+ wob i; wob hup a[1:3];
+ wob dov f(x); vok x; wob x; soru bix wob s; s := s + x; f := s nelo;
+ dov p(x, y); vok x; wob x, y; soru x := x + 1; y := y + 1 nelo;
+ dov q(b); wob hup b; b[3] := 77;
+ wob dov g(h, x); vok x; wob x; cay dov h; kiv h(x, 3) dau g := 1 mez g := 0;
+ cay dov lt(x, y); vok x, y; wob x, y; lt := x < y;
+ skn(1, f(2)); skn(1, f(5)); sks(1, "\n");
+ i := 5; p(i, i); skn(1, i); sks(1, "\n");
+ q(a); skn(1, a[3]); skn(1, g(lt, 2)); skn(1, g(lt, 4)); sks(1, "\n");
+ rax i := 1 jeb 2 gom 8 pul skn(1, i); sks(1, "\n");
+ rax i := 5 jeb -1 gom 1 pul skn(1, i); sks(1, "\n");
+ rax i := 1 jeb 1 gom 1 pul skn(1, i); sks(1, "\n");
+ i := 3; rax i := i - 1 fub i > 0 pul skn(1, i)
+nelo

@@ -1,0 +1,31 @@
+soru
+wob n, count, r;
+hup q[1:10];
+dov try;
+soru
+wob c, j, good;
+kiv r > n dau count := count + 1 mez
+rax c := 1 jeb 1 gom n pul
+soru
+  good := 1;
+  rax j := 1 jeb 1 gom r - 1 pul
+    kiv q[j] = c | iabs(q[j] - c) = r - j dau good := 0;
+  kiv good = 1 dau
+  soru
+    q[r] := c;
+    r := r + 1;
+    try;
+    r := r - 1
+  nelo
+nelo;
+nelo;
+rax n := 1 jeb 1 gom 10 pul
+soru
+  r := 1;
+  count := 0;
+  try;
+  skn(1, n);
+  skn(1, count);
+  sks(1, "\n")
+nelo
+nelo

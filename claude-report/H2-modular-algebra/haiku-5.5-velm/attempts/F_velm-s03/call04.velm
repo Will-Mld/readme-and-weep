@@ -1,0 +1,10 @@
+soru
+tek i, j, t;
+tek hup XS[0:37];
+XS[0] := 12345;
+rax t := 1 jeb 1 gom 5 pul XS[t] := (XS[t-1]*XS[t-1] + 7*XS[t-1] + 3)%32003;
+rax t := 0 jeb 1 gom 6 pul skn(1, XS[t]);
+sks(1, "\n");
+rax i := 1 jeb 1 gom 3 pul skn(1, 6*(i-1)+2);
+sks(1, "\n")
+nelo

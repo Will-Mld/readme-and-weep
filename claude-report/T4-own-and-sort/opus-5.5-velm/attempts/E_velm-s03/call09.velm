@@ -1,0 +1,11 @@
+soru tek i; cay p, q;
+tek dov m(x, y); vok x, y; tek x, y; m := x - (x % y) * y;
+dov t(b); cay b; kiv b dau sks(1,"T ") mez sks(1,"F ");
+tek hup a[1:3];
+a[1] := 10; a[3] := 30; skn(1,a[1]); skn(1,a[3]);
+skn(1, m(1234567, 100)); 
+t(lej | lej & pyx); t(pyx & lej | lej); t(1<2 & 3<4); t(1=1 | 1=2 & 1=2);
+t(2 <= 2); t(2 >= 3); t(2 != 3); t(!pyx);
+i := 5; soru tek j; j := i; i := 6; skn(1,j) nelo;
+rax i := 1, 2, 5 jeb 1 gom 8 pul skn(1, i)
+nelo

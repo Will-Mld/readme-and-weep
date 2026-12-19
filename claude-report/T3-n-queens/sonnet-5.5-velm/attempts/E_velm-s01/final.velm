@@ -1,0 +1,36 @@
+soru
+  tek n, count;
+  tek hup col[1:10], up[2:20], down[-9:9];
+
+  dov place(row);
+    fen row;
+    tek row;
+  soru
+    tek c;
+    rax c := 1 jeb 1 gom n pul
+      kiv col[c] = 0 & up[row+c] = 0 & down[row-c] = 0 dau
+      soru
+        col[c] := 1;
+        up[row+c] := 1;
+        down[row-c] := 1;
+        kiv row = n dau count := count + 1;
+        kiv row < n dau place(row+1);
+        col[c] := 0;
+        up[row+c] := 0;
+        down[row-c] := 0
+      nelo
+  nelo;
+
+  rax n := 1 jeb 1 gom 10 pul col[n] := 0;
+  rax n := 2 jeb 1 gom 20 pul up[n] := 0;
+  rax n := -9 jeb 1 gom 9 pul down[n] := 0;
+
+  rax n := 1 jeb 1 gom 10 pul
+  soru
+    count := 0;
+    place(1);
+    skn(1, n);
+    skn(1, count);
+    sks(1, "\n")
+  nelo
+nelo

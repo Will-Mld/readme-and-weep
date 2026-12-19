@@ -1,0 +1,7 @@
+soru tek i; tek hup a[1:4];
+rax i := 1 jeb 1 gom 4 pul skn(1,i);
+sks(1,"\n");
+rax i := 3 jeb -1 gom 1 pul skn(1,i);
+sks(1,"\n");
+rax i := 1 jeb 1 gom 5 pul soru skn(1,i); a[i] := i; skn(1,a[i]) nelo
+nelo

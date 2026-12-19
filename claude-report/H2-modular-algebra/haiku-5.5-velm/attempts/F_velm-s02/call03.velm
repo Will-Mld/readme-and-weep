@@ -1,0 +1,8 @@
+soru
+tek k, deg;
+tek hup cf[0:13];
+dov reset;
+  soru tek k; deg:=0; rax k:=0 jeb 1 gom 14 pul cf[k]:=0; cf[0]:=1 nelo;
+reset;
+skn(1,cf[0]); skn(1,cf[13]); sks(1,"\n");
+nelo

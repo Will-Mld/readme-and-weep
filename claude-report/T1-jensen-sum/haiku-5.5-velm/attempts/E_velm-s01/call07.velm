@@ -1,0 +1,19 @@
+soru
+  wob dov sum(k, lo, hi, term);
+  vok lo, hi;
+  tek k, lo, hi;
+  wob term;
+  soru
+    skn(1, lo); skn(1, hi); sks(1, "\n");
+    sum := 0.0
+  nelo;
+  tek i;
+  tek m;
+  rax m := 1 jeb 1 gom 3 pul skn(1, m);
+  sks(1, "\n");
+  rax i := 1 jeb 1 gom 3 pul skn(1, i);
+  sks(1, "\n");
+  i := 2;
+  m := sum(i, 1, 3, 1.0*i);
+  sks(1, "end\n")
+nelo

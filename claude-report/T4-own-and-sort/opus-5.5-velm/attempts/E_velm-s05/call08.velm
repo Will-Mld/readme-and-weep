@@ -1,0 +1,1 @@
+soru tek x; wob y; x := 7/2; y := 7/2; skr(1,x); skr(1,y); skn(1, 7%2); skn(1, -7%2) nelo

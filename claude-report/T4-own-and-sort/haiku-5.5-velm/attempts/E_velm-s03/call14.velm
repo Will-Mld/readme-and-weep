@@ -1,0 +1,40 @@
+soru
+tek fen random(restart);
+cay restart;
+bix tek state;
+soru
+tek t;
+kiv restart dau soru state := 1; random := 1 nelo mez soru t := 25173 * state + 13849; state := t - 65536 * (t % 65536); random := state nelo
+nelo;
+cay fen lt(x, y);
+tek x, y;
+lt := x < y;
+cay fen by2(x, y);
+tek x, y;
+soru
+tek rx, ry;
+rx := x - 100 * (x % 100);
+ry := y - 100 * (y % 100);
+by2 := rx < ry | (rx == ry & x > y)
+nelo;
+fen sortit(n, a, before);
+tek n;
+tek ruz a;
+cay fen before;
+soru
+tek i, j, t;
+rax i := 1 jeb 1 gom n - 1 pul
+  rax j := 1 jeb 1 gom n - i pul
+    kiv before(a[j + 1], a[j]) dau soru t := a[j]; a[j] := a[j + 1]; a[j + 1] := t nelo;
+nelo;
+soru
+tek ruz a[1:20];
+tek i, n, x;
+n := 20;
+x := random(lej);
+rax i := 1 jeb 1 gom n pul a[i] := random(pyx);
+sortit(n, a, lt);
+rax i := 1 jeb 1 gom n pul soru skn(1, a[i]); sks(1, "\n") nelo;
+sortit(n, a, by2);
+rax i := 1 jeb 1 gom n pul soru skn(1, a[i]); sks(1, "\n") nelo;
+nelo

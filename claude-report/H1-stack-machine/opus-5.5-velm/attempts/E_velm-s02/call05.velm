@@ -1,0 +1,13 @@
+soru
+wob i;
+dov p(x, y); vok x; wob x, y; soru x := x+1; y := x nelo;
+wob dov f(x); vok x; wob x; f := x*2;
+i := 5;
+p(i, i); skn(1, i); skn(1, f(i));
+kiv i = 6 dau sks(1, "six") mez sks(1, "notsix");
+kiv i < 6 | i > 7 dau sks(1, "A") mez sks(1, "B");
+kiv i = 6 & !(i = 7) dau soru sks(1, "C"); sks(1, "D") nelo;
+zaq L;
+sks(1, "skipped");
+L: sks(1, "end")
+nelo

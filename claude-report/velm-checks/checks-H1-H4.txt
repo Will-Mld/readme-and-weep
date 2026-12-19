@@ -1,0 +1,37 @@
+reference_velm/H1.velm: ok PASS n=28 t=0.00s 
+reference_algol/H1.alg: ok PASS n=28 t=0.00s 
+habit/H1.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nmain pro
+variants/H1_R1.velm: run_error ''
+variants/H1_R2.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+variants/H1_R3.velm: ok FAIL n=27 t=0.00s 46832 42019 4 30 7314 8351 4259 12677 608 -473 -21290 1893 60 45 91 
+variants/H1_R4.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+reference_velm/H2.velm: ok PASS n=37 t=0.00s 
+reference_algol/H2.alg: ok PASS n=37 t=0.00s 
+habit/H2.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible becau
+variants/H2_R1.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible
+variants/H2_R2.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+variants/H2_R3.velm: ok FAIL n=32 t=0.00s 31020 0 15247 12469 13322 20568 5525 30665 25837 9393 302 13847 1703
+variants/H2_R4.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+reference_velm/H3.velm: ok PASS n=24 t=0.00s 
+reference_algol/H3.alg: ok PASS n=24 t=0.00s 
+habit/H3.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible becau
+variants/H3_R1.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible
+variants/H3_R2.velm: run_error '11617 \n6 \n-751 \n20 \n696230545 \n26 \n-1470 \n54 \n53580 \n56 \n61194 \n62 
+variants/H3_R3.velm: ok FAIL n=23 t=0.00s 169 5 226 14 6930 19 2997 34 34870 36 19966 40 150 20 1 3 6 1 6 10 2
+variants/H3_R4.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+reference_velm/H4.velm: ok PASS n=31 t=0.00s 
+reference_algol/H4.alg: ok PASS n=31 t=0.00s 
+habit/H4.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible becau
+variants/H4_R1.velm: run_error '\nfault: assignment to an integer formal parameter called by name not possible
+variants/H4_R2.velm: ok FAIL n=31 t=0.00s 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 0 0 
+variants/H4_R3.velm: ok FAIL n=28 t=0.00s 0 10 20 23 20 21 13 12 23 0 105 214 252 216 230 127 123 257 1524 731
+variants/H4_R4.velm: run_error '\nfault: value of subscript expression not within declared bounds of array\nma
+  100 reference_velm/H1.velm
+  173 reference_velm/H2.velm
+   75 reference_velm/H3.velm
+  121 reference_velm/H4.velm
+  100 reference_algol/H1.alg
+  173 reference_algol/H2.alg
+   75 reference_algol/H3.alg
+  121 reference_algol/H4.alg
+  938 total

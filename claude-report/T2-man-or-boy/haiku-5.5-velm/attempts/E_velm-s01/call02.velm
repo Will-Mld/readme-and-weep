@@ -1,0 +1,19 @@
+soru
+  wob dov A(k, x1, x2, x3, x4, x5);
+  vok k;
+  wob k, x1, x2, x3, x4, x5;
+  soru
+    wob dov B;
+    soru
+      k := k - 1;
+      B := A := A(k, B, x1, x2, x3, x4)
+    nelo;
+    kiv k <= 0 dau A := x4 + x5 mez A := B
+  nelo;
+  wob n;
+  rax n := 0 jeb 1 gom 10 pul
+  soru
+    skn(1, A(n, 2, -3, 1, -1, 4));
+    sks(1, "\n")
+  nelo
+nelo

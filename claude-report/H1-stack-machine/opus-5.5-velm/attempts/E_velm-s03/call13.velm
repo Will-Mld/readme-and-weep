@@ -1,0 +1,14 @@
+soru
+ tek x, n; tek hup a[0:3];
+ rax x := 0 jeb 1 gom 3 pul a[x] := x * x;
+ rax x := 0 jeb 1 gom 3 pul skn(1, a[x]);
+ n := 0;
+ rax x := 0 jeb 1 gom n - 1 pul sks(1, "BAD");
+ sks(1, "\n");
+ x := -7; n := 2;
+ skn(1, x % n); skn(1, 7 % 2); skn(1, 2 - 3 - 4); skn(1, 2 + 3 * 4);
+ skn(1, 100 - 100 % 7 * 7); skn(1, 3 - 2 + 5); skn(1, 2 * 3 + 4); skn(1, 20 % 2 * 5);
+ skn(1, 3*7+2*5-5*2); skn(1, 12 % 2 - 1);
+ x := 1; kiv x = 0 dau x := 5; skn(1, x);
+ sks(1, "end\n")
+nelo

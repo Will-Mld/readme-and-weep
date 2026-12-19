@@ -1,0 +1,12 @@
+soru wob i,a; wob hup w[1:3]; wob hup z[0:9];
+dov show; soru skn(1,i); skn(1,a) nelo;
+dov Q(x,y); vok x,y; wob x,y; soru wob a; a := x; x := y; y := a nelo;
+dov T; soru wob i; i := 77; show nelo;
+wob dov G(x); vok x; wob x; soru wob i; i := 50; G := x nelo;
+a := 8; i := 4; T; skn(1,G(i)); sks(1,"\n");
+z[3] := 5; z[5] := 1; i := 3; Q(i,z[i]); skn(1,i); skn(1,z[3]); skn(1,z[5]); sks(1,"\n");
+kiv (2+3)<=5 dau skn(1,1) mez skn(1,0);
+kiv 4<=3+2 dau skn(1,1) mez skn(1,0);
+skn(1,(0-7)%2); skn(1,-3+5);
+w[2] := 1; skn(1,w[2]); w[1] := 1; skn(1,w[1]); w[3] := 1; skn(1,w[3])
+nelo

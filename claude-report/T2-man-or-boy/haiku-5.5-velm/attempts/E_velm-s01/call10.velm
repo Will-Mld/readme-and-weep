@@ -1,0 +1,18 @@
+soru
+  wob dov A(k, x1, x2, x3, x4, x5);
+  wob k, x1, x2, x3, x4, x5;
+  soru
+    wob m;
+    wob dov B;
+    soru
+      m := m - 1;
+      fault("B m=", m);
+      B := A(m, B, x1, x2, x3, x4);
+      A := B
+    nelo;
+    m := k;
+    fault("A m=", m);
+    kiv m <= 0 dau A := x4 + x5 mez A := B
+  nelo;
+  skn(1, A(1, 2, -3, 1, -1, 4)); sks(1, "\n")
+nelo

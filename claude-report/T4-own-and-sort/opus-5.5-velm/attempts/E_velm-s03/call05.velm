@@ -1,0 +1,5 @@
+soru
+wob dov f(b); vok b; tek b;
+soru bix wob s; kiv b dau s := 1 mez s := s + 1; f := s nelo;
+skn(1, f(lej)); skn(1, f(pyx)); skn(1, f(pyx))
+nelo

@@ -1,0 +1,1 @@
+begin goto x ; end

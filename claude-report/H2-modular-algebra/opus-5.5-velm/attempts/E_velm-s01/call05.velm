@@ -1,0 +1,14 @@
+soru
+ tek i; wob r; cay q; tek hup a[1:3];
+ ruz tek dov f(x, n); lej n; tek x, n;
+ soru n := n + 1; f := x * 10 + n nelo;
+ dov g(m); tek m; m := m + 1;
+ lyn this is a comment;
+ i := 7; q := 1 < 2;
+ kiv 1 < 2 dau sks(1, "then\n") mez sks(1, "else\n");
+ rax i := 1 jeb 1 gom 3 pul soru a[i] := i; skn(1, i) nelo;
+ sks(1, "\n");
+ skn(1, 7 % 2); skn(1, (0-7) % 2); skn(1, 2+3*4); skn(1, 10-3-2);
+ skn(1, 2^3); skn(1, 2*3+4); skn(1, 20-4*3); skn(1, 100%7*7); skn(1,-7+3);
+ r := 7/2; skr(1, r)
+nelo

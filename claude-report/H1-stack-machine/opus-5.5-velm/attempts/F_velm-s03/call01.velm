@@ -1,0 +1,84 @@
+soru
+  tek n, w, pc, op, k, sp, rp, steps, a, b, c, i, t;
+  tek hup P[0:165], M[0:64], S[0:1001], R[0:1001];
+  ruz OPS := PUSH, ADD, SUB, MUL, DIV, MOD, DUP, SWAP, LOAD, STORE,
+    LOADX, STOREX, JMP, JZ, LT, PRINT, CALL, RET, HALT, DOT, FMA, REV, MIX;
+
+  dov line(x); tek x;
+  soru skn(1, x); sks(1, "\n") nelo;
+
+  n := 0;
+  rax w := 1007, 10031, 1000, 10030, 9030, 1012, 15000, 14024, 9031, 1037,
+    4000, 1011, 2000, 1101, 6000, 10031, 9030, 9031, 12000, 9030,
+    1001, 2000, 10030, 13004, 1000, 10030, 9030, 1012, 15000, 14045,
+    9030, 1012, 2000, 9030, 11000, 1002, 4000, 9030, 3000, 12000,
+    9030, 1001, 2000, 10030, 13026, 1000, 1012, 1012, 20000, 16000,
+    1000, 1012, 22000, 1000, 1012, 1012, 20000, 16000, 1000, 11000,
+    1011, 11000, 17142, 16000, 1005, 11000, 1006, 11000, 4000, 1007,
+    11000, 1003, 2000, 17142, 16000, 1014, 17152, 16000, 1009, 17152,
+    16000, 1000, 10040, 1001, 10030, 9030, 1010, 15000, 14116, 1001,
+    10041, 9041, 9030, 1001, 2000, 15000, 14111, 9040, 9030, 9041,
+    4000, 9041, 2000, 1007, 21000, 10040, 9041, 1001, 2000, 10041,
+    13091, 9030, 1001, 2000, 10030, 13085, 9040, 16000, 9040, 9030,
+    1003, 11000, 23000, 16000, 9040, 1007, 5000, 16000, 1000, 9040,
+    3000, 1009, 5000, 16000, 1003, 1000, 1002, 3000, 9040, 23000,
+    16000, 19000, 7000, 14150, 7000, 10050, 6000, 9050, 8000, 13142,
+    3000, 18000, 7000, 14162, 7000, 7000, 1001, 3000, 17152, 8000,
+    21000, 18000, 1001, 2000, 18000
+  pul soru P[n] := w; n := n+1 nelo;
+  kiv n != 165 dau fault("bad program length", n);
+
+  rax i := 0 jeb 1 gom 64 pul M[i] := 0;
+  pc := sp := rp := steps := 0;
+
+NEXT:
+  w := P[pc]; pc := pc+1; steps := steps+1;
+  op := w % 1000;
+  k := w-(1000*op);
+  zaq OPS[op];
+  fault("bad opcode", op);
+
+PUSH: sp := sp+1; S[sp] := k; zaq NEXT;
+ADD: sp := sp-1; S[sp] := S[sp]+S[sp+1]; zaq NEXT;
+SUB: sp := sp-1; S[sp] := S[sp]-S[sp+1]; zaq NEXT;
+MUL: sp := sp-1; S[sp] := S[sp]*S[sp+1]; zaq NEXT;
+DIV: sp := sp-1; S[sp] := S[sp] % S[sp+1]; zaq NEXT;
+MOD: sp := sp-1; a := S[sp]; b := S[sp+1];
+  t := a-((a % b)*b);
+  kiv t < 0 dau t := t+b;
+  S[sp] := t; zaq NEXT;
+DUP: sp := sp+1; S[sp] := S[sp-1]; zaq NEXT;
+SWAP: t := S[sp]; S[sp] := S[sp-1]; S[sp-1] := t; zaq NEXT;
+LOAD: sp := sp+1; S[sp] := M[k]; zaq NEXT;
+STORE: M[k] := S[sp]; sp := sp-1; zaq NEXT;
+LOADX: a := S[sp]; S[sp] := M[a]; zaq NEXT;
+STOREX: a := S[sp-1]; M[a] := S[sp]; sp := sp-2; zaq NEXT;
+JMP: pc := k; zaq NEXT;
+JZ: sp := sp-1; kiv S[sp+1] = 0 dau pc := k; zaq NEXT;
+LT: sp := sp-1; S[sp] := kiv S[sp] < S[sp+1] dau 1 mez 0; zaq NEXT;
+PRINT: line(S[sp]); sp := sp-1; zaq NEXT;
+CALL: rp := rp+1; R[rp] := pc; pc := k; zaq NEXT;
+RET: pc := R[rp]; rp := rp-1; zaq NEXT;
+DOT: n := S[sp]; b := S[sp-1]; a := S[sp-2]; sp := sp-2;
+  t := 0;
+  rax i := 0 jeb 1 gom n pul t := t+(M[a+i]*M[b+i]);
+  S[sp] := t; zaq NEXT;
+FMA: sp := sp-2;
+  a := (S[sp]*S[sp+1])+S[sp+2];
+  t := a-((a % 10007)*10007);
+  kiv t < 0 dau t := t+10007;
+  S[sp] := t; zaq NEXT;
+REV: n := S[sp]; a := S[sp-1]; sp := sp-2;
+  rax i := 0 jeb 1 gom n % 2 pul
+  soru
+    b := a+((n-1)-i);
+    t := M[a+i]; M[a+i] := M[b]; M[b] := t
+  nelo;
+  zaq NEXT;
+MIX: sp := sp-2;
+  a := S[sp]; b := S[sp+1]; c := S[sp+2];
+  S[sp] := ((3*a)+(2*b))-(5*c); zaq NEXT;
+HALT:
+  line(steps);
+  rax i := 0 jeb 1 gom 16 pul line(M[i])
+nelo

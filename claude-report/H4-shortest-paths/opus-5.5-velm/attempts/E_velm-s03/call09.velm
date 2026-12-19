@@ -1,0 +1,4 @@
+soru tek k; tek hup q[1:3]; 
+dov p(x,f); fen x; tek x; tek dov f; soru x := x+1; k := f(x) nelo;
+tek dov g(x); fen x; tek x; g := x*x+1;
+k := 3; p(k,g); skr(1,k); q[2] := 7; skr(1,q[2]) nelo

@@ -1,0 +1,15 @@
+soru
+  tek i, j; tek hup a[1:3];
+  dov p(b); vok b; cay b;
+    kiv b dau sks(1, "T ") mez sks(1, "F ");
+  skn(1, 2*3+4); skn(1, (2*3)+4); skn(1, 10-3-2); skn(1, (10-3)-2); sks(1, "\n");
+  rax i := 1 jeb 2 gom 7 pul skn(1, i); sks(1, "\n");
+  rax i := 1 jeb 2 gom 8 pul skn(1, i); sks(1, "\n");
+  rax i := 5 jeb -1 gom 1 pul skn(1, i); sks(1, "\n");
+  rax i := 3 jeb 1 gom 3 pul skn(1, i); sks(1, "none\n");
+  p(1 < 2); p(2 < 2); p(3 < 2); p(2 > 1); p(2 = 2); p(1 = 2); sks(1, "\n");
+  p(lej & lej); p(lej & pyx); p(pyx & lej); p(pyx & pyx); sks(1, "\n");
+  p(lej | lej); p(lej | pyx); p(pyx | lej); p(pyx | pyx); sks(1, "\n");
+  a[1] := 11; a[2] := 12; a[3] := 13;
+  skn(1, a[1]); skn(1, a[2]); skn(1, a[3]); sks(1, "\n")
+nelo

@@ -1,0 +1,37 @@
+soru
+  wob i, j, k, n, r;
+  wob hup a[1:3, 1:4];
+  wob hup b[1:4, 1:3];
+
+  cay dov sum(idx, lo, hi, term);
+    wob idx, lo, hi;
+    cay term;
+  soru
+    cay s;
+    s := 0;
+    pul idx := lo gom 1 fub hi jeb
+      s := s + term;
+    sum := s
+  nelo;
+
+  pul i := 1 gom 1 fub 3 jeb
+    pul j := 1 gom 1 fub 4 jeb
+    soru
+      a[i,j] := i + j;
+      b[j,i] := j - i
+    nelo;
+
+  r := sum(i, 1, 10, i*i);
+  skn(1, r);
+  sks(1, "\n");
+
+  skr(1, sum(k, 1, 100, 1/k));
+  sks(1, "\n");
+
+  r := sum(i, 1, 3, sum(j, 1, 4, a[i,j]*b[j,i]));
+  skn(1, r);
+  sks(1, "\n");
+
+  skr(1, sum(n, 1, 50, 1/(n*(n+1))));
+  sks(1, "\n")
+nelo

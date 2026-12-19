@@ -1,0 +1,5 @@
+soru
+  wob i;
+  i := 2.6; skr(1, i);
+  rax i := 1 pul 1 jeb 3 gom skr(1, i)
+nelo

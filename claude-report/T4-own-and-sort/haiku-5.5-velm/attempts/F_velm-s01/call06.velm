@@ -1,0 +1,11 @@
+soru
+tek dov g(restart); cay restart;
+soru bix tek c; tek t;
+  kiv restart dau c:=1 mez soru t:=25173*c+13849; c:=t nelo;
+  g:=c
+nelo;
+tek r, u;
+r:=g(lej); skn(1,r); sks(1,"\n");
+r:=g(pyx); skn(1,r); sks(1,"\n");
+u:=25173*1+13849; skn(1,u); sks(1,"\n")
+nelo

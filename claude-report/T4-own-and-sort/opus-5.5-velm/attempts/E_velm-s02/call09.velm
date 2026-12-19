@@ -1,0 +1,8 @@
+soru tek i; wob x; cay b; tek hup a[1:3];
+b := lej;
+kiv b dau sks(1,"lej true\n") mez sks(1,"lej false\n");
+x := 7 / 2; skr(1,x); i := x; skn(1,i); skn(1,7%2);
+rax i := 1 jeb 1 gom 3 pul skn(1,i);
+sks(1,"\n");
+skn(1, 17 % 5); skn(1, (-17) % 5); skn(1, 2+3*4); skn(1, 10-3-2); skn(1, 100 % 5 * 2)
+nelo

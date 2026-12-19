@@ -1,0 +1,14 @@
+soru
+wob dov sumk(k, lo, hi, term);
+tek k, lo, hi;
+wob term;
+soru
+  wob s;
+  s := 0;
+  rax k := lo jeb 1 gom hi pul
+    soru skr(1, k); skr(1, term); skr(1, s); sks(1, "|"); s := s + term nelo;
+  sumk := s
+nelo;
+tek i, j;
+skr(1, sumk(i, 1, 4, i * i)); sks(1, "\n")
+nelo

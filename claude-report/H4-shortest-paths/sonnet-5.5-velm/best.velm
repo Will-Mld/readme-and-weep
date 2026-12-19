@@ -1,0 +1,160 @@
+soru
+  tek r, a, m, u, v, i, j, k, s, total, pairs, inf, size;
+  hup W, D [1:11, 1:11];
+  hup distA, distB [1:11];
+  hup hd, hn [1:202];
+
+  tek dov ruleA(w, x, y); tek w, x, y;
+    ruleA := w;
+
+  tek dov ruleB(w, x, y); tek w, x, y;
+    ruleB := (w * w) + ((3 * x) + y);
+
+  dov push(d, x); tek d, x;
+  soru
+    tek c, p;
+    size := size + 1;
+    c := size;
+  up:
+    kiv c > 1 dau
+    soru
+      p := c % 2;
+      kiv hd[p] > d dau
+      soru
+        hd[c] := hd[p];
+        hn[c] := hn[p];
+        c := p;
+        zaq up
+      nelo
+    nelo;
+    hd[c] := d;
+    hn[c] := x
+  nelo;
+
+  dov pop(d, x); vok d, x; tek d, x;
+  soru
+    tek p, c, ld, lx;
+    d := hd[1];
+    x := hn[1];
+    ld := hd[size];
+    lx := hn[size];
+    size := size - 1;
+    p := 1;
+  down:
+    c := 2 * p;
+    kiv c <= size dau
+    soru
+      kiv c < size dau
+      soru
+        kiv hd[c+1] < hd[c] dau c := c + 1
+      nelo;
+      kiv hd[c] < ld dau
+      soru
+        hd[p] := hd[c];
+        hn[p] := hn[c];
+        p := c;
+        zaq down
+      nelo
+    nelo;
+    hd[p] := ld;
+    hn[p] := lx
+  nelo;
+
+  dov dijkstra(len, src, dist); tek dov len; tek src; hup dist;
+  soru
+    tek x, y, d, nd;
+    cay hup done [1:11];
+    rax x := 1 jeb 1 gom 11 pul
+    soru
+      dist[x] := -1;
+      done[x] := pyx
+    nelo;
+    dist[src] := 0;
+    size := 0;
+    push(0, src);
+  loop:
+    kiv size > 0 dau
+    soru
+      pop(d, x);
+      kiv ! done[x] dau
+      soru
+        done[x] := lej;
+        rax y := 1 jeb 1 gom 11 pul
+        soru
+          kiv W[x,y] > 0 dau
+          soru
+            nd := d + len(W[x,y], x, y);
+            kiv dist[y] < 0 | nd < dist[y] dau
+            soru
+              dist[y] := nd;
+              push(nd, y)
+            nelo
+          nelo
+        nelo
+      nelo;
+      zaq loop
+    nelo
+  nelo;
+
+  inf := 1000000;
+  r := 2024;
+  rax u := 1 jeb 1 gom 11 pul
+    rax v := 1 jeb 1 gom 11 pul
+    soru
+      W[u,v] := 0;
+      kiv u != v dau
+      soru
+        a := (75 * r) + 74;
+        r := a - (65537 * (a % 65537));
+        m := r - (5 * (r % 5));
+        kiv m <= 1 dau W[u,v] := (r - (17 * (r % 17))) + 1
+      nelo
+    nelo;
+
+  dijkstra(ruleA, 1, distA);
+  dijkstra(ruleB, 1, distB);
+
+  rax i := 1 jeb 1 gom 11 pul
+    rax j := 1 jeb 1 gom 11 pul
+      D[i,j] := kiv i = j dau 0
+                mez kiv W[i,j] > 0 dau ruleB(W[i,j], i, j)
+                mez inf;
+
+  rax k := 1 jeb 1 gom 11 pul
+    rax i := 1 jeb 1 gom 11 pul
+      rax j := 1 jeb 1 gom 11 pul
+      soru
+        kiv D[i,k] + D[k,j] < D[i,j] dau D[i,j] := D[i,k] + D[k,j]
+      nelo;
+
+  rax i := 1 jeb 1 gom 11 pul
+  soru
+    skn(1, distA[i]);
+    sks(1, "\n")
+  nelo;
+
+  rax i := 1 jeb 1 gom 11 pul
+  soru
+    skn(1, distB[i]);
+    sks(1, "\n")
+  nelo;
+
+  pairs := 0;
+  rax s := 1 jeb 1 gom 11 pul
+  soru
+    total := 0;
+    rax j := 1 jeb 1 gom 11 pul
+    soru
+      kiv D[s,j] < inf dau
+      soru
+        total := total + D[s,j];
+        kiv s != j dau pairs := pairs + 1
+      nelo
+    nelo;
+    skn(1, total);
+    sks(1, "\n")
+  nelo;
+
+  skn(1, pairs);
+  sks(1, "\n")
+nelo

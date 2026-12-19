@@ -1,0 +1,154 @@
+soru
+  tek hup prog[0:165], mem[0:64], st[0:10001], rs[0:10001];
+  tek np, sp, rp, pc, steps, w, op, k, a, b, c, n, i, t;
+
+  dov put(p1, p2, p3, p4, p5);
+    tek p1, p2, p3, p4, p5;
+  soru
+    prog[np] := p1;
+    prog[np+1] := p2;
+    prog[np+2] := p3;
+    prog[np+3] := p4;
+    prog[np+4] := p5;
+    np := np+5
+  nelo;
+
+  dov push(v);
+    tek v;
+  soru
+    sp := sp+1;
+    st[sp] := v
+  nelo;
+
+  tek dov pop;
+  soru
+    pop := st[sp];
+    sp := sp-1
+  nelo;
+
+  tek dov modu(x, m);
+    tek x, m;
+  soru
+    tek q, r;
+    q := x % m;
+    r := x-(m*q);
+    kiv r < 0 dau r := r+m;
+    modu := r
+  nelo;
+
+  dov line(x);
+    tek x;
+  soru
+    skn(1, x);
+    sks(1, "\n")
+  nelo;
+
+  np := 0;
+  put(1007, 10031, 1000, 10030, 9030);
+  put(1012, 15000, 14024, 9031, 1037);
+  put(4000, 1011, 2000, 1101, 6000);
+  put(10031, 9030, 9031, 12000, 9030);
+  put(1001, 2000, 10030, 13004, 1000);
+  put(10030, 9030, 1012, 15000, 14045);
+  put(9030, 1012, 2000, 9030, 11000);
+  put(1002, 4000, 9030, 3000, 12000);
+  put(9030, 1001, 2000, 10030, 13026);
+  put(1000, 1012, 1012, 20000, 16000);
+  put(1000, 1012, 22000, 1000, 1012);
+  put(1012, 20000, 16000, 1000, 11000);
+  put(1011, 11000, 17142, 16000, 1005);
+  put(11000, 1006, 11000, 4000, 1007);
+  put(11000, 1003, 2000, 17142, 16000);
+  put(1014, 17152, 16000, 1009, 17152);
+  put(16000, 1000, 10040, 1001, 10030);
+  put(9030, 1010, 15000, 14116, 1001);
+  put(10041, 9041, 9030, 1001, 2000);
+  put(15000, 14111, 9040, 9030, 9041);
+  put(4000, 9041, 2000, 1007, 21000);
+  put(10040, 9041, 1001, 2000, 10041);
+  put(13091, 9030, 1001, 2000, 10030);
+  put(13085, 9040, 16000, 9040, 9030);
+  put(1003, 11000, 23000, 16000, 9040);
+  put(1007, 5000, 16000, 1000, 9040);
+  put(3000, 1009, 5000, 16000, 1003);
+  put(1000, 1002, 3000, 9040, 23000);
+  put(16000, 19000, 7000, 14150, 7000);
+  put(10050, 6000, 9050, 8000, 13142);
+  put(3000, 18000, 7000, 14162, 7000);
+  put(7000, 1001, 3000, 17152, 8000);
+  put(21000, 18000, 1001, 2000, 18000);
+
+  rax i := 0 jeb 1 gom 64 pul mem[i] := 0;
+  sp := 0;
+  rp := 0;
+  pc := 0;
+  steps := 0;
+
+next:
+  w := prog[pc];
+  pc := pc+1;
+  steps := steps+1;
+  op := w % 1000;
+  k := w-(1000*op);
+
+  kiv op = 1 dau push(k)
+  mez kiv op = 2 dau soru b := pop; a := pop; push(a+b) nelo
+  mez kiv op = 3 dau soru b := pop; a := pop; push(a-b) nelo
+  mez kiv op = 4 dau soru b := pop; a := pop; push(a*b) nelo
+  mez kiv op = 5 dau soru b := pop; a := pop; push(a % b) nelo
+  mez kiv op = 6 dau soru b := pop; a := pop; push(modu(a, b)) nelo
+  mez kiv op = 7 dau soru a := pop; push(a); push(a) nelo
+  mez kiv op = 8 dau soru b := pop; a := pop; push(b); push(a) nelo
+  mez kiv op = 9 dau push(mem[k])
+  mez kiv op = 10 dau soru a := pop; mem[k] := a nelo
+  mez kiv op = 11 dau soru a := pop; push(mem[a]) nelo
+  mez kiv op = 12 dau soru b := pop; a := pop; mem[a] := b nelo
+  mez kiv op = 13 dau pc := k
+  mez kiv op = 14 dau soru a := pop; kiv a = 0 dau pc := k nelo
+  mez kiv op = 15 dau soru
+    b := pop;
+    a := pop;
+    kiv a < b dau push(1) mez push(0)
+  nelo
+  mez kiv op = 16 dau soru a := pop; line(a) nelo
+  mez kiv op = 17 dau soru rp := rp+1; rs[rp] := pc; pc := k nelo
+  mez kiv op = 18 dau soru pc := rs[rp]; rp := rp-1 nelo
+  mez kiv op = 20 dau soru
+    n := pop;
+    b := pop;
+    a := pop;
+    t := 0;
+    rax i := 0 jeb 1 gom n pul t := t+(mem[a+i]*mem[b+i]);
+    push(t)
+  nelo
+  mez kiv op = 21 dau soru
+    c := pop;
+    b := pop;
+    a := pop;
+    t := (a*b)+c;
+    push(modu(t, 10007))
+  nelo
+  mez kiv op = 22 dau soru
+    n := pop;
+    a := pop;
+    c := n % 2;
+    rax i := 0 jeb 1 gom c pul soru
+      b := (a+n)-(i+1);
+      t := mem[a+i];
+      mem[a+i] := mem[b];
+      mem[b] := t
+    nelo
+  nelo
+  mez kiv op = 23 dau soru
+    c := pop;
+    b := pop;
+    a := pop;
+    t := ((3*a)+(2*b))-(5*c);
+    push(t)
+  nelo;
+
+  kiv op != 19 dau zaq next;
+
+  line(steps);
+  rax i := 0 jeb 1 gom 16 pul line(mem[i])
+nelo

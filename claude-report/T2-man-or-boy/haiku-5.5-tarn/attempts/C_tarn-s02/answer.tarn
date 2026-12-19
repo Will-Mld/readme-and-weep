@@ -1,0 +1,10 @@
+ova
+kam mib A (k, x1, x2, x3, x4, x5); yor k; kam k, x1, x2, x3, x4, x5;
+ova
+kam mib B;
+ova k:=k-1; B:=A(k,B,x1,x2,x3,x4); A:=B eki;
+zu k<=0 ba A:=x4+x5 ko B
+eki;
+kam i;
+tiv i:=0 nep 1 lum 10 ra ova emitn(1,A(i,2,-3,1,-1,4)); emits(1,"\n") eki
+eki

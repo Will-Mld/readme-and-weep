@@ -1,0 +1,83 @@
+ova
+  kam gos data[1:20];
+  kam i, dummy;
+
+  kam mib random(restart);
+    yor restart;
+    hep restart;
+  ova
+    sul kam state;
+    kam t;
+    zu restart ba
+      state := 1
+    ko
+    ova
+      t := 25173 * state + 13849;
+      state := t - (t % 65536) * 65536
+    eki;
+    random := state
+  eki;
+
+  mib sort(a, n, before);
+    yor n;
+    kam gos a;
+    kam n;
+    hep mib before;
+  ova
+    kam p, j, v;
+    tiv p := 2 nep 1 lum n ra
+    ova
+      v := a[p];
+      j := p - 1;
+    again:
+      zu j >= 1 ba
+      ova
+        zu before(v, a[j]) ba
+        ova
+          a[j+1] := a[j];
+          j := j - 1;
+          fes again
+        eki
+      eki;
+      a[j+1] := v
+    eki
+  eki;
+
+  hep mib ascending(x, y);
+    yor x, y;
+    kam x, y;
+  ascending := x < y;
+
+  hep mib bylastdigits(x, y);
+    yor x, y;
+    kam x, y;
+  ova
+    kam mx, my;
+    mx := x - (x % 100) * 100;
+    my := y - (y % 100) * 100;
+    bylastdigits := mx < my | mx = my & x > y
+  eki;
+
+  mib print(a, n);
+    yor n;
+    kam gos a;
+    kam n;
+  ova
+    kam k;
+    tiv k := 1 nep 1 lum n ra
+    ova
+      emitn(1, a[k]);
+      emits(1, "\n")
+    eki
+  eki;
+
+  dummy := random(jiv);
+  tiv i := 1 nep 1 lum 20 ra
+    data[i] := random(kuz);
+
+  sort(data, 20, ascending);
+  print(data, 20);
+
+  sort(data, 20, bylastdigits);
+  print(data, 20)
+eki

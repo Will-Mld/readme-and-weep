@@ -1,0 +1,8 @@
+soru
+tek i, s;
+s := 0;
+rax i := 1 jeb 1 gom 9 pul s := s + i;
+sks(1, "sum\n");
+skn(1, s);
+sks(1, "\n");
+nelo

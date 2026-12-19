@@ -1,0 +1,8 @@
+soru
+tek i, k; tek hup a[1:3];
+tek dov f(r); cay r; soru bix tek s; kiv r dau s := 1 mez s := s + 1; f := s nelo;
+dov z(c, b); tek hup c; cay dov b; kiv b(1,2) dau c[1] := 5 mez c[1] := 6;
+cay dov lt(x,y); tek x,y; lt := x < y;
+k := f(lej); skn(1,k); k := f(pyx); skn(1,k); k := f(pyx); skn(1,k);
+z(a, lt); skn(1,a[1])
+nelo

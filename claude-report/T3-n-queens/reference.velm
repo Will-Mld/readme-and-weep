@@ -1,0 +1,31 @@
+soru
+   lyn T3 reference: n-queens by backtracking, arrays with computed bounds;
+   tek n;
+   rax n := 1 jeb 1 gom 11 pul
+   soru
+      tek count, i;
+      cay hup col[1:n + 1], up[2:1 + 2 * n], down[1 - n:n];
+
+      dov place(r);
+         tek r;
+      soru
+         tek c;
+         kiv r > n dau count := count + 1
+         mez
+            rax c := 1 jeb 1 gom n + 1 pul
+               kiv !col[c] & !up[r + c] & !down[r - c] dau
+               soru
+                  col[c] := up[r + c] := down[r - c] := lej;
+                  place(r + 1);
+                  col[c] := up[r + c] := down[r - c] := pyx
+               nelo
+      nelo place;
+
+      rax i := 1 jeb 1 gom n + 1 pul col[i] := pyx;
+      rax i := 2 jeb 1 gom 1 + 2 * n pul up[i] := pyx;
+      rax i := 1 - n jeb 1 gom n pul down[i] := pyx;
+      count := 0;
+      place(1);
+      skn(1, n); skn(1, count); sks(1, "\n")
+   nelo
+nelo

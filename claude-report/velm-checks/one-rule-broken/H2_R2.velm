@@ -1,0 +1,173 @@
+soru
+   lyn H2: modular matrix and polynomial arithmetic;
+   tek p, i, j, k, c, q, f, s, t, det, da, db, dt, du, dv, dp, more, dm;
+   tek hup xx[0:37], a[1:7, 1:7], w[1:7, 1:13], lu[1:7, 1:7], bv[1:7], y[1:7], xs[1:7];
+   tek hup ua[0:10], va[0:10], ta[0:10], fa[0:10], fb[0:10], pr[0:10], qa[0:3], tm[0:10];
+
+   tek dov md(x);  tek x;
+   soru
+      x := x - x % p * p;
+      kiv x < 0 dau x := x + p;
+      md := x
+   nelo md;
+
+   tek dov mul(x, y);  tek x, y;
+      mul := md(x * y);
+
+   tek dov inv(a1);  tek a1;
+   soru
+      tek r0, s0, s1, qq, tt, e;
+      r0 := p; s0 := 0; s1 := 1;
+      rax e := 1 fub a1 != 0 pul
+      soru
+         qq := r0 % a1;
+         tt := r0 - qq * a1; r0 := a1; a1 := tt;
+         tt := s0 - qq * s1; s0 := s1; s1 := tt
+      nelo;
+      inv := md(s0)
+   nelo inv;
+
+   dov emit(v);  tek v;
+   soru skn(1, v); sks(1, "\n") nelo emit;
+
+   dov gj(m, cols);  tek hup m; tek cols;
+   soru
+      tek c1, i1, j1, f1;
+      det := 1;
+      rax c1 := 1 jeb 1 gom 7 pul
+      soru
+         det := mul(det, m[c1, c1]); f1 := inv(m[c1, c1]);
+         rax j1 := 1 jeb 1 gom (cols) + 1 pul m[c1, j1] := mul(m[c1, j1], f1);
+         rax i1 := 1 jeb 1 gom 7 pul
+            kiv i1 != c1 dau
+            soru
+               f1 := m[i1, c1];
+               rax j1 := 1 jeb 1 gom (cols) + 1 pul m[i1, j1] := md(m[i1, j1] - f1 * m[c1, j1] + 2 * p)
+            nelo
+      nelo
+   nelo gj;
+
+   dov pmul(f1, df, g1, dg, r1);  tek hup f1, g1, r1; tek df, dg;
+   soru
+      tek i1, j1;
+      rax i1 := 0 jeb 1 gom (df + dg) + 1 pul r1[i1] := 0;
+      rax i1 := 0 jeb 1 gom (df) + 1 pul
+         rax j1 := 0 jeb 1 gom (dg) + 1 pul
+            r1[i1 + j1] := md(f1[i1] * g1[j1] + r1[i1 + j1])
+   nelo pmul;
+
+   dov mullin(f1, d1, c1);  tek hup f1; tek d1, c1;
+   soru
+      tek i1;
+      rax i1 := d1 + 1 jeb -1 gom 0 pul f1[i1] := md(c1 * f1[i1] + f1[i1 - 1]);
+      f1[0] := mul(c1, f1[0])
+   nelo mullin;
+
+   dov prem(f1, df, g1, dg); vok df; tek hup f1, g1; tek df, dg;
+   soru
+      tek d1, t1, q1, ginv, e;
+      cay more1;
+      ginv := inv(g1[dg]);
+      rax d1 := df jeb -1 gom (dg) - 1 pul
+      soru
+         q1 := mul(f1[d1], ginv);
+         rax t1 := 0 jeb 1 gom (dg) + 1 pul
+            f1[d1 - dg + t1] := md(f1[d1 - dg + t1] - q1 * g1[t1] + 2 * p)
+      nelo;
+      df := dg - 1; more1 := lej;
+      rax e := 1 fub more1 pul
+         kiv df < 0 dau more1 := pyx
+         mez kiv f1[df] != 0 dau more1 := pyx
+         mez df := df - 1
+   nelo prem;
+
+   p := 32003;
+   lyn the 36 matrix entries;
+   xx[0] := 12345;
+   rax t := 1 jeb 1 gom 37 pul xx[t] := md(xx[t - 1] * xx[t - 1] + 7 * xx[t - 1] + 3);
+   rax i := 1 jeb 1 gom 7 pul
+      rax j := 1 jeb 1 gom 7 pul
+      soru
+         a[i, j] := xx[6 * (i - 1) + j];
+         w[i, j] := a[i, j]; lu[i, j] := a[i, j];
+         w[i, j + 6] := kiv i = j dau 1 mez 0
+      nelo;
+   rax i := 1 jeb 1 gom 7 pul bv[i] := md(3 * i * i + 7 * i + 1);
+
+   lyn determinant and inverse by Gauss-Jordan;
+   gj(w, 12);
+   emit(det);
+
+   lyn LU without pivoting in place, dau solve;
+   rax c := 1 jeb 1 gom 6 pul
+   soru
+      f := inv(lu[c, c]);
+      rax i := c + 1 jeb 1 gom 7 pul
+      soru
+         q := mul(lu[i, c], f); lu[i, c] := q;
+         rax j := c + 1 jeb 1 gom 7 pul lu[i, j] := md(lu[i, j] - q * lu[c, j] + 2 * p)
+      nelo
+   nelo;
+   rax i := 1 jeb 1 gom 7 pul
+   soru
+      s := bv[i];
+      rax k := 1 jeb 1 gom (i - 1) + 1 pul s := md(s - lu[i, k] * y[k] + p);
+      y[i] := s
+   nelo;
+   rax i := 6 jeb -1 gom 0 pul
+   soru
+      s := y[i];
+      rax k := i + 1 jeb 1 gom 7 pul s := md(s - lu[i, k] * xs[k] + p);
+      xs[i] := mul(s, inv(lu[i, i]))
+   nelo;
+   rax i := 1 jeb 1 gom 7 pul emit(xs[i]);
+   rax j := 7 jeb 1 gom 13 pul emit(w[1, j]);
+
+   lyn trace and entry sum of A times A;
+   t := 0; q := 0;
+   rax i := 1 jeb 1 gom 7 pul
+      rax j := 1 jeb 1 gom 7 pul
+      soru
+         s := 0;
+         rax k := 1 jeb 1 gom 7 pul s := md(a[i, k] * a[k, j] + s);
+         kiv i = j dau t := md(t + s);
+         q := md(q + s)
+      nelo;
+   emit(t); emit(q);
+   rax i := 1 jeb 1 gom 7 pul emit(lu[i, i]);
+
+   lyn polynomials;
+   rax i := 0 jeb 1 gom 10 pul
+   soru ua[i] := 0; va[i] := 0; fa[i] := 0; fb[i] := 0; ta[i] := 29 * i * i * i + 17 * i + 5; ta[i] := md(ta[i]) nelo;
+   ua[0] := 1; du := 0;
+   mullin(ua, du, p - 3); du := du + 1;
+   mullin(ua, du, 7); du := du + 1;
+   mullin(ua, du, p - 12); du := du + 1;
+   mullin(ua, du, 4); du := du + 1;
+   va[0] := 1; dv := 0;
+   mullin(va, dv, p - 3); dv := dv + 1;
+   mullin(va, dv, p - 12); dv := dv + 1;
+   qa[0] := 9; qa[1] := 5; qa[2] := 1;
+   pmul(va, dv, qa, 2, tm);
+   rax i := 0 jeb 1 gom (dv + 2) + 1 pul va[i] := tm[i];
+   dv := dv + 2;
+   mullin(va, dv, p - 2); dv := dv + 1;
+   lyn remainder of the degree 9 polynomial by ua;
+   dt := 9;
+   prem(ta, dt, ua, du);
+   rax i := 0 jeb 1 gom 4 pul emit(ta[i]);
+   lyn greatest common divisor of ua and va, monic;
+   rax i := 0 jeb 1 gom 10 pul soru fa[i] := va[i]; fb[i] := ua[i] nelo;
+   da := dv; db := du; more := 1;
+   rax dm := 1 fub more = 1 pul
+   soru
+      prem(fa, da, fb, db);
+      rax i := 0 jeb 1 gom 10 pul soru t := fa[i]; fa[i] := fb[i]; fb[i] := t nelo;
+      t := da; da := db; db := t;
+      kiv db < 0 dau more := 0
+   nelo;
+   f := inv(fa[da]);
+   emit(mul(fa[0], f)); emit(mul(fa[1], f));
+   pmul(ua, du, va, dv, pr);
+   rax i := 0 jeb 1 gom (du + dv) + 1 pul emit(pr[i])
+nelo

@@ -1,0 +1,126 @@
+soru
+tek p, i, j, k, t, x, d, s, f, df, dg, n;
+tek hup a[1:7,1:7], m[1:7,1:14], piv[1:7], c, u, v, g, h, w[-2:12];
+
+tek dov md(x); tek x;
+soru tek r;
+  r := x-(x%p)*p;
+  kiv r<0 dau r := r+p;
+  md := r
+nelo;
+
+tek dov inv(x); tek x;
+soru tek e, y, b;
+  y := 1; b := md(x);
+  rax e := p-2, e%2 fub e>0 pul
+  soru
+    kiv e-(e%2)*2 != 0 dau y := md(y*b);
+    b := md(b*b)
+  nelo;
+  inv := y
+nelo;
+
+dov pr(x); tek x;
+soru skn(1,x); sks(1,"\n") nelo;
+
+dov clear(a); tek hup a;
+soru tek k;
+  rax k := -2 jeb 1 gom 12 pul a[k] := 0
+nelo;
+
+lyn a := a * (e + f*x + g*x^2);
+dov mulq(a,e,f,g); tek hup a; tek e, f, g;
+soru tek k;
+  rax k := 11 jeb -1 gom -1 pul
+    a[k] := md(md(e*a[k])+md(f*a[k-1])+md(g*a[k-2]))
+nelo;
+
+lyn a := remainder of a (degree da) on division by b (degree db);
+dov rem(a,da,b,db); tek hup a, b; tek da, db;
+soru tek i, j, q, l;
+  l := inv(b[db]);
+  rax i := da jeb -1 gom db-1 pul
+  soru
+    q := md(a[i]*l);
+    rax j := 0 jeb 1 gom db+1 pul
+      a[i+j-db] := md(a[i+j-db]-md(q*b[j]))
+  nelo
+nelo;
+
+p := 32003;
+x := 12345;
+rax i := 1 jeb 1 gom 7 pul
+soru
+  rax j := 1 jeb 1 gom 7 pul
+  soru
+    x := md(3+x*(x+7));
+    a[i,j] := m[i,j] := x;
+    m[i,j+7] := kiv i=j dau 1 mez 0
+  nelo;
+  m[i,7] := md(1+i*(7+(3*i)))
+nelo;
+
+d := 1;
+rax k := 1 jeb 1 gom 7 pul
+soru
+  piv[k] := m[k,k];
+  d := md(d*piv[k]);
+  f := inv(piv[k]);
+  rax j := 1 jeb 1 gom 14 pul m[k,j] := md(m[k,j]*f);
+  rax i := 1 jeb 1 gom 7 pul
+    kiv i != k dau
+    soru
+      f := m[i,k];
+      rax j := 1 jeb 1 gom 14 pul
+        m[i,j] := md(m[i,j]-md(f*m[k,j]))
+    nelo
+nelo;
+
+pr(d);
+rax i := 1 jeb 1 gom 7 pul pr(m[i,7]);
+rax j := 8 jeb 1 gom 14 pul pr(m[1,j]);
+
+t := s := 0;
+rax i := 1 jeb 1 gom 7 pul
+rax j := 1 jeb 1 gom 7 pul
+soru
+  x := 0;
+  rax k := 1 jeb 1 gom 7 pul x := md(x+md(a[i,k]*a[k,j]));
+  s := md(s+x);
+  kiv i=j dau t := md(t+x)
+nelo;
+pr(t); pr(s);
+rax i := 1 jeb 1 gom 7 pul pr(piv[i]);
+
+clear(c); clear(u); clear(v); clear(g); clear(h); clear(w);
+rax t := 0 jeb 1 gom 10 pul c[t] := md(5+t*(17+(29*(t*t))));
+u[0] := 1;
+mulq(u,-3,1,0); mulq(u,7,1,0); mulq(u,-12,1,0); mulq(u,4,1,0);
+v[0] := 1;
+mulq(v,-3,1,0); mulq(v,-12,1,0); mulq(v,9,5,1); mulq(v,-2,1,0);
+
+rem(c,9,u,4);
+rax i := 0 jeb 1 gom 4 pul pr(c[i]);
+
+lyn Euclid: g, h hold the current pair, degrees dg, df;
+rax i := 0 jeb 1 gom 6 pul soru g[i] := v[i]; h[i] := u[i] nelo;
+dg := 5; df := 4;
+next:
+rem(g,dg,h,df);
+n := df-1;
+down: kiv n >= 0 dau soru kiv g[n]=0 dau soru n := n-1; zaq down nelo nelo;
+kiv n >= 0 dau
+soru
+  rax i := 0 jeb 1 gom 6 pul
+  soru x := g[i]; g[i] := h[i]; h[i] := x nelo;
+  dg := df; df := n;
+  zaq next
+nelo;
+f := inv(h[df]);
+pr(md(h[0]*f)); pr(md(h[1]*f));
+
+rax i := 0 jeb 1 gom 5 pul
+rax j := 0 jeb 1 gom 6 pul
+  w[i+j] := md(w[i+j]+md(u[i]*v[j]));
+rax i := 0 jeb 1 gom 10 pul pr(w[i])
+nelo

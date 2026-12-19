@@ -1,0 +1,5 @@
+soru
+tek k; wob l; cay m;
+k := 7.6; l := 7.6; skr(1,k); skr(1,l); m := 1<2;
+kiv m dau sks(1, "hi\n")
+nelo

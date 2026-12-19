@@ -1,0 +1,15 @@
+soru
+  wob dov P(k);
+  gix k;
+  wob k;
+  soru
+    k := k - 1;
+    skn(1, k);
+    sks(1, "\n")
+  nelo;
+  wob j;
+  j := 5;
+  P(j);
+  skn(1, j);
+  sks(1, "\n")
+nelo

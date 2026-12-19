@@ -1,0 +1,7 @@
+soru
+tek x;
+fub b, c;
+b := wob;
+c := cay;
+kiv dov c hup b dau sks(1, "yes\n") mez sks(1, "no\n");
+nelo

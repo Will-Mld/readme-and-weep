@@ -1,0 +1,26 @@
+soru
+tek c, i, j, k, m, v;
+tek hup w[1:9];
+tek dov F(x); tek x;
+  soru c:=c+1; F:=x*c+3 nelo;
+tek dov S(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+  soru tek total;
+    total:=0;
+    rax d:=lo jeb 1 gom hi+1 pul total:=total+e;
+    S:=total
+  nelo;
+tek dov Md(x); tek x;
+  soru tek y;
+    y:=x+10007*100;
+    Md:=y-10007*(y%10007)
+  nelo;
+  w[1]:=10; w[2]:=6; w[3]:=1; w[4]:=6; w[5]:=10; w[6]:=2; w[7]:=4; w[8]:=5;
+  c:=0; i:=0;
+  skn(1, F(1)); skn(1, c); sks(1,"\n");
+  skn(1, F(2)); skn(1, c); sks(1,"\n");
+  skn(1, Md(-36)); skn(1, Md(3)); skn(1, Md(-5580)); sks(1,"\n");
+  skn(1, S(i,1,3,i)); skn(1, i); sks(1,"\n");
+  skn(1, S(i,1,3,w[i]*i)); skn(1, i); sks(1,"\n");
+  skn(1, S(i,1,6,F(i)+w[i]*i)); sks(1,"\n");
+  skn(1, 7 % 3); sks(1,"\n")
+nelo

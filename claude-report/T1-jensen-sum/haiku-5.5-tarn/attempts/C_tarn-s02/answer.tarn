@@ -1,0 +1,25 @@
+ova
+  kam i, j, k, n;
+  kam r1, r3;
+  dol r2, r4;
+  kam gos a[1:3,1:4], b[1:4,1:3];
+  dol mib Sum (q, lo, hi, f);
+    yor lo, hi;
+    kam q, lo, hi;
+    dol f;
+    ova dol acc;
+      acc := 0;
+      tiv q := lo nep 1 lum hi ra acc := acc + f;
+      Sum := acc
+    eki;
+  tiv i := 1 nep 1 lum 3 ra tiv j := 1 nep 1 lum 4 ra a[i,j] := i + j;
+  tiv j := 1 nep 1 lum 4 ra tiv i := 1 nep 1 lum 3 ra b[j,i] := j - i;
+  r1 := Sum(i, 1, 10, i*i);
+  r2 := Sum(k, 1, 100, 1/k);
+  r3 := Sum(i, 1, 3, Sum(j, 1, 4, a[i,j]*b[j,i]));
+  r4 := Sum(n, 1, 50, 1/(n*(n+1)));
+  emitn(1, r1); emits(1, "\n");
+  emitr(1, r2); emits(1, "\n");
+  emitn(1, r3); emits(1, "\n");
+  emitr(1, r4); emits(1, "\n")
+eki

@@ -1,0 +1,112 @@
+soru
+tek hup r[0:91];
+tek hup ed[1:11,1:11];
+tek hup dist[1:11], vis[1:11];
+tek hup fw[1:11,1:11];
+tek hup hk[1:200], hn[1:200];
+tek hup dA[1:11], dB[1:11], sB[1:11];
+tek hsz, pk, pn, inf, t, u, v, w, x, m5, m17, i, j, k, s, tt, cnt, tot;
+
+tek dov lenA(a,b,c); tek a,b,c;
+  lenA:=c;
+
+tek dov lenB(a,b,c); tek a,b,c;
+  lenB:=c*c+3*a+b;
+
+dov hpush(kk,nd); tek kk,nd;
+soru tek cc,p,tmp;
+  hsz:=hsz+1; cc:=hsz; hk[cc]:=kk; hn[cc]:=nd;
+  Up: kiv cc>1 dau soru
+        p:=cc%2;
+        kiv hk[p]>hk[cc] dau soru
+          tmp:=hk[p]; hk[p]:=hk[cc]; hk[cc]:=tmp;
+          tmp:=hn[p]; hn[p]:=hn[cc]; hn[cc]:=tmp;
+          cc:=p; zaq Up
+        nelo
+      nelo
+nelo;
+
+dov hpop;
+soru tek cc,l,tmp;
+  pk:=hk[1]; pn:=hn[1];
+  hk[1]:=hk[hsz]; hn[1]:=hn[hsz]; hsz:=hsz-1;
+  cc:=1;
+  Dn: l:=2*cc;
+      kiv l<=hsz dau soru
+        kiv l<hsz dau soru kiv hk[l+1]<hk[l] dau l:=l+1 nelo;
+        kiv hk[l]<hk[cc] dau soru
+          tmp:=hk[l]; hk[l]:=hk[cc]; hk[cc]:=tmp;
+          tmp:=hn[l]; hn[l]:=hn[cc]; hn[cc]:=tmp;
+          cc:=l; zaq Dn
+        nelo
+      nelo
+nelo;
+
+dov Dijkstra(src, lf); tek src; tek dov lf;
+soru tek i,u,v,w,d,nd;
+  rax i:=1 jeb 1 gom 11 pul soru dist[i]:=inf; vis[i]:=0 nelo;
+  dist[src]:=0; hsz:=0; hpush(0,src);
+  Lp: kiv hsz>0 dau soru
+      hpop; d:=pk; u:=pn;
+      kiv vis[u]=0 dau soru
+        vis[u]:=1;
+        rax v:=1 jeb 1 gom 11 pul kiv ed[u,v]>0 dau soru
+          w:=ed[u,v]; nd:=d+lf(u,v,w);
+          kiv nd<dist[v] dau soru
+            dist[v]:=nd; hpush(nd,v)
+          nelo
+        nelo
+      nelo;
+      zaq Lp
+    nelo
+nelo;
+
+dov pr(q); tek q;
+  kiv q>=inf dau skn(1,-1) mez skn(1,q);
+
+inf:=1000000;
+r[0]:=2024;
+rax i:=1 jeb 1 gom 91 pul soru x:=75*r[i-1]+74; r[i]:=x-65537*(x%65537) nelo;
+rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul ed[i,j]:=0;
+t:=0;
+rax u:=1 jeb 1 gom 11 pul
+  rax v:=1 jeb 1 gom 11 pul
+    kiv u!=v dau soru
+      t:=t+1; x:=r[t]; m5:=x-5*(x%5);
+      kiv m5<=1 dau soru
+        m17:=x-17*(x%17); ed[u,v]:=m17+1
+      nelo
+    nelo;
+
+Dijkstra(1,lenA);
+rax i:=1 jeb 1 gom 11 pul dA[i]:=dist[i];
+Dijkstra(1,lenB);
+rax i:=1 jeb 1 gom 11 pul dB[i]:=dist[i];
+
+rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul soru
+  fw[i,j]:=inf;
+  kiv i=j dau fw[i,j]:=0;
+  kiv ed[i,j]>0 dau fw[i,j]:=lenB(i,j,ed[i,j])
+nelo;
+
+rax k:=1 jeb 1 gom 11 pul rax i:=1 jeb 1 gom 11 pul rax j:=1 jeb 1 gom 11 pul
+  kiv (fw[i,k]<inf) & (fw[k,j]<inf) & ((fw[i,k]+fw[k,j])<fw[i,j]) dau fw[i,j]:=fw[i,k]+fw[k,j];
+
+cnt:=0;
+rax s:=1 jeb 1 gom 11 pul soru
+  tot:=0;
+  rax tt:=1 jeb 1 gom 11 pul kiv fw[s,tt]<inf dau soru
+     tot:=tot+fw[s,tt]; kiv s!=tt dau cnt:=cnt+1
+  nelo;
+  sB[s]:=tot
+nelo;
+
+rax i:=1 jeb 1 gom 11 pul pr(dA[i]);
+sks(1,"\n");
+rax i:=1 jeb 1 gom 11 pul pr(dB[i]);
+sks(1,"\n");
+rax i:=1 jeb 1 gom 11 pul pr(sB[i]);
+sks(1,"\n");
+skn(1,cnt);
+sks(1,"\n")
+nelo

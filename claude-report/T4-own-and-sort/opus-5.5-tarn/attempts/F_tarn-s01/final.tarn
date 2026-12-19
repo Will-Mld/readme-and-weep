@@ -1,0 +1,65 @@
+ova
+  kam gos a[1:20];
+  kam i;
+
+  kam mib random(restart); yor restart; hep restart;
+  ova
+    sul kam state;
+    zu restart ba state := 1
+    ko state := mod(25173 * state + 13849, 65536);
+    random := state
+  eki random;
+
+  kam mib mod(x, m); yor x, m; kam x, m;
+    mod := x - (x % m) * m;
+
+  hep mib less(x, y); yor x, y; kam x, y;
+    less := x < y;
+
+  hep mib lastdigits(x, y); yor x, y; kam x, y;
+  ova
+    kam p, q;
+    p := mod(x, 100);
+    q := mod(y, 100);
+    lastdigits := p < q | (p = q & x > y)
+  eki lastdigits;
+
+  mib sort(a, n, before); yor n;
+    kam gos a; kam n; hep mib before;
+  ova
+    kam i, j, v;
+    tiv i := 2 nep 1 lum n ra
+    ova
+      v := a[i];
+      j := i - 1;
+    loop:
+      zu j >= 1 ba
+      ova
+        zu before(v, a[j]) ba
+        ova
+          a[j + 1] := a[j];
+          j := j - 1;
+          fes loop
+        eki
+      eki;
+      a[j + 1] := v
+    eki
+  eki sort;
+
+  mib print;
+  ova
+    kam k;
+    tiv k := 1 nep 1 lum 20 ra
+    ova
+      emitn(1, a[k]);
+      emits(1, "\n")
+    eki
+  eki print;
+
+  i := random(jiv);
+  tiv i := 1 nep 1 lum 20 ra a[i] := random(kuz);
+  sort(a, 20, less);
+  print;
+  sort(a, 20, lastdigits);
+  print
+eki

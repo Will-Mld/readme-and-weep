@@ -1,0 +1,33 @@
+{
+ "id": "H3",
+ "title": "Expressions evaluated again at every use",
+ "feature": "parameters that stand for expressions and variables, evaluated at every use, with side effects; nesting and recursion",
+ "prompt": "This task is about procedures whose parameters marked \"by expression\" are NOT evaluated when the procedure is called. Instead, every time the procedure body uses such a parameter, the argument expression is evaluated anew, using the values the variables have at that moment (a variable occurring in the argument means the variable of the place where the argument was written). If the body assigns to such a parameter, the assignment is carried out on the variable or array element that the argument designates (at that moment). An \"ordinary\" parameter is evaluated exactly once, at the call, before the body starts.\n\nInteger variables: c, i, j, k, m, v. All are 0 at the start. The array w has the elements w_1, ..., w_8 with w_t = (5*t^2 + 3*t + 2) mod 11. Ordinary mathematical meaning of all formulas (multiplication before addition, and so on; \"mod\" gives a result in 0 up to the modulus minus 1).\n\nProcedures. d, e, x, y are by expression; everything else is ordinary.\n- F(x), x ordinary: first c := c + 1, then the result is x*c + 3 (with the new c). So F changes c at every call.\n- S(d, lo, hi, e): total := 0; d := lo; as long as d <= hi: total := total + e, d := d + 1. Result: total. (Here d is a variable and e an expression; e is evaluated once for every value of d, each time with the current values. Do not use the value of d after S ends.)\n- Mx(d, lo, hi, e): like S, but the result is the largest of the values of e (e is evaluated exactly once for each value of d from lo to hi, lo <= hi).\n- It(d, init, n, e): d := init; then n times: d := e. The result is the final value of d.\n- Inc(x, s), s ordinary: x := x + s; the result is the new value of x (x designates a variable).\n- Rc(n, x), n ordinary: if n = 0 the result is x + x; otherwise the result is Rc(n - 1, 3*x - n), where the second argument is the expression 3*x - n formed with the x and n of the current call (x again standing for the argument that call received).\n- Swap(x, y): t := x; x := y; y := t, where t is a variable local to Swap; x and y both designate variables or array elements.\nNo expression below contains two calls of F or Inc whose order of evaluation would matter, and Rc adds the same expression twice, so the order of evaluation inside a formula does not change any result.\n\nCarry out in this order, printing the numbers named (c and m are the current values of the variables at that moment):\n1. Print S(i, 1, 6, F(i) + w_i*i), then c.\n2. Print S(i, 1, 4, S(j, i, 5, F(j - i)*2 - j)), then c.\n3. Print It(v, 3, 6, (7*v - F(v) + 3*v) mod 10007), then c.\n4. Print Mx(k, 1, 7, S(i, 1, k, F(i)*k - w_i)), then c.\n5. Print Rc(5, F(2)), then c.\n6. Print Rc(4, S(i, 1, 3, F(i) + i)), then c.\n7. Set m := 10. Print S(i, 1, 5, 3*i + Inc(m, i)*2), then m.\n8. Set i := 3. Execute Swap(i, w_i). Print i, then w_1, w_2, ..., w_8.\n9. Print c.\n\nPrint only the numbers, one per line, no other text.",
+ "time_limit": 120,
+ "expected": [
+  220,
+  6,
+  552,
+  20,
+  5014,
+  26,
+  10300,
+  54,
+  54310,
+  56,
+  60304,
+  62,
+  215,
+  25,
+  1,
+  3,
+  6,
+  1,
+  6,
+  10,
+  2,
+  4,
+  5,
+  62
+ ]
+}

@@ -1,0 +1,15 @@
+soru
+  tek i;
+  dov twice(t);
+  wob t;
+  soru
+    i := i + 1;
+    skr(1, t); sks(1, "\n")
+  nelo;
+  tek n;
+  n := 0;
+  twice(1.0*n);
+  sks(1, "done\n");
+  n := 10;
+  sks(1, "k\n")
+nelo

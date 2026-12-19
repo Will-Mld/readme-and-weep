@@ -1,0 +1,100 @@
+soru
+   lyn H1: stack machine interpreter;
+   tek sp, rsp, pc, steps, op, k, a, b, c, i, r;
+   cay going;
+   tek hup pg[0:165], mem[0:64], stk[1:101], rstk[1:51];
+
+   dov push(v);  tek v;
+   soru sp := sp + 1; stk[sp] := v nelo push;
+
+   tek dov pop;
+   soru pop := stk[sp]; sp := sp - 1 nelo pop;
+
+   tek dov md(x, m);  tek x, m;
+   soru
+      x := x - ((x % m) * m);
+      kiv x < 0 dau x := x + m;
+      md := x
+   nelo md;
+
+   dov dot;
+   soru
+      tek s;
+      c := pop; b := pop; a := pop; s := 0;
+      rax i := 0 jeb 1 gom c - 1 pul s := s + (mem[(a + i)] * mem[(b + i)]);
+      push(s)
+   nelo dot;
+
+   dov rev;
+   soru
+      tek t;
+      c := pop; a := pop;
+      rax i := 0 jeb 1 gom (c % 2) - 1 pul
+      soru
+         t := mem[a + i];
+         mem[a + i] := mem[((a + c) - 1) - i];
+         mem[((a + c) - 1) - i] := t
+      nelo
+   nelo rev;
+
+   rax i := 0 jeb 1 gom 63 pul mem[i] := 0;
+   pg[0] := 1007; pg[1] := 10031; pg[2] := 1000; pg[3] := 10030; pg[4] := 9030; pg[5] := 1012;
+   pg[6] := 15000; pg[7] := 14024; pg[8] := 9031; pg[9] := 1037; pg[10] := 4000; pg[11] := 1011;
+   pg[12] := 2000; pg[13] := 1101; pg[14] := 6000; pg[15] := 10031; pg[16] := 9030; pg[17] := 9031;
+   pg[18] := 12000; pg[19] := 9030; pg[20] := 1001; pg[21] := 2000; pg[22] := 10030; pg[23] := 13004;
+   pg[24] := 1000; pg[25] := 10030; pg[26] := 9030; pg[27] := 1012; pg[28] := 15000; pg[29] := 14045;
+   pg[30] := 9030; pg[31] := 1012; pg[32] := 2000; pg[33] := 9030; pg[34] := 11000; pg[35] := 1002;
+   pg[36] := 4000; pg[37] := 9030; pg[38] := 3000; pg[39] := 12000; pg[40] := 9030; pg[41] := 1001;
+   pg[42] := 2000; pg[43] := 10030; pg[44] := 13026; pg[45] := 1000; pg[46] := 1012; pg[47] := 1012;
+   pg[48] := 20000; pg[49] := 16000; pg[50] := 1000; pg[51] := 1012; pg[52] := 22000; pg[53] := 1000;
+   pg[54] := 1012; pg[55] := 1012; pg[56] := 20000; pg[57] := 16000; pg[58] := 1000; pg[59] := 11000;
+   pg[60] := 1011; pg[61] := 11000; pg[62] := 17142; pg[63] := 16000; pg[64] := 1005; pg[65] := 11000;
+   pg[66] := 1006; pg[67] := 11000; pg[68] := 4000; pg[69] := 1007; pg[70] := 11000; pg[71] := 1003;
+   pg[72] := 2000; pg[73] := 17142; pg[74] := 16000; pg[75] := 1014; pg[76] := 17152; pg[77] := 16000;
+   pg[78] := 1009; pg[79] := 17152; pg[80] := 16000; pg[81] := 1000; pg[82] := 10040; pg[83] := 1001;
+   pg[84] := 10030; pg[85] := 9030; pg[86] := 1010; pg[87] := 15000; pg[88] := 14116; pg[89] := 1001;
+   pg[90] := 10041; pg[91] := 9041; pg[92] := 9030; pg[93] := 1001; pg[94] := 2000; pg[95] := 15000;
+   pg[96] := 14111; pg[97] := 9040; pg[98] := 9030; pg[99] := 9041; pg[100] := 4000; pg[101] := 9041;
+   pg[102] := 2000; pg[103] := 1007; pg[104] := 21000; pg[105] := 10040; pg[106] := 9041; pg[107] := 1001;
+   pg[108] := 2000; pg[109] := 10041; pg[110] := 13091; pg[111] := 9030; pg[112] := 1001; pg[113] := 2000;
+   pg[114] := 10030; pg[115] := 13085; pg[116] := 9040; pg[117] := 16000; pg[118] := 9040; pg[119] := 9030;
+   pg[120] := 1003; pg[121] := 11000; pg[122] := 23000; pg[123] := 16000; pg[124] := 9040; pg[125] := 1007;
+   pg[126] := 5000; pg[127] := 16000; pg[128] := 1000; pg[129] := 9040; pg[130] := 3000; pg[131] := 1009;
+   pg[132] := 5000; pg[133] := 16000; pg[134] := 1003; pg[135] := 1000; pg[136] := 1002; pg[137] := 3000;
+   pg[138] := 9040; pg[139] := 23000; pg[140] := 16000; pg[141] := 19000; pg[142] := 7000; pg[143] := 14150;
+   pg[144] := 7000; pg[145] := 10050; pg[146] := 6000; pg[147] := 9050; pg[148] := 8000; pg[149] := 13142;
+   pg[150] := 3000; pg[151] := 18000; pg[152] := 7000; pg[153] := 14162; pg[154] := 7000; pg[155] := 7000;
+   pg[156] := 1001; pg[157] := 3000; pg[158] := 17152; pg[159] := 8000; pg[160] := 21000; pg[161] := 18000;
+   pg[162] := 1001; pg[163] := 2000; pg[164] := 18000;
+   sp := 0; rsp := 0; pc := 0; steps := 0; going := lej;
+   rax r := 1 fub going pul
+   soru
+      a := pg[pc]; op := a % 1000; k := a - ((a % 1000) * 1000);
+      pc := pc + 1; steps := steps + 1;
+      kiv op = 1 dau push(k)
+      mez kiv op = 2 dau soru b := pop; a := pop; push(a + b) nelo
+      mez kiv op = 3 dau soru b := pop; a := pop; push(a - b) nelo
+      mez kiv op = 4 dau soru b := pop; a := pop; push(a * b) nelo
+      mez kiv op = 5 dau soru b := pop; a := pop; push(a % b) nelo
+      mez kiv op = 6 dau soru b := pop; a := pop; push(md(a, b)) nelo
+      mez kiv op = 7 dau push(stk[sp])
+      mez kiv op = 8 dau soru b := pop; a := pop; push(b); push(a) nelo
+      mez kiv op = 9 dau push(mem[k])
+      mez kiv op = 10 dau mem[k] := pop
+      mez kiv op = 11 dau push(mem[pop])
+      mez kiv op = 12 dau soru b := pop; a := pop; mem[a] := b nelo
+      mez kiv op = 13 dau pc := k
+      mez kiv op = 14 dau soru kiv pop = 0 dau pc := k nelo
+      mez kiv op = 15 dau soru b := pop; a := pop; push(kiv a < b dau 1 mez 0) nelo
+      mez kiv op = 16 dau soru skn(1, pop); sks(1, "\n") nelo
+      mez kiv op = 17 dau soru rsp := rsp + 1; rstk[rsp] := pc; pc := k nelo
+      mez kiv op = 18 dau soru pc := rstk[rsp]; rsp := rsp - 1 nelo
+      mez kiv op = 19 dau going := pyx
+      mez kiv op = 20 dau dot
+      mez kiv op = 21 dau soru c := pop; b := pop; a := pop; push(md((a * b) + c, 10007)) nelo
+      mez kiv op = 22 dau rev
+      mez kiv op = 23 dau soru c := pop; b := pop; a := pop; push(((3 * a) + (2 * b)) - (5 * c)) nelo
+   nelo;
+   skn(1, steps); sks(1, "\n");
+   rax i := 0 jeb 1 gom 15 pul soru skn(1, mem[i]); sks(1, "\n") nelo
+nelo

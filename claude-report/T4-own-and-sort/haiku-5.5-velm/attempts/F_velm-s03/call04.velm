@@ -1,0 +1,12 @@
+soru
+tek dov random (restart); cay restart;
+soru bix tek state; tek t;
+kiv restart dau soru state := 1; random := 1 nelo
+mez soru t := 25173*state + 13849; state := t - 65536*(t%65536); random := state nelo
+nelo;
+tek r;
+r := random(lej); skn(1, r); sks(1, "\n");
+r := random(pyx); skn(1, r); sks(1, "\n");
+r := random(pyx); skn(1, r); sks(1, "\n");
+r := random(pyx); skn(1, r); sks(1, "\n")
+nelo

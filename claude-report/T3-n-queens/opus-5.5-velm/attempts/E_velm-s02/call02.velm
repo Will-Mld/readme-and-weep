@@ -1,0 +1,32 @@
+zaq
+  wob n, count;
+  wob hup q[1:10];
+
+  dov place(r); vok r; wob r;
+  zaq
+    wob c, k;
+    tek ok;
+    nelo r > n kiv count := count + 1
+    dau
+      mez c := 1 pul 1 jeb n rax
+      zaq
+        ok := lej;
+        mez k := 1 pul 1 jeb r - 1 rax
+          nelo q[k] = c | iabs(q[k] - c) = r - k kiv ok := pyx;
+        nelo ok kiv
+        zaq
+          q[r] := c;
+          place(r + 1)
+        lyn
+      lyn
+  lyn;
+
+  mez n := 1 pul 1 jeb 10 rax
+  zaq
+    count := 0;
+    place(1);
+    skn(1, n);
+    skn(1, count);
+    sks(1, "\n")
+  lyn
+lyn

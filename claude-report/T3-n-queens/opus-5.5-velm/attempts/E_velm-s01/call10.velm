@@ -1,0 +1,8 @@
+soru
+ tek r;
+ dov p(n); vok n; tek n;
+ soru tek k; k := n;
+   kiv n > 0 dau soru p(n-1); skn(1, k); n := 0 nelo
+ nelo;
+ r := 4; p(r); skn(1, r)
+nelo

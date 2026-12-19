@@ -1,0 +1,2 @@
+soru tek i; tek dov P(n, x); vok n; tek n, x; P := n + x*10;
+skn(1, P(i,i)); skn(1,i) nelo

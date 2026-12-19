@@ -1,0 +1,26 @@
+ova
+kam i, k, t;
+kam gos arr[1:20];
+kam mib random (restart); yor restart; hep restart;
+ova sul kam state;
+zu restart ba state:=1 ko state:=(25173*state+13849)-65536*((25173*state+13849)%65536);
+random:=state
+eki;
+mib sortarr (a, n, before); yor n; kam gos a; kam n; hep mib before;
+ova kam i, j, t;
+tiv i:=1 nep 1 lum n-1 ra tiv j:=1 nep 1 lum n-i ra zu before(a[j+1], a[j]) ba ova t:=a[j]; a[j]:=a[j+1]; a[j+1]:=t eki
+eki;
+hep mib cmp1 (x, y); yor x, y; kam x, y;
+cmp1:=(x<y);
+hep mib cmp2 (x, y); yor x, y; kam x, y;
+ova kam p, q;
+p:=x-100*(x%100); q:=y-100*(y%100);
+cmp2:=(p<q) | ((p=q) & (x>y))
+eki;
+t:=random(jiv);
+tiv k:=1 nep 1 lum 20 ra arr[k]:=random(kuz);
+sortarr(arr, 20, cmp1);
+tiv k:=1 nep 1 lum 20 ra ova emitn(1, arr[k]); emits(1, "\n") eki;
+sortarr(arr, 20, cmp2);
+tiv k:=1 nep 1 lum 20 ra ova emitn(1, arr[k]); emits(1, "\n") eki
+eki

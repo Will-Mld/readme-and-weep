@@ -1,0 +1,8 @@
+soru
+tek a[1:5];
+wob i;
+i := 3;
+a[i] := 7;
+skn(1, a[i]);
+sks(1, "\n")
+nelo

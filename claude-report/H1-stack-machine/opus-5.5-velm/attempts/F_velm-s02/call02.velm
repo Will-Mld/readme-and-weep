@@ -1,0 +1,7 @@
+soru tek i; tek a;
+ a := -7;
+ skn(1, 2*3+4); skn(1,10-3-2); skn(1, a%2); skn(1,(0-100)%7); skn(1,a-((a%3)*3));
+ rax i := 0 jeb 1 gom 3 pul skn(1,i);
+ rax i := 0 jeb 1 gom 0 pul skn(1,99);
+ sks(1,"\n")
+nelo

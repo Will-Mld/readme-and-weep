@@ -1,0 +1,11 @@
+soru
+tek t;
+tek hup q[1:3];
+t := 0;
+rax t := t + 1 fub t <= 3 pul
+soru
+  skn(1, t);
+  q[t] := t * 10;
+  skn(1, q[t])
+nelo
+nelo

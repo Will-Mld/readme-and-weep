@@ -1,0 +1,7 @@
+soru
+  tek i;
+  for i := 0 step 1 until 2 do
+  soru
+    skn(1, i); sks(1, "\n")
+  nelo
+nelo

@@ -1,0 +1,5 @@
+soru
+ tek i;
+ rax i := 1 jeb 1 gom 3 pul
+ soru skn(1, i); skr(1, i/2); kiv i = 2 dau sks(1, "two\n") mez sks(1, "other\n") nelo
+nelo

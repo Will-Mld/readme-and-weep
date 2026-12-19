@@ -1,0 +1,3 @@
+[claude-haiku-5-5 C_tarn T2 s1] ok           ok=True tokens=12171 tool_calls=None 55.4s batch=haiku
+[claude-haiku-5-5 C_tarn T2 s2] run_error    ok=False tokens=8892 tool_calls=None 43.7s batch=haiku
+[claude-haiku-5-5 C_tarn T2 s3] translate    ok=False tokens=9979 tool_calls=None 45.2s batch=haiku

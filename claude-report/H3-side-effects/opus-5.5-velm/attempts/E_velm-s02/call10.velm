@@ -1,0 +1,24 @@
+soru
+tek a, i;
+tek hup q[1:3];
+tek dov p(x, n); vok x; tek x, n;
+soru x := x + n; n := n + 1; p := x * 10 + n nelo;
+tek dov sum(d, lo, hi, e); vok d, e; tek d, lo, hi, e;
+soru tek t; t := 0;
+rax d := lo jeb 1 gom hi pul t := t + e;
+sum := t nelo;
+tek dov fac(n); tek n; fac := kiv n <= 1 dau 1 mez n * fac(n - 1);
+a := 3;
+skn(1, p(a, 4)); skn(1, a); sks(1, "\n");
+skn(1, 10-3-2); skn(1, 2+3*4); skn(1, 3*4+2); skn(1, 20-2*3); skn(1, 60%6%2); skn(1, 60%6*2); skn(1, (-7)%2); skn(1, 2^3); skn(1, 2*3-4*5+1); skn(1, 10-3+2); sks(1, "\n");
+skn(1, sum(i, 1, 4, i * i)); skn(1, fac(5)); sks(1, "\n");
+rax i := 1 jeb 2 gom 7 pul skn(1, i); sks(1, "\n");
+rax i := 1 jeb 2 gom 6 pul skn(1, i); sks(1, "\n");
+rax i := 5 jeb -1 gom 1 pul skn(1, i); sks(1, "\n");
+i := 0;
+rax i := i + 1 fub i <= 4 pul skn(1, i); sks(1, "\n");
+kiv 3 <= 3 dau sks(1, "le ") mez sks(1, "no ");
+kiv 3 < 3 dau sks(1, "lt ") mez sks(1, "no ");
+kiv 2 >= 3 dau sks(1, "ge ") mez sks(1, "no ");
+kiv 2 != 3 dau sks(1, "ne ") mez sks(1, "no ")
+nelo

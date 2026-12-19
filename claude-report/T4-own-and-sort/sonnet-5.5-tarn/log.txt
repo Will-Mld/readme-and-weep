@@ -1,0 +1,3 @@
+[claude-sonnet-5-5 C_tarn T4 s1] ok           ok=True tokens=1855 tool_calls=None 14.1s batch=sonnet
+[claude-sonnet-5-5 C_tarn T4 s2] ok           ok=True tokens=1930 tool_calls=None 14.7s batch=sonnet
+[claude-sonnet-5-5 C_tarn T4 s3] ok           ok=True tokens=1783 tool_calls=None 13.6s batch=sonnet

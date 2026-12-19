@@ -1,0 +1,86 @@
+soru
+tek hs, pk, pn, rv, tmp, m, u, v, k, s, t, tot, cnt;
+tek hup hk[1:200], hn[1:200];
+tek hup wt[1:11,1:11], fw[1:11,1:11];
+tek hup dd[1:11], dA[1:11], dB[1:11], vis[1:11];
+tek dov lenA (ua, va); tek ua, va; lenA := wt[ua,va];
+tek dov lenB (ua, va); tek ua, va; lenB := ((wt[ua,va]*wt[ua,va])+(3*ua))+va;
+dov hpush (kk, nn); tek kk, nn;
+soru tek ci, cp, tk, tn;
+   hs := hs+1; hk[hs] := kk; hn[hs] := nn;
+   ci := hs;
+   sup: kiv ci>1 dau soru
+      cp := (ci%2);
+      kiv hk[cp]>hk[ci] dau soru
+         tk := hk[cp]; hk[cp] := hk[ci]; hk[ci] := tk;
+         tn := hn[cp]; hn[cp] := hn[ci]; hn[ci] := tn;
+         ci := cp;
+         zaq sup
+      nelo
+   nelo
+nelo;
+dov hpop;
+soru tek ci, cc, tk, tn;
+   pk := hk[1]; pn := hn[1];
+   hk[1] := hk[hs]; hn[1] := hn[hs];
+   hs := hs-1;
+   ci := 1;
+   sdn: cc := 2*ci;
+   kiv cc<=hs dau soru
+      kiv cc+1<=hs dau soru kiv hk[cc+1]<hk[cc] dau cc := cc+1 nelo;
+      kiv hk[cc]<hk[ci] dau soru
+         tk := hk[cc]; hk[cc] := hk[ci]; hk[ci] := tk;
+         tn := hn[cc]; hn[cc] := hn[ci]; hn[ci] := tn;
+         ci := cc;
+         zaq sdn
+      nelo
+   nelo
+nelo;
+dov dijk (lf); tek dov lf;
+soru tek ci, cu, cv, cd, cnd;
+   rax ci := 1 jeb 1 gom 11 pul soru dd[ci] := 100000000; vis[ci] := 0 nelo;
+   dd[1] := 0;
+   hs := 0;
+   hpush(0, 1);
+   ml: kiv hs>0 dau soru
+      hpop;
+      cu := pn; cd := pk;
+      kiv vis[cu]=0 dau soru
+         vis[cu] := 1;
+         rax cv := 1 jeb 1 gom 11 pul kiv wt[cu,cv]>0 dau soru
+            cnd := cd+lf(cu,cv);
+            kiv cnd<dd[cv] dau soru dd[cv] := cnd; hpush(cnd, cv) nelo
+         nelo
+      nelo;
+      zaq ml
+   nelo
+nelo;
+rv := 2024;
+rax u:=1 jeb 1 gom 11 pul rax v:=1 jeb 1 gom 11 pul wt[u,v] := 0;
+rax u:=1 jeb 1 gom 11 pul
+   rax v:=1 jeb 1 gom 11 pul
+      kiv u!=v dau soru
+         tmp := (75*rv)+74;
+         rv := tmp-(65537*(tmp%65537));
+         m := rv-(5*(rv%5));
+         kiv m<=1 dau wt[u,v] := (rv-(17*(rv%17)))+1
+      nelo;
+dijk(lenA);
+rax u:=1 jeb 1 gom 11 pul kiv dd[u]>=100000000 dau dA[u] := -1 mez dA[u] := dd[u];
+dijk(lenB);
+rax u:=1 jeb 1 gom 11 pul kiv dd[u]>=100000000 dau dB[u] := -1 mez dB[u] := dd[u];
+rax u:=1 jeb 1 gom 11 pul rax v:=1 jeb 1 gom 11 pul
+   kiv u=v dau fw[u,v] := 0 mez kiv wt[u,v]>0 dau fw[u,v] := lenB(u,v) mez fw[u,v] := 100000000;
+rax k:=1 jeb 1 gom 11 pul rax u:=1 jeb 1 gom 11 pul rax v:=1 jeb 1 gom 11 pul
+   kiv fw[u,k]+fw[k,v]<fw[u,v] dau fw[u,v] := fw[u,k]+fw[k,v];
+rax u:=1 jeb 1 gom 11 pul skn(1,dA[u]);
+sks(1,"\n");
+rax u:=1 jeb 1 gom 11 pul skn(1,dB[u]);
+sks(1,"\n");
+rax s:=1 jeb 1 gom 11 pul soru tot:=0; rax t:=1 jeb 1 gom 11 pul kiv fw[s,t]<100000000 dau tot:=tot+fw[s,t]; skn(1,tot) nelo;
+sks(1,"\n");
+cnt := 0;
+rax s:=1 jeb 1 gom 11 pul rax t:=1 jeb 1 gom 11 pul kiv (s!=t)&(fw[s,t]<100000000) dau cnt:=cnt+1;
+skn(1,cnt);
+sks(1,"\n");
+nelo

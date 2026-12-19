@@ -1,0 +1,6 @@
+soru
+wob i;
+i := 7 / 2;
+skn(1, i); skr(1, i);
+foo
+nelo

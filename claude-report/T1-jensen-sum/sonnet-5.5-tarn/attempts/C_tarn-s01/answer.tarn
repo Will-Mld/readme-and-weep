@@ -1,0 +1,37 @@
+ova
+  kam i, j, k, n, r;
+  kam gos a[1:3, 1:4], b[1:4, 1:3];
+
+  dol mib Sigma(idx, lo, hi, term);
+    yor lo, hi;
+    kam idx, lo, hi;
+    dol term;
+  ova
+    dol s;
+    s := 0;
+    tiv idx := lo nep 1 lum hi ra
+      s := s + term;
+    Sigma := s
+  eki;
+
+  tiv i := 1 nep 1 lum 3 ra
+    tiv j := 1 nep 1 lum 4 ra
+    ova
+      a[i, j] := i + j;
+      b[j, i] := j - i
+    eki;
+
+  r := Sigma(i, 1, 10, i * i);
+  emitn(1, r);
+  emits(1, "\n");
+
+  emitr(1, Sigma(k, 1, 100, 1 / k));
+  emits(1, "\n");
+
+  r := Sigma(i, 1, 3, Sigma(j, 1, 4, a[i, j] * b[j, i]));
+  emitn(1, r);
+  emits(1, "\n");
+
+  emitr(1, Sigma(n, 1, 50, 1 / (n * (n + 1))));
+  emits(1, "\n")
+eki

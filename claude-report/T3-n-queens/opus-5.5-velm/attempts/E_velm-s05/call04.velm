@@ -1,0 +1,6 @@
+soru
+  tek i; wob x; cay b;
+  i := 7; x := 2.5;
+  skn(1, i); skr(1, x);
+  kiv i > 3 dau skn(1, 1) mez skn(1, 0)
+nelo

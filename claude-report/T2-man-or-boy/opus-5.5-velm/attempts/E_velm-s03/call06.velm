@@ -1,0 +1,5 @@
+soru tek n;
+  tek dov h(x); vok x; tek x;
+  soru x := x - 1; h := x nelo;
+  n := 5; skn(1, h(n)); skn(1, n)
+nelo

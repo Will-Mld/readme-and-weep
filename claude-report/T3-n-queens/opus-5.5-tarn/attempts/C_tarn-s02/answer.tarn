@@ -1,0 +1,35 @@
+ova
+  kam n, count, i;
+  hep gos c[1:10], d[2:20], e[-9:9];
+
+  mib place(r); yor r; kam r;
+  ova
+    kam j;
+    zu r > n ba count := count + 1
+    ko
+      tiv j := 1 nep 1 lum n ra
+        zu !c[j] & !d[r+j] & !e[r-j] ba
+        ova
+          c[j] := jiv;
+          d[r+j] := jiv;
+          e[r-j] := jiv;
+          place(r+1);
+          c[j] := kuz;
+          d[r+j] := kuz;
+          e[r-j] := kuz
+        eki
+  eki;
+
+  tiv i := 1 nep 1 lum 10 ra c[i] := kuz;
+  tiv i := 2 nep 1 lum 20 ra d[i] := kuz;
+  tiv i := -9 nep 1 lum 9 ra e[i] := kuz;
+
+  tiv n := 1 nep 1 lum 10 ra
+  ova
+    count := 0;
+    place(1);
+    emitn(1, n);
+    emitn(1, count);
+    emits(1, "\n")
+  eki
+eki

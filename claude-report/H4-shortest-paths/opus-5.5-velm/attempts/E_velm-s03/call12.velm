@@ -1,0 +1,5 @@
+soru tek k; tek hup q[1:3]; cay b;
+dov p(x,f); vok x; tek x; tek dov f; soru x := x+1; k := f(x) nelo;
+tek dov g(x); vok x; tek x; g := x*x+1;
+k := 3; p(k,g); skr(1,k); q[2] := 7; skr(1,q[2]); b := 1<2 & !(2<1); kiv b dau skr(1,8);
+b := 1<2 | 2<1; kiv b dau skr(1,9) nelo

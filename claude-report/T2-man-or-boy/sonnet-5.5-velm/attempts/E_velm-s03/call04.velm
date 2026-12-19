@@ -1,0 +1,3 @@
+soru
+  mez x; x := 1; skn(1, x)
+nelo

@@ -1,0 +1,5 @@
+soru
+ cay hup x[0:3];
+ x[0] := 7 % 2;
+ skn(1, x[0])
+nelo

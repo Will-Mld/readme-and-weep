@@ -1,0 +1,8 @@
+soru
+wob dov f(x);
+gix x;
+f := x + 2;
+wob i;
+i := f(5);
+skn(1, i);
+nelo

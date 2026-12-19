@@ -1,0 +1,174 @@
+soru
+  tek p, i, j, k, x, q, f, v, det, s, tr, df, dg;
+  tek hup A[1:7, 1:7], M[1:7, 1:14], piv[1:7];
+  tek hup U, V, W, R, F, G[0:12];
+
+  tek dov mdp(a); tek a;
+  soru
+    tek r;
+    r := a - ((a % p) * p);
+    kiv r < 0 dau r := r + p;
+    mdp := r
+  nelo;
+
+  tek dov inv(a); tek a;
+  soru
+    tek r, e, b;
+    r := 1;
+    b := mdp(a);
+    e := p - 2;
+  again:
+    kiv e > 0 dau
+    soru
+      kiv e != (2 * (e % 2)) dau r := mdp(r * b);
+      b := mdp(b * b);
+      e := e % 2;
+      zaq again
+    nelo;
+    inv := r
+  nelo;
+
+  dov out(a); tek a;
+  soru
+    skn(1, a);
+    sks(1, "\n")
+  nelo;
+
+  dov mullin(h, n, c); tek hup h; tek n, c;
+  lyn multiplies the polynomial h of degree n by (x + c) in place;
+  soru
+    tek m;
+    rax m := n + 1 jeb -1 gom 0 pul
+      h[m] := mdp(h[m-1] + (c * h[m]));
+    h[0] := mdp(c * h[0])
+  nelo;
+
+  p := 32003;
+
+  lyn matrix and augmented matrix;
+  x := 12345;
+  rax i := 1 jeb 1 gom 7 pul
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      x := mdp(3 + (x * (x + 7)));
+      A[i,j] := x;
+      M[i,j] := x;
+      M[i,j+7] := kiv i = j dau 1 mez 0
+    nelo;
+  rax i := 1 jeb 1 gom 7 pul
+    M[i,7] := mdp(1 + ((3 * i * i) + (7 * i)));
+
+  lyn Gauss-Jordan elimination without row exchanges;
+  det := 1;
+  rax k := 1 jeb 1 gom 7 pul
+  soru
+    piv[k] := M[k,k];
+    det := mdp(det * piv[k]);
+    v := inv(piv[k]);
+    rax j := 1 jeb 1 gom 14 pul
+      M[k,j] := mdp(M[k,j] * v);
+    rax i := 1 jeb 1 gom 7 pul
+      kiv i != k dau
+      soru
+        f := M[i,k];
+        rax j := 1 jeb 1 gom 14 pul
+          M[i,j] := mdp(M[i,j] - (f * M[k,j]))
+      nelo
+  nelo;
+
+  out(det);
+  rax i := 1 jeb 1 gom 7 pul out(M[i,7]);
+  rax j := 1 jeb 1 gom 7 pul out(M[1,j+7]);
+
+  lyn square of A;
+  tr := 0;
+  s := 0;
+  rax i := 1 jeb 1 gom 7 pul
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      q := 0;
+      rax k := 1 jeb 1 gom 7 pul
+        q := mdp(q + (A[i,k] * A[k,j]));
+      s := mdp(s + q);
+      kiv i = j dau tr := mdp(tr + q)
+    nelo;
+  out(tr);
+  out(s);
+
+  rax i := 1 jeb 1 gom 7 pul out(piv[i]);
+
+  lyn polynomials;
+  rax i := 0 jeb 1 gom 12 pul
+  soru
+    U[i] := 0;
+    V[i] := 0;
+    W[i] := 0;
+    R[i] := 0
+  nelo;
+  U[0] := 1;
+  mullin(U, 0, -3);
+  mullin(U, 1, 7);
+  mullin(U, 2, -12);
+  mullin(U, 3, 4);
+  V[0] := 9;
+  V[1] := 5;
+  V[2] := 1;
+  mullin(V, 2, -3);
+  mullin(V, 3, -12);
+  mullin(V, 4, -2);
+
+  lyn remainder of P on division by the monic U;
+  rax i := 0 jeb 1 gom 10 pul
+    R[i] := mdp(5 + ((17 * i) + (29 * i * i * i)));
+  rax k := 9 jeb -1 gom 3 pul
+  soru
+    q := R[k];
+    rax j := 0 jeb 1 gom 5 pul
+      R[j+(k-4)] := mdp(R[j+(k-4)] - (q * U[j]))
+  nelo;
+  rax i := 0 jeb 1 gom 4 pul out(R[i]);
+
+  lyn greatest common divisor of V and U;
+  rax i := 0 jeb 1 gom 12 pul
+  soru
+    F[i] := V[i];
+    G[i] := U[i]
+  nelo;
+  df := 5;
+  dg := 4;
+euclid:
+  v := inv(G[dg]);
+  rax k := df jeb -1 gom dg - 1 pul
+  soru
+    q := mdp(F[k] * v);
+    rax j := 0 jeb 1 gom dg + 1 pul
+      F[j+(k-dg)] := mdp(F[j+(k-dg)] - (q * G[j]))
+  nelo;
+  rax j := 0 jeb 1 gom 12 pul
+  soru
+    q := F[j];
+    F[j] := G[j];
+    G[j] := q
+  nelo;
+  df := dg;
+  dg := dg - 1;
+degree:
+  kiv dg >= 0 dau
+  soru
+    kiv G[dg] = 0 dau
+    soru
+      dg := dg - 1;
+      zaq degree
+    nelo
+  nelo;
+  kiv dg >= 0 dau zaq euclid;
+  v := inv(F[df]);
+  out(mdp(F[0] * v));
+  out(mdp(F[1] * v));
+
+  lyn product of U and V;
+  rax i := 0 jeb 1 gom 5 pul
+    rax j := 0 jeb 1 gom 6 pul
+      W[i+j] := mdp(W[i+j] + (U[i] * V[j]));
+  rax i := 0 jeb 1 gom 10 pul out(W[i])
+nelo

@@ -1,0 +1,7 @@
+soru
+wob k;
+tek dov f(t, u); tek t; wob u;
+soru k := 5; f := t + u nelo;
+k := 1;
+skr(1, f(k*k, k))
+nelo

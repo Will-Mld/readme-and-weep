@@ -1,0 +1,21 @@
+soru
+  cay tek A(k, x1, x2, x3, x4, x5);
+  dov k;
+  cay k, x1, x2, x3, x4, x5;
+  soru
+    cay d;
+    cay tek B;
+    soru
+      k := k - 1;
+      B := A(k, B, x1, x2, x3, x4);
+      A := B
+    nelo;
+    kiv k <= 0 dau A := x4 + x5 mez d := B
+  nelo;
+  cay j;
+  rax j := 0 fub 1 zaq 10 pul
+  soru
+    skn(1, A(j, 2, -3, 1, -1, 4));
+    sks(1, "\n")
+  nelo
+nelo

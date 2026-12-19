@@ -1,0 +1,24 @@
+soru
+wob n, r, count, i;
+wob bix colu[1:20], d1[1:20], d2[1:20];
+dov place(r); wob r;
+soru
+wob c;
+ if r > n then count := count + 1 else
+ for c := 1 step 1 until n do
+ if colu[c] = 0 & d1[r+c] = 0 & d2[r-c+10] = 0 then
+ soru
+ colu[c] := 1; d1[r+c] := 1; d2[r-c+10] := 1;
+ place(r+1);
+ colu[c] := 0; d1[r+c] := 0; d2[r-c+10] := 0
+ nelo;
+nelo;
+for n := 1 step 1 until 10 do
+soru
+ for i := 1 step 1 until 20 do
+ soru colu[i] := 0; d1[i] := 0; d2[i] := 0 nelo;
+ count := 0;
+ place(1);
+ skn(1, n); skn(1, count); sks(1, "\n")
+nelo
+nelo

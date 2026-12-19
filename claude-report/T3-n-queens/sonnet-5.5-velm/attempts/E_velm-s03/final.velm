@@ -1,0 +1,47 @@
+soru
+  wob n, count;
+  hup col[1:10], up[2:20], down[-9:9];
+  wob i;
+
+  dov place(row, size);
+    vok row, size;
+    wob row, size;
+  soru
+    wob c;
+    rax c := 1 jeb 1 gom size pul
+      kiv col[c] = 0 dau
+      soru
+        kiv up[row + c] = 0 dau
+        soru
+          kiv down[row - c] = 0 dau
+          soru
+            kiv row = size dau
+              count := count + 1
+            mez
+            soru
+              col[c] := 1;
+              up[row + c] := 1;
+              down[row - c] := 1;
+              place(row + 1, size);
+              col[c] := 0;
+              up[row + c] := 0;
+              down[row - c] := 0
+            nelo
+          nelo
+        nelo
+      nelo
+  nelo;
+
+  rax i := 1 jeb 1 gom 10 pul col[i] := 0;
+  rax i := 2 jeb 1 gom 20 pul up[i] := 0;
+  rax i := -9 jeb 1 gom 9 pul down[i] := 0;
+
+  rax n := 1 jeb 1 gom 10 pul
+  soru
+    count := 0;
+    place(1, n);
+    skn(1, n);
+    skn(1, count);
+    sks(1, "\n")
+  nelo
+nelo

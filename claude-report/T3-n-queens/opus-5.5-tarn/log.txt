@@ -1,0 +1,7 @@
+[claude-opus-5-5 C_tarn T3 s1] ok           ok=True tokens=661 tool_calls=None 7.0s batch=pilot
+[claude-opus-5-5 C_tarn T3 s2] ok           ok=True tokens=574 tool_calls=None 6.4s batch=pilot
+[claude-opus-5-5 C_tarn T3 s3] ok           ok=True tokens=571 tool_calls=None 6.2s batch=pilot
+[claude-opus-5-5 F_tarn T3 s1] ok           ok=True tokens=960 tool_calls=1 10.3s batch=pilot
+[claude-opus-5-5 F_tarn T3 s2] ok           ok=True tokens=931 tool_calls=1 10.5s batch=pilot
+[claude-opus-5-5 F_tarn T3 s3] ok           ok=True tokens=937 tool_calls=1 10.3s batch=pilot
+[claude-opus-5-5 F_tarn T3 s4] ok           ok=True tokens=963 tool_calls=1 11.2s batch=pilot

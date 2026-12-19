@@ -1,0 +1,14 @@
+soru
+  wob i, k; wob hup a[1:5]; tek b;
+  lyn this is a remark;
+  b := lej;
+  dau b mez sks(1, "T\n") rax sks(1, "F\n");
+  pul i := 1 gom 1 fub 5 jeb a[i] := i*i;
+  pul i := 1 gom 1 fub 5 jeb skn(1, a[i]);
+  k := 0;
+  pul k := k+1 zaq k < 4 jeb skn(1, k);
+  dau 3 < 2 | 1 = 1 & 2 != 2 mez sks(1, "T\n") rax sks(1, "F\n");
+  kiv L;
+  sks(1, "skipped\n");
+L: sks(1, "end\n")
+nelo

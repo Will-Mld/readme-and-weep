@@ -1,0 +1,3 @@
+[claude-haiku-5-5 C_spec_full H1 s1] ok           ok=True tokens=17563 tool_calls=None 72.3s batch=hard-haiku
+[claude-haiku-5-5 C_spec_full H1 s2] ok           ok=True tokens=20224 tool_calls=None 76.7s batch=hard-haiku
+[claude-haiku-5-5 C_spec_full H1 s3] ok           ok=True tokens=17401 tool_calls=None 65.5s batch=hard-haiku

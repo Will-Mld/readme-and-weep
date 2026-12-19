@@ -1,0 +1,23 @@
+ova kam n, count, i;
+kam gos cols[0:20], d1[0:20], d2[0:20];
+mib place (r); yor r; kam r;
+ova kam c;
+  zu r>n ba count:=count+1 ko
+  ova
+    tiv c:=1 nep 1 lum n ra
+      zu cols[c]=0 & d1[r+c]=0 & d2[r-c+9]=0 ba
+      ova
+        cols[c]:=1; d1[r+c]:=1; d2[r-c+9]:=1;
+        place(r+1);
+        cols[c]:=0; d1[r+c]:=0; d2[r-c+9]:=0
+      eki
+  eki
+eki;
+tiv n:=1 nep 1 lum 10 ra
+ova
+  count:=0;
+  tiv i:=0 nep 1 lum 20 ra ova cols[i]:=0; d1[i]:=0; d2[i]:=0 eki;
+  place(1);
+  emitn(1,n); emitn(1,count); emits(1,"\n")
+eki
+eki

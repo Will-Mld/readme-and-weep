@@ -1,0 +1,10 @@
+soru
+tek i, c;
+tek dov f(x); tek x; soru skn(1,x); i := i+1; skn(1,x); f := x nelo;
+tek dov g(x); vok x; tek x; soru skn(1,x); i := i+1; skn(1,x); x := 77; g := x nelo;
+i := 1; sks(1,"plain "); skn(1,f(i*10)); sks(1,"\n");
+i := 1; sks(1,"vok "); skn(1,g(i*10)); sks(1,"\n");
+i := 1; sks(1,"vok var "); skn(1,g(i)); skn(1,i); sks(1,"\n");
+rax i := 1 jeb 2 gom 7 pul skn(1,i);
+sks(1,"\n"); skn(1,17 % 5); skn(1,-17 % 5); skn(1, 2+3*4); skn(1,10-3-2); skn(1,2^3^2);skr(1, 2-3*4+1)
+nelo

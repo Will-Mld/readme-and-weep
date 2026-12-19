@@ -1,0 +1,5 @@
+[claude-haiku-5-5 C_velm H2 s1] no_code      ok=False tokens=131072 tool_calls=None 573.4s batch=hard-haiku
+[claude-haiku-5-5 C_velm H2 s2] no_code      ok=False tokens=131072 tool_calls=None 567.6s batch=hard-haiku
+[claude-haiku-5-5 C_velm H2 s3] no_code      ok=False tokens=131072 tool_calls=None 568.3s batch=hard-haiku
+[claude-haiku-5-5 F_velm H2 s2] ok           ok=True tokens=79714 tool_calls=5 338.1s batch=hard-haiku
+[claude-haiku-5-5 F_velm H2 s3] ok           ok=True tokens=82460 tool_calls=7 349.8s batch=hard-haiku

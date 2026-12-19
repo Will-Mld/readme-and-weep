@@ -1,0 +1,35 @@
+soru
+  tek n, count;
+
+  dov place(row, size);
+    vok row, size;
+    tek row, size;
+  soru
+    tek c;
+    kiv row > size dau
+      count := count + 1
+    mez
+      rax c := 1 jeb 1 gom size pul
+        kiv !used[c] & !up[row + c] & !down[row - c] dau
+        soru
+          used[c] := up[row + c] := down[row - c] := lej;
+          place(row + 1, size);
+          used[c] := up[row + c] := down[row - c] := pyx
+        nelo
+  nelo;
+
+  cay hup used[1:10], up[2:20], down[-9:9];
+
+  rax n := 1 jeb 1 gom 10 pul used[n] := pyx;
+  rax n := 2 jeb 1 gom 20 pul up[n] := pyx;
+  rax n := -9 jeb 1 gom 9 pul down[n] := pyx;
+
+  rax n := 1 jeb 1 gom 10 pul
+  soru
+    count := 0;
+    place(1, n);
+    skn(1, n);
+    skn(1, count);
+    sks(1, "\n")
+  nelo
+nelo

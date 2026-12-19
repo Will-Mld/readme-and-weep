@@ -1,0 +1,17 @@
+soru
+tek n, m, k, cnt;
+tek hup cl[0:30], d1[0:30], d2[0:30];
+dov place (r); tek r;
+soru tek c;
+kiv r>n dau cnt:=cnt+1 mez
+rax c:=1 jeb 1 gom n+1 pul
+kiv cl[c]=0 & d1[r+c]=0 & d2[r+n-c]=0 dau
+soru cl[c]:=1; d1[r+c]:=1; d2[r+n-c]:=1; place(r+1); cl[c]:=0; d1[r+c]:=0; d2[r+n-c]:=0 nelo
+nelo;
+rax m:=1 jeb 1 gom 11 pul soru
+n:=m; cnt:=0;
+rax k:=0 jeb 1 gom 30 pul soru cl[k]:=0; d1[k]:=0; d2[k]:=0 nelo;
+place(1);
+skn(1,m); sksep(1); skn(1,cnt); sks(1,"\n")
+nelo
+nelo

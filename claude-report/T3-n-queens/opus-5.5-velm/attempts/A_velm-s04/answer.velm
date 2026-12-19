@@ -1,0 +1,17 @@
+begin/end, `wob` as integer, `hup` as array, `dov` as procedure, `nelo`/`kiv` as if/then, and `mez`/`pul`/`jeb`/`rax` as for/step/until/do. I haven't compiled or run the program, so please check these meanings against the report. I kept the number of different keywords small to limit the guesswork.
+
+```velm
+zaq
+  wob n, count, row, k;
+  wob hup a[1:10], b[2:20], d[-9:9];
+
+  dov place;
+  zaq
+    wob c;
+    row := row + 1;
+    nelo row > n kiv count := count + 1;
+    nelo row <= n kiv
+    zaq
+      mez c := 1 pul 1 jeb n rax
+      zaq
+        nelo

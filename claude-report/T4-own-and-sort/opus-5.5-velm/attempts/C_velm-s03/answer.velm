@@ -1,0 +1,65 @@
+soru
+  tek hup v[1:21];
+  tek i, first;
+
+  tek dov random(restart); cay restart;
+  soru
+    bix tek state;
+    tek t;
+    kiv restart dau state := 1
+    mez soru
+      t := (25173 * state) + 13849;
+      state := t - ((t % 65536) * 65536)
+    nelo;
+    random := state
+  nelo;
+
+  dov sort(a, n, before);
+  tek n; tek hup a; cay dov before;
+  soru
+    tek k, j, x;
+    rax k := 2 jeb 1 gom n+1 pul
+    soru
+      x := a[k];
+      j := k - 1;
+loop: kiv j >= 1 dau
+      soru
+        kiv before(x, a[j]) dau
+        soru
+          a[j+1] := a[j];
+          j := j - 1;
+          zaq loop
+        nelo
+      nelo;
+      a[j+1] := x
+    nelo
+  nelo;
+
+  cay dov less(x, y); tek x, y;
+    less := x < y;
+
+  cay dov lessmod(x, y); tek x, y;
+  soru
+    tek p, q;
+    p := x - ((x % 100) * 100);
+    q := y - ((y % 100) * 100);
+    lessmod := (p < q) | ((p = q) & (x > y))
+  nelo;
+
+  dov print(a, n); tek n; tek hup a;
+  soru
+    tek k;
+    rax k := 1 jeb 1 gom n+1 pul
+    soru
+      skn(1, a[k]);
+      sks(1, "\n")
+    nelo
+  nelo;
+
+  first := random(lej);
+  rax i := 1 jeb 1 gom 21 pul v[i] := random(pyx);
+  sort(v, 20, less);
+  print(v, 20);
+  sort(v, 20, lessmod);
+  print(v, 20)
+nelo

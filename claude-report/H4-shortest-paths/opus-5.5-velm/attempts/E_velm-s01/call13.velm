@@ -1,0 +1,24 @@
+soru
+  wob i, k; cay b; tek x; wob hup q[1:3], z[1:2, 1:3];
+  dov p(n, f); vok n; wob n; wob dov f; skn(1, f(n, 2));
+  wob dov g(n, m); vok n, m; wob n, m; g := (n*n)+m;
+  dov h(a, n); vok n; wob hup a; wob n; soru wob j; n := n+1; a[2] := n nelo;
+  x := 7/2; skr(1, x);
+  i := 7; b := lej;
+  kiv b dau skn(1, 5) mez skn(1, 6);
+  kiv pyx dau skn(1, 5) mez skn(1, 6);
+  kiv (i > 3) & (i < 5) dau skn(1, 5) mez skn(1, 6);
+  kiv (i <= 7) & (i >= 7) dau skn(1, 5) mez skn(1, 6);
+  skn(1, (kiv i > 8 dau 1 mez 2));
+  p(3, g);
+  sks(1, "\n");
+  q[1] := 10; q[2] := 20; q[3] := 30;
+  h(q, i); skn(1, i); skn(1, q[1]); skn(1, q[2]); skn(1, q[3]);
+  z[1,1] := 1; z[2,3] := 6; z[1,3] := 3; z[2,1] := 4;
+  skn(1, z[1,1]); skn(1, z[1,3]); skn(1, z[2,1]); skn(1, z[2,3]);
+  sks(1, "\n");
+  rax i := 3 jeb -1 gom 0 pul skn(1, i);
+  k := 0;
+  rax i := 0 fub k < 3 pul soru k := k+1; skn(1, k) nelo;
+  skn(1, 17%5); skn(1, (0-17)%5); skn(1, -3+5); skn(1, 65536*75)
+nelo

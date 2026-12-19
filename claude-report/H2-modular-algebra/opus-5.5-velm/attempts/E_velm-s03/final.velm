@@ -1,0 +1,140 @@
+soru
+  tek p, i, j, k, h, q, d, s, de, df, z;
+  tek hup a[0:8,0:8], w[0:8,0:15], b[0:8];
+  tek hup t[0:12], u[0:12], v[0:12], c[0:12], r[0:12];
+  tek hup e[0:12], f[0:12];
+
+  tek dov m(x); tek x;
+  soru tek y;
+    y := x - ((x % p) * p);
+    kiv y < 0 dau y := y + p;
+    m := y
+  nelo;
+
+  tek dov inv(x); tek x;
+  soru tek y, g, n;
+    y := 1; g := m(x); n := p - 2;
+    rax n := n fub n > 0 pul
+    soru
+      kiv (n - ((n % 2) * 2)) = 1 dau y := m(y * g);
+      g := m(g * g);
+      n := n % 2
+    nelo;
+    inv := y
+  nelo;
+
+  dov mullin(x); tek x;
+  soru tek y;
+    rax y := 11 jeb -1 gom 0 pul
+      t[y] := m(t[y-1] + (m(x) * t[y]));
+    t[0] := m(m(x) * t[0])
+  nelo;
+
+  dov nl; sks(1, "\n");
+
+  p := 32003;
+  h := 12345;
+  rax i := 1 jeb 1 gom 7 pul
+  soru
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      h := m((h * h) + ((7 * h) + 3));
+      a[i,j] := h;
+      w[i,j] := h
+    nelo;
+    b[i] := m((3 * (i * i)) + ((7 * i) + 1));
+    w[i,7] := b[i];
+    rax j := 1 jeb 1 gom 7 pul w[i,7+j] := 0;
+    w[i,7+i] := 1
+  nelo;
+
+  rax k := 1 jeb 1 gom 7 pul
+  soru
+    q := inv(w[k,k]);
+    rax i := k+1 jeb 1 gom 7 pul
+    soru
+      h := m(w[i,k] * q);
+      rax j := k jeb 1 gom 14 pul
+        w[i,j] := m(w[i,j] - (h * w[k,j]))
+    nelo
+  nelo;
+  d := 1;
+  rax k := 1 jeb 1 gom 7 pul
+  soru
+    r[k] := w[k,k];
+    d := m(d * w[k,k])
+  nelo;
+  skn(1, d); nl;
+
+  rax k := 6 jeb -1 gom 0 pul
+  soru
+    q := inv(w[k,k]);
+    rax j := k jeb 1 gom 14 pul w[k,j] := m(w[k,j] * q);
+    rax i := 1 jeb 1 gom k pul
+    soru
+      h := w[i,k];
+      rax j := k jeb 1 gom 14 pul
+        w[i,j] := m(w[i,j] - (h * w[k,j]))
+    nelo
+  nelo;
+  rax i := 1 jeb 1 gom 7 pul skn(1, w[i,7]); nl;
+  rax i := 1 jeb 1 gom 7 pul skn(1, w[1,7+i]); nl;
+
+  d := 0; s := 0;
+  rax i := 1 jeb 1 gom 7 pul
+  rax j := 1 jeb 1 gom 7 pul
+  soru
+    h := 0;
+    rax k := 1 jeb 1 gom 7 pul h := m(h + (a[i,k] * a[k,j]));
+    s := m(s + h);
+    kiv i = j dau d := m(d + h)
+  nelo;
+  skn(1, d); skn(1, s); nl;
+  rax i := 1 jeb 1 gom 7 pul skn(1, r[i]); nl;
+
+  rax i := 0 jeb 1 gom 12 pul t[i] := 0;
+  t[0] := 1;
+  mullin(0-3); mullin(7); mullin(0-12); mullin(4);
+  rax i := 0 jeb 1 gom 12 pul soru u[i] := t[i]; t[i] := 0 nelo;
+  t[0] := 9; t[1] := 5; t[2] := 1;
+  mullin(0-3); mullin(0-12); mullin(0-2);
+  rax i := 0 jeb 1 gom 12 pul v[i] := t[i];
+
+  rax i := 0 jeb 1 gom 10 pul
+    c[i] := m((29 * (i * (i * i))) + ((17 * i) + 5));
+  rax k := 9 jeb -1 gom 3 pul
+  soru
+    h := c[k];
+    rax j := 0 jeb 1 gom 5 pul
+      c[(k-4)+j] := m(c[(k-4)+j] - (h * u[j]))
+  nelo;
+  rax i := 0 jeb 1 gom 4 pul skn(1, c[i]); nl;
+
+  rax i := 0 jeb 1 gom 11 pul soru e[i+1] := v[i]; f[i+1] := u[i] nelo;
+  e[0] := 1; f[0] := 1;
+  de := 6; df := 5;
+  rax z := 0 fub df > 0 pul
+  soru
+    q := inv(f[df]);
+    rax k := de jeb -1 gom df-1 pul
+    soru
+      h := m(e[k] * q);
+      rax j := 1 jeb 1 gom df+1 pul
+        e[(k-df)+j] := m(e[(k-df)+j] - (h * f[j]))
+    nelo;
+    rax z := 0 fub e[de] = 0 pul de := de - 1;
+    rax i := 0 jeb 1 gom 12 pul
+    soru h := e[i]; e[i] := f[i]; f[i] := h nelo;
+    h := de; de := df; df := h
+  nelo;
+  q := inv(e[de]);
+  rax i := 1 jeb 1 gom de pul skn(1, m(e[i] * q)); nl;
+
+  rax k := 0 jeb 1 gom 10 pul
+  soru
+    h := 0;
+    rax i := 0 jeb 1 gom k+1 pul h := m(h + (u[i] * v[k-i]));
+    skn(1, h)
+  nelo;
+  nl
+nelo

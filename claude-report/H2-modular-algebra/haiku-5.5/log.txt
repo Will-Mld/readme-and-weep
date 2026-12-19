@@ -1,0 +1,3 @@
+[claude-haiku-5-5 C_spec_full H2 s1] translate    ok=False tokens=35371 tool_calls=None 146.2s batch=hard-haiku
+[claude-haiku-5-5 C_spec_full H2 s2] translate    ok=False tokens=25394 tool_calls=None 105.1s batch=hard-haiku
+[claude-haiku-5-5 C_spec_full H2 s3] translate    ok=False tokens=30450 tool_calls=None 126.7s batch=hard-haiku

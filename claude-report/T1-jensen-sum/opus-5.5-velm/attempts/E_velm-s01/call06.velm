@@ -1,0 +1,8 @@
+soru
+  tek i; wob x;
+  i := 7/2;
+  x := 7/2;
+  skn(1, i); skr(1, x);
+  kiv 1 < 2 dau skn(1, 5) mez skn(1, 6);
+  rax i := 1 jeb 1 gom 3 pul skn(1, i)
+nelo

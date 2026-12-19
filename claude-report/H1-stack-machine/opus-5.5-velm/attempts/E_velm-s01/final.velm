@@ -1,0 +1,70 @@
+soru
+ tek n, pc, sp, rp, w, op, k, a, b, c, i, t, steps;
+ tek hup p[0:200], m[0:100], s[0:2000], r[0:2000];
+ dov d(x); tek x; soru p[n] := x; n := n+1 nelo;
+ dov push(x); tek x; soru sp := sp+1; s[sp] := x nelo;
+ dov popb; soru b := s[sp]; sp := sp-1 nelo;
+ dov popa; soru a := s[sp]; sp := sp-1 nelo;
+ dov popab; soru popb; popa nelo;
+ dov domod; soru t := a%b; t := a-(t*b); kiv t < 0 dau t := t+b nelo;
+ n := 0;
+ d(1007); d(10031); d(1000); d(10030); d(9030); d(1012); d(15000); d(14024); d(9031); d(1037);
+ d(4000); d(1011); d(2000); d(1101); d(6000); d(10031); d(9030); d(9031); d(12000); d(9030);
+ d(1001); d(2000); d(10030); d(13004); d(1000); d(10030); d(9030); d(1012); d(15000); d(14045);
+ d(9030); d(1012); d(2000); d(9030); d(11000); d(1002); d(4000); d(9030); d(3000); d(12000);
+ d(9030); d(1001); d(2000); d(10030); d(13026); d(1000); d(1012); d(1012); d(20000); d(16000);
+ d(1000); d(1012); d(22000); d(1000); d(1012); d(1012); d(20000); d(16000); d(1000); d(11000);
+ d(1011); d(11000); d(17142); d(16000); d(1005); d(11000); d(1006); d(11000); d(4000); d(1007);
+ d(11000); d(1003); d(2000); d(17142); d(16000); d(1014); d(17152); d(16000); d(1009); d(17152);
+ d(16000); d(1000); d(10040); d(1001); d(10030); d(9030); d(1010); d(15000); d(14116); d(1001);
+ d(10041); d(9041); d(9030); d(1001); d(2000); d(15000); d(14111); d(9040); d(9030); d(9041);
+ d(4000); d(9041); d(2000); d(1007); d(21000); d(10040); d(9041); d(1001); d(2000); d(10041);
+ d(13091); d(9030); d(1001); d(2000); d(10030); d(13085); d(9040); d(16000); d(9040); d(9030);
+ d(1003); d(11000); d(23000); d(16000); d(9040); d(1007); d(5000); d(16000); d(1000); d(9040);
+ d(3000); d(1009); d(5000); d(16000); d(1003); d(1000); d(1002); d(3000); d(9040); d(23000);
+ d(16000); d(19000); d(7000); d(14150); d(7000); d(10050); d(6000); d(9050); d(8000); d(13142);
+ d(3000); d(18000); d(7000); d(14162); d(7000); d(7000); d(1001); d(3000); d(17152); d(8000);
+ d(21000); d(18000); d(1001); d(2000); d(18000);
+ i := 0;
+clr: m[i] := 0; i := i+1; kiv i < 64 dau zaq clr;
+ pc := 0; sp := 0; rp := 0; steps := 0;
+next:
+ w := p[pc]; pc := pc+1; steps := steps+1;
+ op := w%1000; k := w-(1000*op);
+ kiv op = 1 dau push(k);
+ kiv op = 2 dau soru popab; push(a+b) nelo;
+ kiv op = 3 dau soru popab; push(a-b) nelo;
+ kiv op = 4 dau soru popab; push(a*b) nelo;
+ kiv op = 5 dau soru popab; push(a%b) nelo;
+ kiv op = 6 dau soru popab; domod; push(t) nelo;
+ kiv op = 7 dau soru popa; push(a); push(a) nelo;
+ kiv op = 8 dau soru popab; push(b); push(a) nelo;
+ kiv op = 9 dau push(m[k]);
+ kiv op = 10 dau soru popa; m[k] := a nelo;
+ kiv op = 11 dau soru popa; push(m[a]) nelo;
+ kiv op = 12 dau soru popab; m[a] := b nelo;
+ kiv op = 13 dau pc := k;
+ kiv op = 14 dau soru popa; kiv a = 0 dau pc := k nelo;
+ kiv op = 15 dau soru popab; kiv a < b dau push(1) mez push(0) nelo;
+ kiv op = 16 dau soru popa; skn(1,a); sks(1,"\n") nelo;
+ kiv op = 17 dau soru rp := rp+1; r[rp] := pc; pc := k nelo;
+ kiv op = 18 dau soru pc := r[rp]; rp := rp-1 nelo;
+ kiv op = 19 dau zaq done;
+ kiv op = 20 dau soru
+   popb; c := b; popab; t := 0; i := 0;
+ dl: kiv i < c dau soru t := t+(m[a+i]*m[b+i]); i := i+1; zaq dl nelo;
+   push(t) nelo;
+ kiv op = 21 dau soru
+   popb; c := b; popab; a := (a*b)+c; b := 10007; domod; push(t) nelo;
+ kiv op = 22 dau soru
+   popab; b := (a+b)-1;
+ rl: kiv a < b dau soru t := m[a]; m[a] := m[b]; m[b] := t; a := a+1; b := b-1; zaq rl nelo
+   nelo;
+ kiv op = 23 dau soru
+   popb; c := b; popab; push(((3*a)+(2*b))-(5*c)) nelo;
+ zaq next;
+done:
+ skn(1,steps); sks(1,"\n");
+ i := 0;
+out: skn(1,m[i]); sks(1,"\n"); i := i+1; kiv i < 16 dau zaq out
+nelo

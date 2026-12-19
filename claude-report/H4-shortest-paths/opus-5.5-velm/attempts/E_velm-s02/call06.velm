@@ -1,0 +1,17 @@
+soru
+  wob i, k; wob hup a[1:5]; tek b;
+  lyn this is a remark;
+  b := lej;
+  kiv b dau sks(1, "T\n") mez sks(1, "F\n");
+  b := pyx;
+  kiv b dau sks(1, "T\n") mez sks(1, "F\n");
+  rax i := 1 jeb 1 gom 5 pul a[i] := i*i;
+  rax i := 1 jeb 1 gom 5 pul skn(1, a[i]);
+  k := 0;
+  rax k := k+1 fub k < 4 pul skn(1, k);
+  kiv 3 < 2 | 1 = 1 & 2 != 2 dau sks(1, "T\n") mez sks(1, "F\n");
+  i := 3.7; skr(1, i); i := 2.5; skr(1, i);
+  zaq L;
+  sks(1, "skipped\n");
+L: sks(1, "end\n")
+nelo

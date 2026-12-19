@@ -1,0 +1,2 @@
+soru wob i; tek j; i := 2.7; j := 2.7; skr(1, i); skr(1, j);
+kiv 1 <= 0 dau sks(1, "T") mez sks(1, "F") nelo

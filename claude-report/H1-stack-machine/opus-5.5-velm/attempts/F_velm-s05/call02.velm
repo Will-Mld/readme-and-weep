@@ -1,0 +1,2 @@
+soru tek a,b; a:=-17; b:=5; skn(1,a%b); skn(1,17%b); skn(1,a%(-5)); skn(1,a-(b*(a%b))); skn(1,(-3)%5); skn(1,10-3-2)
+nelo

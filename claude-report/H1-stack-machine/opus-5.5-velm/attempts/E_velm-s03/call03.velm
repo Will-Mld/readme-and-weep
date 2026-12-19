@@ -1,0 +1,5 @@
+soru
+ tek x;
+ x := 3;
+ kiv x = 3 dau sks(1, "then\n") mez sks(1, "else\n")
+nelo

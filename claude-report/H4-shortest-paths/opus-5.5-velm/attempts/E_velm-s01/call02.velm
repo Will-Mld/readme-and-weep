@@ -1,0 +1,5 @@
+bix
+  integer i;
+  i := 7;
+  skn(1, i)
+tek

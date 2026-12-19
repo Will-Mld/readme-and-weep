@@ -1,0 +1,9 @@
+soru
+bix wob st;
+wob b;
+st := 10;
+b := (25173 * st + 13849) % 65536;
+skn(1, b);
+b := 17 % 5;
+skn(1, b);
+nelo

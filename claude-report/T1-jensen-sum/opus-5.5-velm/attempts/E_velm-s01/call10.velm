@@ -1,0 +1,12 @@
+soru
+  tek i;
+  wob dov sum(k, lo, hi, t);
+    vok lo, hi; tek k, lo, hi; wob t;
+  soru
+    wob s;
+    s := 0;
+    rax k := lo jeb 1 gom hi + 1 pul s := s + t;
+    sum := s
+  nelo;
+  skr(1, sum(i, 1, 10, i*i))
+nelo

@@ -1,0 +1,5 @@
+[claude-opus-5-5 C_spec_full H4 s1] ok           ok=True tokens=2310 tool_calls=None 19.7s batch=hard
+[claude-opus-5-5 C_spec_full H4 s2] ok           ok=True tokens=2504 tool_calls=None 20.4s batch=hard
+[claude-opus-5-5 C_spec_full H4 s3] ok           ok=True tokens=2268 tool_calls=None 19.8s batch=hard
+[claude-opus-5-5 C_spec_full H4 s4] ok           ok=True tokens=2668 tool_calls=None 21.8s batch=hard
+[claude-opus-5-5 C_spec_full H4 s5] ok           ok=True tokens=2634 tool_calls=None 21.5s batch=hard

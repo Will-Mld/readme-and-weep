@@ -1,0 +1,38 @@
+soru
+    tek n, count, k;
+    cay hup col[1:11];
+    cay hup up[2:21];
+    cay hup down[-9:10];
+
+    dov place(r); tek r;
+    soru
+        tek c;
+        kiv r = n+1 dau
+            count := count+1
+        mez
+            rax c := 1 jeb 1 gom n+1 pul
+                kiv !col[c] & !up[r+c] & !down[r-c] dau
+                soru
+                    col[c] := lej;
+                    up[r+c] := lej;
+                    down[r-c] := lej;
+                    place(r+1);
+                    col[c] := pyx;
+                    up[r+c] := pyx;
+                    down[r-c] := pyx
+                nelo
+    nelo;
+
+    rax k := 1 jeb 1 gom 11 pul col[k] := pyx;
+    rax k := 2 jeb 1 gom 21 pul up[k] := pyx;
+    rax k := -9 jeb 1 gom 10 pul down[k] := pyx;
+
+    rax n := 1 jeb 1 gom 11 pul
+    soru
+        count := 0;
+        place(1);
+        skn(1, n);
+        skn(1, count);
+        sks(1, "\n")
+    nelo
+nelo

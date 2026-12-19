@@ -1,0 +1,10 @@
+soru
+  wob i; cay x; tek b; wob hup q[1:3];
+  ruz p(n, f); dov n; wob n; wob ruz f; skn(1, f(n));
+  wob ruz g(n); dov n; wob n; g := n+1;
+  x := 7/2; skr(1, x);
+  i := 7;
+  kiv i < 8 dau skn(1, 5) mez skn(1, 6);
+  skn(1, kiv i > 8 dau 1 mez 2);
+  p(3, g)
+nelo

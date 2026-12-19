@@ -1,0 +1,6 @@
+soru
+cay i;
+i := 4;
+skn(1, i);
+sks(1, "\n")
+nelo

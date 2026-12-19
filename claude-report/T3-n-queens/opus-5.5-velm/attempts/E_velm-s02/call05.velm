@@ -1,0 +1,5 @@
+soru
+  tek i;
+  i := 7; skn(1, i % 2); i := 2.6; skn(1, i);
+  kiv i = 3 dau sks(1, "three") mez sks(1, "other")
+nelo

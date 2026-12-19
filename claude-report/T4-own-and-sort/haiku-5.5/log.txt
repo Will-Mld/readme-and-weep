@@ -1,0 +1,6 @@
+[claude-haiku-5-5 A_notes T4 s1] ok           ok=True tokens=5051 tool_calls=None 26.8s batch=haiku
+[claude-haiku-5-5 A_notes T4 s2] translate    ok=False tokens=8174 tool_calls=None 36.7s batch=haiku
+[claude-haiku-5-5 A_notes T4 s3] translate    ok=False tokens=5392 tool_calls=None 25.6s batch=haiku
+[claude-haiku-5-5 C_spec_full T4 s1] ok           ok=True tokens=6601 tool_calls=None 34.2s batch=haiku
+[claude-haiku-5-5 C_spec_full T4 s2] ok           ok=True tokens=5771 tool_calls=None 26.8s batch=haiku
+[claude-haiku-5-5 C_spec_full T4 s3] wrong_output ok=False tokens=8828 tool_calls=None 39.7s batch=haiku

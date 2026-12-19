@@ -1,0 +1,7 @@
+soru
+  kiv i; dau x; mez b;
+  i := 7/2;
+  x := 7/2;
+  skn(1, i); skr(1, x);
+  b := 1 < 2
+nelo

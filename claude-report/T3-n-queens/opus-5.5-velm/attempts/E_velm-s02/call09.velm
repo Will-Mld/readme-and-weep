@@ -1,0 +1,11 @@
+soru
+  tek n;
+  ruz p(r); vok r; tek r;
+  soru
+    skn(1, r);
+    kiv r < 3 dau p(r + 1)
+  nelo;
+  p(1);
+  kiv lej dau sks(1, "lej true") mez sks(1, "lej false");
+  kiv pyx dau sks(1, "pyx true") mez sks(1, "pyx false")
+nelo

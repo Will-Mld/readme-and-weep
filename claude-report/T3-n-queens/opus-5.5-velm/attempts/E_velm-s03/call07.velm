@@ -1,0 +1,6 @@
+soru
+ wob hup a[1:3];
+ dov p(k); gix k; wob k;
+ soru a[k] := k; skn(1, a[k]) nelo;
+ p(2)
+nelo

@@ -1,0 +1,15 @@
+soru
+  tek i;
+  tek dov A(k, x1, x2, x3, x4, x5);
+    vok k;
+    tek k, x1, x2, x3, x4, x5;
+  soru
+    tek dov B;
+    soru
+      k := k - 1;
+      B := A := A(k, B, x1, x2, x3, x4)
+    nelo;
+    kiv k <= 0 dau A := x4 + x5 mez B
+  nelo;
+  skn(1, A(0, 2, -3, 1, -1, 4)); fault("ok0", 0)
+nelo

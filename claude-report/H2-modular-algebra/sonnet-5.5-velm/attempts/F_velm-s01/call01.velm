@@ -1,0 +1,163 @@
+soru
+  tek p, i, j, k, t, x, det, s, tr, da, db, dr;
+  tek hup A[1:7, 1:7], C[1:7, 1:7], M[1:7, 1:14], udiag[1:7];
+  tek hup P[0:10], UU[0:10], V[0:10], R[0:10], F[0:10], G[0:10], W[0:10];
+
+  tek dov md(a); tek a;
+  soru tek r;
+    r := a - (p * (a % p));
+    kiv r < 0 dau r := r + p;
+    md := r
+  nelo;
+
+  tek dov inv(a); tek a;
+  soru tek r, b, e;
+    r := 1; b := a; e := p - 2;
+    rax e := e fub e > 0 pul
+    soru
+      kiv (e - (2 * (e % 2))) = 1 dau r := md(r * b);
+      b := md(b * b);
+      e := e % 2
+    nelo;
+    inv := r
+  nelo;
+
+  dov out(v); tek v;
+  soru skn(1, v); sks(1, "\n") nelo;
+
+  dov linear(Q, c); tek hup Q; tek c;
+  soru tek n;
+    rax n := 9 jeb -1 gom 0 pul
+      Q[n] := md(Q[n-1] + md(c * Q[n]));
+    Q[0] := md(c * Q[0])
+  nelo;
+
+  dov one(Q); tek hup Q;
+  soru tek n;
+    rax n := 0 jeb 1 gom 10 pul Q[n] := 0;
+    Q[0] := 1
+  nelo;
+
+  tek dov degree(Q); tek hup Q;
+  soru tek n, d;
+    d := -1;
+    rax n := 0 jeb 1 gom 10 pul kiv Q[n] != 0 dau d := n;
+    degree := d
+  nelo;
+
+  p := 32003;
+  x := 12345;
+  rax i := 1 jeb 1 gom 7 pul
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      x := md((x * x) + ((7 * x) + 3));
+      A[i,j] := x
+    nelo;
+
+  rax i := 1 jeb 1 gom 7 pul
+  soru
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      M[i,j] := A[i,j];
+      M[i,j+7] := kiv i = j dau 1 mez 0
+    nelo;
+    M[i,7] := md((3 * (i * i)) + ((7 * i) + 1))
+  nelo;
+
+  det := 1;
+  rax k := 1 jeb 1 gom 7 pul
+  soru tek f, iv;
+    udiag[k] := M[k,k];
+    det := md(det * M[k,k]);
+    iv := inv(M[k,k]);
+    rax i := k+1 jeb 1 gom 7 pul
+    soru
+      f := md(M[i,k] * iv);
+      rax j := 1 jeb 1 gom 14 pul
+        M[i,j] := md(M[i,j] - md(f * M[k,j]))
+    nelo
+  nelo;
+  rax k := 6 jeb -1 gom 0 pul
+  soru tek f, iv;
+    iv := inv(M[k,k]);
+    rax j := 1 jeb 1 gom 14 pul M[k,j] := md(M[k,j] * iv);
+    rax i := 1 jeb 1 gom k pul
+    soru
+      f := M[i,k];
+      rax j := 1 jeb 1 gom 14 pul
+        M[i,j] := md(M[i,j] - md(f * M[k,j]))
+    nelo
+  nelo;
+
+  out(det);
+  rax i := 1 jeb 1 gom 7 pul out(M[i,7]);
+  rax j := 8 jeb 1 gom 14 pul out(M[1,j]);
+
+  tr := 0; s := 0;
+  rax i := 1 jeb 1 gom 7 pul
+    rax j := 1 jeb 1 gom 7 pul
+    soru tek acc;
+      acc := 0;
+      rax k := 1 jeb 1 gom 7 pul acc := md(acc + md(A[i,k] * A[k,j]));
+      C[i,j] := acc;
+      s := md(s + acc);
+      kiv i = j dau tr := md(tr + acc)
+    nelo;
+  out(tr); out(s);
+  rax i := 1 jeb 1 gom 7 pul out(udiag[i]);
+
+  rax t := 0 jeb 1 gom 10 pul
+    P[t] := md((29 * md(t * (t * t))) + ((17 * t) + 5));
+
+  one(UU);
+  linear(UU, md(-3)); linear(UU, 7); linear(UU, md(-12)); linear(UU, 4);
+  one(V);
+  linear(V, md(-3)); linear(V, md(-12)); linear(V, md(-2));
+  soru tek n;
+    rax n := 9 jeb -1 gom -1 pul
+      W[n] := md((9 * V[n]) + ((kiv n >= 1 dau md(5 * V[n-1]) mez 0)
+                + (kiv n >= 2 dau V[n-2] mez 0)));
+    rax n := 0 jeb 1 gom 10 pul V[n] := W[n]
+  nelo;
+
+  rax i := 0 jeb 1 gom 10 pul R[i] := P[i];
+  rax k := 9 jeb -1 gom 3 pul
+  soru tek q;
+    q := R[k];
+    rax j := 0 jeb 1 gom 5 pul
+      R[(k-4)+j] := md(R[(k-4)+j] - md(q * UU[j]))
+  nelo;
+  rax i := 0 jeb 1 gom 4 pul out(R[i]);
+
+  rax i := 0 jeb 1 gom 10 pul soru F[i] := UU[i]; G[i] := V[i] nelo;
+  db := degree(G);
+  rax db := db fub db >= 0 pul
+  soru tek q, iv, tmp;
+    iv := inv(G[db]);
+    da := degree(F);
+    rax da := da fub da >= db pul
+    soru
+      q := md(F[da] * iv);
+      rax j := 0 jeb 1 gom db+1 pul
+        F[(da-db)+j] := md(F[(da-db)+j] - md(q * G[j]));
+      da := degree(F)
+    nelo;
+    rax j := 0 jeb 1 gom 10 pul
+    soru tmp := F[j]; F[j] := G[j]; G[j] := tmp nelo;
+    db := degree(G)
+  nelo;
+  da := degree(F);
+  soru tek iv;
+    iv := inv(F[da]);
+    out(md(F[0] * iv));
+    out(md(F[1] * iv))
+  nelo;
+
+  rax k := 0 jeb 1 gom 10 pul
+  soru tek acc;
+    acc := 0;
+    rax i := 0 jeb 1 gom k+1 pul
+      acc := md(acc + md(UU[i] * V[k-i]));
+    out(acc)
+  nelo
+nelo

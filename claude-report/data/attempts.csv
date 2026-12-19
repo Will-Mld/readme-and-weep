@@ -1,0 +1,524 @@
+run,model,condition,task,sample,status,steps,wall_s,output_tokens,tool_calls,what_it_is,refused_calls,tool_started,hit_output_limit,list_price_usd
+haiku,claude-haiku-5-5,A_notes,T1,1,ok,ok,19.6,3476,,"42 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0022
+haiku,claude-haiku-5-5,A_notes,T1,2,ok,ok,20.8,4168,,"37 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0021
+haiku,claude-haiku-5-5,A_notes,T1,3,ok,ok,19.6,4022,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.002
+haiku,claude-haiku-5-5,A_notes,T2,1,ok,ok,18.7,2805,,"24 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0019
+haiku,claude-haiku-5-5,A_notes,T2,2,ok,ok,11.0,2065,,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0011
+haiku,claude-haiku-5-5,A_notes,T2,3,ok,ok,16.3,2993,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0015
+haiku,claude-haiku-5-5,A_notes,T3,1,translate,tr,13.3,1877,,"43 lines, 2 procedures; recursive place",,,False,0.0014
+haiku,claude-haiku-5-5,A_notes,T3,2,translate,tr,12.9,2503,,"41 lines, 1 procedure; recursive place",,,False,0.0013
+haiku,claude-haiku-5-5,A_notes,T3,3,ok,ok,14.0,2686,,"42 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0014
+haiku,claude-haiku-5-5,A_notes,T4,1,ok,ok,26.8,5051,,"78 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.003
+haiku,claude-haiku-5-5,A_notes,T4,2,translate,tr,36.7,8174,,"84 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0041
+haiku,claude-haiku-5-5,A_notes,T4,3,translate,tr,25.6,5392,,"66 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0027
+hard-haiku,claude-haiku-5-5,C_spec_full,H1,1,ok,ok,72.3,17563,,"124 lines, 0 procedures",,,False,0.0149
+hard-haiku,claude-haiku-5-5,C_spec_full,H1,2,ok,ok,76.7,20224,,"127 lines, 0 procedures",,,False,0.0104
+hard-haiku,claude-haiku-5-5,C_spec_full,H1,3,ok,ok,65.5,17401,,"96 lines, 3 procedures",,,False,0.009
+hard-haiku,claude-haiku-5-5,C_spec_full,H2,1,translate,tr,146.2,35371,,"173 lines, 4 procedures",,,True,0.0305
+hard-haiku,claude-haiku-5-5,C_spec_full,H2,2,translate,tr,105.1,25394,,"199 lines, 5 procedures",,,False,0.013
+hard-haiku,claude-haiku-5-5,C_spec_full,H2,3,translate,tr,126.7,30450,,"234 lines, 9 procedures",,,False,0.0155
+hard-haiku,claude-haiku-5-5,C_spec_full,H3,1,translate,tr,63.5,13642,,"125 lines, 8 procedures",,,False,0.0128
+hard-haiku,claude-haiku-5-5,C_spec_full,H3,2,ok,ok,67.3,15678,,"140 lines, 9 procedures",,,False,0.0081
+hard-haiku,claude-haiku-5-5,C_spec_full,H3,3,ok,ok,84.8,19186,,"118 lines, 9 procedures",,,False,0.0099
+hard-haiku,claude-haiku-5-5,C_spec_full,H4,1,ok,ok,69.6,16450,,"159 lines, 5 procedures",,,False,0.0142
+hard-haiku,claude-haiku-5-5,C_spec_full,H4,2,wrong_output,wrong,62.1,14834,,"141 lines, 5 procedures",,,False,0.0077
+hard-haiku,claude-haiku-5-5,C_spec_full,H4,3,ok,ok,55.2,13281,,"154 lines, 5 procedures",,,False,0.0069
+haiku,claude-haiku-5-5,C_spec_full,T1,1,translate,tr,23.8,3906,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0078
+haiku,claude-haiku-5-5,C_spec_full,T1,2,ok,ok,20.4,4215,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0024
+haiku,claude-haiku-5-5,C_spec_full,T1,3,ok,ok,25.4,5076,,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0028
+haiku,claude-haiku-5-5,C_spec_full,T2,1,ok,ok,27.7,5114,,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0084
+haiku,claude-haiku-5-5,C_spec_full,T2,2,ok,ok,20.4,4104,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0023
+haiku,claude-haiku-5-5,C_spec_full,T2,3,ok,ok,19.0,3536,,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0021
+haiku,claude-haiku-5-5,C_spec_full,T3,1,ok,ok,19.0,3318,,"41 lines, 1 procedure; recursive solve; Boolean arrays",,,False,0.0075
+haiku,claude-haiku-5-5,C_spec_full,T3,2,ok,ok,17.1,3561,,"33 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0021
+haiku,claude-haiku-5-5,C_spec_full,T3,3,ok,ok,19.0,4019,,"37 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0023
+haiku,claude-haiku-5-5,C_spec_full,T4,1,ok,ok,34.2,6601,,"68 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0092
+haiku,claude-haiku-5-5,C_spec_full,T4,2,ok,ok,26.8,5771,,"61 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0032
+haiku,claude-haiku-5-5,C_spec_full,T4,3,wrong_output,wrong,39.7,8828,,"55 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0047
+haiku,claude-haiku-5-5,C_tarn,T1,1,ok,ok,42.2,9506,,"23 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0102
+haiku,claude-haiku-5-5,C_tarn,T1,2,ok,ok,43.6,9780,,"26 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0052
+haiku,claude-haiku-5-5,C_tarn,T1,3,ok,ok,48.9,10965,,"26 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0058
+haiku,claude-haiku-5-5,C_tarn,T2,1,ok,ok,55.4,12171,,"9 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0116
+haiku,claude-haiku-5-5,C_tarn,T2,2,run_error,rt-err,43.7,8892,,"11 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0047
+haiku,claude-haiku-5-5,C_tarn,T2,3,translate,tr,45.2,9979,,"8 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0053
+haiku,claude-haiku-5-5,C_tarn,T3,1,ok,ok,33.5,7295,,"24 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0091
+haiku,claude-haiku-5-5,C_tarn,T3,2,ok,ok,33.5,7316,,"23 lines, 1 procedure; recursive place",,,False,0.0039
+haiku,claude-haiku-5-5,C_tarn,T3,3,ok,ok,46.0,10675,,"24 lines, 1 procedure; recursive place",,,False,0.0056
+haiku,claude-haiku-5-5,C_tarn,T4,1,ok,ok,70.3,16272,,"33 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0136
+haiku,claude-haiku-5-5,C_tarn,T4,2,ok,ok,75.3,17340,,"27 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0089
+haiku,claude-haiku-5-5,C_tarn,T4,3,ok,ok,63.2,15123,,"33 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0078
+hard-haiku,claude-haiku-5-5,C_velm,H1,1,ok,ok,113.1,27248,,"90 lines, 3 procedures",,,False,0.0196
+hard-haiku,claude-haiku-5-5,C_velm,H1,2,ok,ok,106.9,27587,,"83 lines, 0 procedures",,,False,0.0141
+hard-haiku,claude-haiku-5-5,C_velm,H1,3,wrong_output,wrong,124.7,31352,,"69 lines, 3 procedures",,,False,0.016
+hard-haiku,claude-haiku-5-5,C_velm,H2,1,no_code,none,573.4,131072,,no program,,,True,0.0886
+hard-haiku,claude-haiku-5-5,C_velm,H2,2,no_code,none,567.6,131072,,no program,,,True,0.0667
+hard-haiku,claude-haiku-5-5,C_velm,H2,3,no_code,none,568.3,131072,,no program,,,True,0.0667
+hard-haiku,claude-haiku-5-5,C_velm,H3,1,translate,tr,105.1,23658,,"98 lines, 9 procedures",,,False,0.0176
+hard-haiku,claude-haiku-5-5,C_velm,H3,2,wrong_output,wrong,147.6,34112,,"87 lines, 9 procedures",,,True,0.0242
+hard-haiku,claude-haiku-5-5,C_velm,H3,3,translate,tr,122.3,28769,,71 lines,,,False,0.0147
+hard-haiku,claude-haiku-5-5,C_velm,H4,1,ok,ok,143.4,34825,,"87 lines, 5 procedures",,,True,0.03
+hard-haiku,claude-haiku-5-5,C_velm,H4,2,translate,tr,143.1,34838,,72 lines,,,True,0.0246
+hard-haiku,claude-haiku-5-5,C_velm,H4,3,translate,tr,279.4,66980,,19 lines,,,True,0.0464
+haiku,claude-haiku-5-5,C_velm,T1,1,ok,ok,54.1,12034,,"17 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0117
+haiku,claude-haiku-5-5,C_velm,T1,2,ok,ok,52.6,11697,,"22 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0061
+haiku,claude-haiku-5-5,C_velm,T1,3,ok,ok,76.2,17419,,"20 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.009
+haiku,claude-haiku-5-5,C_velm,T2,1,ok,ok,58.6,12836,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0121
+haiku,claude-haiku-5-5,C_velm,T2,2,ok,ok,61.0,13650,,"17 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0071
+haiku,claude-haiku-5-5,C_velm,T2,3,ok,ok,39.2,8606,,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0046
+haiku,claude-haiku-5-5,C_velm,T3,1,ok,ok,42.3,9395,,"27 lines, 1 procedure; recursive place",,,False,0.0103
+haiku,claude-haiku-5-5,C_velm,T3,2,run_error,rt-err,35.5,7750,,"27 lines, 1 procedure; recursive place",,,False,0.0042
+haiku,claude-haiku-5-5,C_velm,T3,3,wrong_output,wrong,35.8,7899,,"31 lines, 1 procedure; recursive place",,,False,0.0042
+haiku,claude-haiku-5-5,C_velm,T4,1,translate,tr,65.7,15039,,"34 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0132
+haiku,claude-haiku-5-5,C_velm,T4,2,translate,tr,68.8,15710,,"32 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0081
+haiku,claude-haiku-5-5,C_velm,T4,3,wrong_output,wrong,58.9,13209,,"34 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0069
+haiku,claude-haiku-5-5,E_velm,T1,1,run_error,ran×2 → tr×2 → rt-err → ran×2 → tr → ran×4 → rt-err×3 → final rt-err,242.2,49309,15,"32 lines, 6 procedures; summand passed as a procedure parameter (works, but not Jensen's device)",0,True,False,0.0386
+haiku,claude-haiku-5-5,E_velm,T1,2,run_error,tr×9 → rt-err → ran×5 → final rt-err,146.9,27480,15,"22 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0211
+haiku,claude-haiku-5-5,E_velm,T1,3,run_error,tr×13 → rt-err → ran → final rt-err,102.9,20687,15,"27 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0155
+haiku,claude-haiku-5-5,E_velm,T2,1,run_error,tr → rt-err×3 → tr → rt-err×2 → ran → rt-err×4 → ran → tr×2 → final rt-err,153.7,27030,15,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0223
+haiku,claude-haiku-5-5,E_velm,T2,2,run_error,tr → ran → tr → ran×2 → tr×2 → rt-err×2 → ran → rt-err → tr×3 → rt-err → final rt-err,138.9,24795,15,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0195
+haiku,claude-haiku-5-5,E_velm,T2,3,translate,tr → ran → tr×12 → final tr,317.4,64361,14,22 lines,0,True,False,0.0473
+haiku,claude-haiku-5-5,E_velm,T3,1,wrong_output,tr×2 → ran → tr×7 → ran → tr → ran×3 → final wrong,117.8,20758,15,"32 lines, 1 procedure; no recursive procedure",0,True,False,0.0168
+haiku,claude-haiku-5-5,E_velm,T3,2,translate,tr×9 → ran → tr×5 → final tr,134.4,23449,15,33 lines,0,True,False,0.0169
+haiku,claude-haiku-5-5,E_velm,T3,3,translate,tr×11 → final tr,204.0,38115,11,2 lines,0,True,False,0.0284
+haiku,claude-haiku-5-5,E_velm,T4,1,wrong_output,tr×2 → ran → tr×3 → ran → tr×5 → ran → tr×2 → final wrong,161.5,32701,15,"60 lines, 5 procedures; state in an `own` variable; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0264
+haiku,claude-haiku-5-5,E_velm,T4,2,translate,final tr,67.2,14503,0,"48 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,False,False,0.0105
+haiku,claude-haiku-5-5,E_velm,T4,3,translate,tr → ran×2 → tr → ran → tr → ran → tr×5 → ran → tr×2 → final tr,263.2,53489,15,41 lines,0,True,False,0.0384
+hard-haiku,claude-haiku-5-5,F_velm,H1,1,ok,tr → ran×2 → ok → final ok,174.2,45129,4,"60 lines, 2 procedures",0,True,False,0.0392
+hard-haiku,claude-haiku-5-5,F_velm,H1,2,wrong_output,ran → final wrong,103.8,27238,1,"68 lines, 0 procedures",0,True,False,0.0189
+hard-haiku,claude-haiku-5-5,F_velm,H1,3,ok,tr → ok → final ok,119.7,31544,2,"65 lines, 0 procedures",0,True,False,0.0225
+hard-haiku,claude-haiku-5-5,F_velm,H2,2,ok,tr → rt-err×3 → ok → final ok,338.1,79714,5,"92 lines, 6 procedures",0,True,True,0.0523
+hard-haiku,claude-haiku-5-5,F_velm,H2,3,ok,rt-err → ran → rt-err → ran → rt-err×2 → ok → final ok,349.8,82460,7,"155 lines, 12 procedures",0,True,True,0.0555
+hard-haiku,claude-haiku-5-5,F_velm,H3,1,ok,tr → ran×3 → ok → final ok,146.0,34457,5,"59 lines, 8 procedures",0,True,False,0.0324
+hard-haiku,claude-haiku-5-5,F_velm,H3,2,ok,ok → final ok,122.3,29150,1,"66 lines, 8 procedures",0,True,False,0.0207
+hard-haiku,claude-haiku-5-5,F_velm,H3,3,ok,ran×3 → ok → final ok,132.9,30066,4,"61 lines, 8 procedures",0,True,False,0.0229
+hard-haiku,claude-haiku-5-5,F_velm,H4,1,ok,tr → ok → final ok,143.3,35660,2,"109 lines, 5 procedures",0,True,False,0.0313
+hard-haiku,claude-haiku-5-5,F_velm,H4,2,ok,tr → ok → final ok,106.7,26741,2,"102 lines, 5 procedures",0,True,False,0.0194
+hard-haiku,claude-haiku-5-5,F_velm,H4,3,wrong_output,ran → final wrong,112.6,28108,1,"113 lines, 6 procedures",0,True,False,0.0198
+haiku,claude-haiku-5-5,F_velm,T1,1,ok,tr → ok → final ok,33.2,6623,2,"22 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0109
+haiku,claude-haiku-5-5,F_velm,T1,2,ok,tr → ok → final ok,41.9,8910,2,"25 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0071
+haiku,claude-haiku-5-5,F_velm,T1,3,ok,ok → final ok,45.0,9528,1,"18 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0071
+haiku,claude-haiku-5-5,F_velm,T2,1,ok,ok → final ok,35.0,7170,1,"13 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.011
+haiku,claude-haiku-5-5,F_velm,T2,2,ok,ok → final ok,34.0,6956,1,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0053
+haiku,claude-haiku-5-5,F_velm,T2,3,run_error,rt-err×2 → ran×2 → rt-err×2 → ran → rt-err×2 → ran → rt-err×2 → ran×3 → final rt-err,146.2,25161,15,"10 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0244
+haiku,claude-haiku-5-5,F_velm,T3,1,ok,rt-err → ok → final ok,35.6,7103,2,"27 lines, 1 procedure; recursive place",0,True,False,0.0113
+haiku,claude-haiku-5-5,F_velm,T3,2,ok,rt-err×2 → ok → final ok,37.8,7196,3,"22 lines, 1 procedure; recursive place",0,True,False,0.0063
+haiku,claude-haiku-5-5,F_velm,T3,3,ok,tr → rt-err×2 → ran → ok×2 → final ok,56.9,10792,6,"18 lines, 1 procedure; recursive place",0,True,False,0.0099
+haiku,claude-haiku-5-5,F_velm,T4,1,ok,ran×6 → ok → final ok,91.5,19030,7,"28 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.022
+haiku,claude-haiku-5-5,F_velm,T4,2,ok,ran×2 → ok → final ok,58.7,12890,3,"33 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0103
+haiku,claude-haiku-5-5,F_velm,T4,3,ok,tr×2 → ran×3 → ok → final ok,72.7,15488,6,"25 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0135
+pilot,claude-opus-5-5,A_notes,T1,1,ok,ok,12.9,1110,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0415
+pilot,claude-opus-5-5,A_notes,T1,2,ok,ok,13.0,1095,,"42 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0224
+pilot,claude-opus-5-5,A_notes,T1,3,ok,ok,10.2,1019,,"39 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0209
+pilot,claude-opus-5-5,A_notes,T2,1,ok,ok,10.2,748,,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0354
+pilot,claude-opus-5-5,A_notes,T2,2,ok,ok,10.6,835,,"26 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0172
+pilot,claude-opus-5-5,A_notes,T2,3,ok,ok,10.1,934,,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0192
+pilot,claude-opus-5-5,A_notes,T3,1,ok,ok,7.8,484,,"50 lines, 2 procedures; recursive place; Boolean arrays",,,False,0.0272
+pilot,claude-opus-5-5,A_notes,T3,2,ok,ok,7.1,431,,"42 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0091
+pilot,claude-opus-5-5,A_notes,T3,3,ok,ok,5.3,451,,"46 lines, 1 procedure; recursive place; Boolean arrays; array bounds computed at run time",,,False,0.0095
+pilot,claude-opus-5-5,A_notes,T4,1,ok,ok,13.0,1199,,"79 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0433
+pilot,claude-opus-5-5,A_notes,T4,2,ok,ok,14.0,1336,,"89 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0272
+pilot,claude-opus-5-5,A_notes,T4,3,ok,ok,12.1,1301,,"85 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0265
+pilot,claude-opus-5-5,B_spec_noex,T1,1,ok,ok,12.0,1136,,"39 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.2162
+pilot,claude-opus-5-5,B_spec_noex,T1,2,ok,ok,10.3,981,,"36 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0245
+pilot,claude-opus-5-5,B_spec_noex,T1,3,ok,ok,11.8,1117,,"36 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0272
+pilot,claude-opus-5-5,B_spec_noex,T2,1,ok,ok,14.1,1177,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.218
+pilot,claude-opus-5-5,B_spec_noex,T2,2,ok,ok,11.6,1020,,"28 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0253
+pilot,claude-opus-5-5,B_spec_noex,T2,3,ok,ok,10.4,908,,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.023
+pilot,claude-opus-5-5,B_spec_noex,T3,1,ok,ok,7.2,558,,"44 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.2027
+pilot,claude-opus-5-5,B_spec_noex,T3,2,ok,ok,5.6,459,,"44 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.014
+pilot,claude-opus-5-5,B_spec_noex,T3,3,ok,ok,5.6,483,,"52 lines, 2 procedures; recursive place; Boolean arrays; array bounds computed at run time",,,False,0.0145
+pilot,claude-opus-5-5,B_spec_noex,T4,1,ok,ok,13.5,1347,,"82 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.2204
+pilot,claude-opus-5-5,B_spec_noex,T4,2,ok,ok,13.6,1481,,"85 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0345
+pilot,claude-opus-5-5,B_spec_noex,T4,3,ok,ok,12.9,1396,,"93 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0328
+hard,claude-opus-5-5,C_spec_full,H1,1,ok,ok,26.4,3077,,"173 lines, 4 procedures",,,False,0.3072
+hard,claude-opus-5-5,C_spec_full,H1,2,ok,ok,34.2,4396,,"171 lines, 3 procedures",,,False,0.0941
+hard,claude-opus-5-5,C_spec_full,H1,3,ok,ok,28.3,3691,,"218 lines, 5 procedures",,,False,0.08
+hard,claude-opus-5-5,C_spec_full,H1,4,ok,ok,31.8,4141,,"143 lines, 4 procedures",,,False,0.089
+hard,claude-opus-5-5,C_spec_full,H1,5,ok,ok,30.6,3954,,"221 lines, 5 procedures",,,False,0.0852
+hard,claude-opus-5-5,C_spec_full,H2,1,ok,ok,30.1,3609,,"191 lines, 5 procedures",,,False,0.3106
+hard,claude-opus-5-5,C_spec_full,H2,2,ok,ok,31.0,3816,,"191 lines, 6 procedures",,,False,0.0823
+hard,claude-opus-5-5,C_spec_full,H2,3,ok,ok,30.8,3759,,"189 lines, 5 procedures",,,False,0.0811
+hard,claude-opus-5-5,C_spec_full,H2,4,ok,ok,31.5,3777,,"184 lines, 6 procedures",,,False,0.0815
+hard,claude-opus-5-5,C_spec_full,H2,5,ok,ok,29.9,3645,,"195 lines, 4 procedures",,,False,0.0789
+hard,claude-opus-5-5,C_spec_full,H3,1,ok,ok,24.1,2565,,"135 lines, 9 procedures",,,False,0.2918
+hard,claude-opus-5-5,C_spec_full,H3,2,ok,ok,25.6,2787,,"128 lines, 9 procedures",,,False,0.0618
+hard,claude-opus-5-5,C_spec_full,H3,3,ok,ok,22.6,2454,,"130 lines, 9 procedures",,,False,0.0551
+hard,claude-opus-5-5,C_spec_full,H3,4,ok,ok,22.1,2411,,"134 lines, 9 procedures",,,False,0.0542
+hard,claude-opus-5-5,C_spec_full,H3,5,ok,ok,22.6,2475,,"128 lines, 9 procedures",,,False,0.0555
+hard,claude-opus-5-5,C_spec_full,H4,1,ok,ok,19.7,2310,,"175 lines, 9 procedures",,,False,0.2831
+hard,claude-opus-5-5,C_spec_full,H4,2,ok,ok,20.4,2504,,"171 lines, 8 procedures",,,False,0.056
+hard,claude-opus-5-5,C_spec_full,H4,3,ok,ok,19.8,2268,,"168 lines, 7 procedures",,,False,0.0513
+hard,claude-opus-5-5,C_spec_full,H4,4,ok,ok,21.8,2668,,"167 lines, 6 procedures",,,False,0.0593
+hard,claude-opus-5-5,C_spec_full,H4,5,ok,ok,21.5,2634,,"175 lines, 8 procedures",,,False,0.0586
+pilot,claude-opus-5-5,C_spec_full,T1,1,ok,ok,14.3,1190,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.2581
+pilot,claude-opus-5-5,C_spec_full,T1,2,ok,ok,13.1,1127,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0284
+pilot,claude-opus-5-5,C_spec_full,T1,3,ok,ok,10.0,1019,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0262
+pilot,claude-opus-5-5,C_spec_full,T2,1,ok,ok,14.1,1146,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.2582
+pilot,claude-opus-5-5,C_spec_full,T2,2,ok,ok,13.9,1110,,"29 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0281
+pilot,claude-opus-5-5,C_spec_full,T2,3,ok,ok,15.1,1390,,"28 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0337
+pilot,claude-opus-5-5,C_spec_full,T3,1,ok,ok,7.6,473,,"41 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.2419
+pilot,claude-opus-5-5,C_spec_full,T3,2,ok,ok,7.3,413,,"39 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0141
+pilot,claude-opus-5-5,C_spec_full,T3,3,ok,ok,5.7,428,,"40 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0144
+pilot,claude-opus-5-5,C_spec_full,T4,1,ok,ok,13.6,1275,,"89 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.2598
+pilot,claude-opus-5-5,C_spec_full,T4,2,ok,ok,14.7,1419,,"81 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0342
+pilot,claude-opus-5-5,C_spec_full,T4,3,ok,ok,12.3,1309,,"85 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.032
+pilot,claude-opus-5-5,D_feedback,T1,1,ok,cc → ok,50.3,4928,,"52 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.1329
+pilot,claude-opus-5-5,D_feedback,T1,2,ok,ok,10.9,1081,,"44 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0275
+pilot,claude-opus-5-5,D_feedback,T1,3,ok,ok,12.9,1253,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0309
+pilot,claude-opus-5-5,D_feedback,T2,1,ok,ok,8.9,820,,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0223
+pilot,claude-opus-5-5,D_feedback,T2,2,ok,ok,12.8,1068,,"33 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0273
+pilot,claude-opus-5-5,D_feedback,T2,3,ok,ok,10.8,990,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0257
+pilot,claude-opus-5-5,D_feedback,T3,1,ok,ok,5.5,450,,"42 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0148
+pilot,claude-opus-5-5,D_feedback,T3,2,ok,ok,6.1,539,,"41 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0166
+pilot,claude-opus-5-5,D_feedback,T3,3,ok,ok,5.3,448,,"42 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0148
+pilot,claude-opus-5-5,D_feedback,T4,1,ok,ok,12.9,1338,,"81 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0326
+pilot,claude-opus-5-5,D_feedback,T4,2,ok,ok,11.9,1238,,"85 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0306
+pilot,claude-opus-5-5,D_feedback,T4,3,ok,ok,12.4,1298,,"71 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0318
+pilot,claude-opus-5-5,E_agent_notes,T1,1,ok,ok → final ok,11.4,1133,1,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0529
+pilot,claude-opus-5-5,E_agent_notes,T1,2,ok,ok → final ok,12.1,1227,1,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0314
+pilot,claude-opus-5-5,E_agent_notes,T1,3,ok,ok → final ok,11.5,1165,1,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0297
+pilot,claude-opus-5-5,E_agent_notes,T1,4,ok,ok → final ok,12.3,1125,1,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0289
+pilot,claude-opus-5-5,E_agent_notes,T1,5,ok,ok → final ok,11.7,1091,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.028
+pilot,claude-opus-5-5,E_agent_notes,T1,6,ok,ok → final ok,11.5,1137,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.029
+pilot,claude-opus-5-5,E_agent_notes,T1,7,ok,ok → final ok,12.2,1213,1,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0309
+pilot,claude-opus-5-5,E_agent_notes,T1,8,ok,ok → final ok,11.8,1198,1,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0305
+pilot,claude-opus-5-5,E_agent_notes,T1,9,ok,ok → final ok,11.6,1142,1,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0293
+pilot,claude-opus-5-5,E_agent_notes,T1,10,ok,ok → final ok,11.4,1122,1,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0285
+pilot,claude-opus-5-5,E_agent_notes,T2,1,ok,tr → ok×2 → final ok,20.1,2077,3,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0855
+pilot,claude-opus-5-5,E_agent_notes,T2,2,ok,ok×2 → final ok,16.0,1624,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0424
+pilot,claude-opus-5-5,E_agent_notes,T2,3,ok,ok×2 → final ok,14.3,1432,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0388
+pilot,claude-opus-5-5,E_agent_notes,T2,4,ok,ok×2 → final ok,16.2,1572,2,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0415
+pilot,claude-opus-5-5,E_agent_notes,T2,5,ok,ok → ran → final ok,16.1,1561,2,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0438
+pilot,claude-opus-5-5,E_agent_notes,T2,6,ok,ok → ran → final ok,14.6,1445,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0403
+pilot,claude-opus-5-5,E_agent_notes,T2,7,ok,ok → final ok,14.1,1338,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0332
+pilot,claude-opus-5-5,E_agent_notes,T2,8,ok,ok×2 → final ok,15.2,1535,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0413
+pilot,claude-opus-5-5,E_agent_notes,T2,9,ok,ok×2 → final ok,15.3,1584,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0433
+pilot,claude-opus-5-5,E_agent_notes,T2,10,ok,ok → ran → final ok,16.3,1536,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0429
+pilot,claude-opus-5-5,E_agent_notes,T3,1,ok,ok → final ok,9.1,846,1,"34 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0438
+pilot,claude-opus-5-5,E_agent_notes,T3,2,ok,ok → final ok,9.5,866,1,"34 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0222
+pilot,claude-opus-5-5,E_agent_notes,T3,3,ok,ok → final ok,9.1,829,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0214
+pilot,claude-opus-5-5,E_agent_notes,T3,4,ok,ok → final ok,9.6,834,1,"34 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0215
+pilot,claude-opus-5-5,E_agent_notes,T3,5,ok,ok → final ok,9.3,843,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0217
+pilot,claude-opus-5-5,E_agent_notes,T3,6,ok,ok → final ok,9.1,835,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0179
+pilot,claude-opus-5-5,E_agent_notes,T3,7,ok,ok → final ok,8.9,844,1,"34 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0181
+pilot,claude-opus-5-5,E_agent_notes,T3,8,ok,ok → final ok,8.5,764,1,"42 lines, 2 procedures; recursive place",0,True,False,0.02
+pilot,claude-opus-5-5,E_agent_notes,T3,9,ok,ok → final ok,9.1,827,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0178
+pilot,claude-opus-5-5,E_agent_notes,T3,10,ok,ok → final ok,9.1,853,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0219
+pilot,claude-opus-5-5,E_agent_notes,T4,1,ok,ok → final ok,15.5,1679,1,"73 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.067
+pilot,claude-opus-5-5,E_agent_notes,T4,2,ok,ok → final ok,15.8,1733,1,"72 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0678
+pilot,claude-opus-5-5,E_agent_notes,T4,3,ok,ok → final ok,15.4,1748,1,"71 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0445
+pilot,claude-opus-5-5,E_agent_notes,T4,4,ok,ok → final ok,15.4,1640,1,"78 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0424
+pilot,claude-opus-5-5,E_agent_notes,T4,5,ok,ok → final ok,15.6,1762,1,"72 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0445
+pilot,claude-opus-5-5,E_agent_notes,T4,6,ok,ok → final ok,15.3,1742,1,"73 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0442
+pilot,claude-opus-5-5,E_agent_notes,T4,7,ok,ok → final ok,14.2,1639,1,"71 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0416
+pilot,claude-opus-5-5,E_agent_notes,T4,8,ok,ok → final ok,15.8,1759,1,"73 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0449
+pilot,claude-opus-5-5,E_agent_notes,T4,9,ok,ok → final ok,15.1,1639,1,"72 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0424
+pilot,claude-opus-5-5,E_agent_notes,T4,10,ok,ok → final ok,15.8,1751,1,"72 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.045
+pilot,claude-opus-5-5,F_agent_spec,T1,1,ok,ok → final ok,12.5,1137,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.273
+pilot,claude-opus-5-5,F_agent_spec,T1,2,ok,ok → final ok,13.0,1288,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.2765
+pilot,claude-opus-5-5,F_agent_spec,T1,3,ok,ok → final ok,12.6,1280,1,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0431
+pilot,claude-opus-5-5,F_agent_spec,T1,4,ok,ok → final ok,12.2,1244,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0422
+pilot,claude-opus-5-5,F_agent_spec,T1,5,ok,ok → final ok,11.7,1216,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0414
+pilot,claude-opus-5-5,F_agent_spec,T1,6,ok,ok → final ok,12.2,1256,1,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0428
+pilot,claude-opus-5-5,F_agent_spec,T1,7,ok,ok → final ok,12.5,1231,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0421
+pilot,claude-opus-5-5,F_agent_spec,T1,8,ok,ok → final ok,11.3,1152,1,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0401
+pilot,claude-opus-5-5,F_agent_spec,T1,9,ok,ok → final ok,12.2,1221,1,"31 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0419
+pilot,claude-opus-5-5,F_agent_spec,T1,10,ok,ok → final ok,13.2,1347,1,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0444
+pilot,claude-opus-5-5,F_agent_spec,T2,1,ok,tr → ok×2 → final ok,20.9,2004,3,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.3095
+pilot,claude-opus-5-5,F_agent_spec,T2,2,ok,ok → final ok,13.7,1290,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0427
+pilot,claude-opus-5-5,F_agent_spec,T2,3,ok,tr → ok → final ok,15.7,1601,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0538
+pilot,claude-opus-5-5,F_agent_spec,T2,4,ok,ok → final ok,12.5,1184,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0404
+pilot,claude-opus-5-5,F_agent_spec,T2,5,ok,ok → final ok,13.5,1285,1,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0417
+pilot,claude-opus-5-5,F_agent_spec,T2,6,ok,ok → final ok,11.9,1092,1,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0385
+pilot,claude-opus-5-5,F_agent_spec,T2,7,ok,ok → ran → final ok,12.1,1219,2,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0435
+pilot,claude-opus-5-5,F_agent_spec,T2,8,ok,ok×2 → final ok,13.9,1400,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0483
+pilot,claude-opus-5-5,F_agent_spec,T2,9,ok,ok → final ok,13.3,1226,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0412
+pilot,claude-opus-5-5,F_agent_spec,T2,10,ok,ok → final ok,12.4,1136,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0387
+pilot,claude-opus-5-5,F_agent_spec,T3,1,ok,ok → final ok,10.0,835,1,"32 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.2638
+pilot,claude-opus-5-5,F_agent_spec,T3,2,ok,ok → final ok,9.3,843,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0324
+pilot,claude-opus-5-5,F_agent_spec,T3,3,ok,ok → final ok,9.1,818,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0319
+pilot,claude-opus-5-5,F_agent_spec,T3,4,ok,ok → final ok,8.9,840,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0288
+pilot,claude-opus-5-5,F_agent_spec,T3,5,ok,ok → final ok,9.2,844,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0289
+pilot,claude-opus-5-5,F_agent_spec,T3,6,ok,ok → final ok,8.9,849,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.029
+pilot,claude-opus-5-5,F_agent_spec,T3,7,ok,ok → final ok,9.1,843,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0288
+pilot,claude-opus-5-5,F_agent_spec,T3,8,ok,ok → final ok,9.2,825,1,"34 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0321
+pilot,claude-opus-5-5,F_agent_spec,T3,9,ok,ok → final ok,9.1,845,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0289
+pilot,claude-opus-5-5,F_agent_spec,T3,10,ok,ok → final ok,9.1,837,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0287
+pilot,claude-opus-5-5,F_agent_spec,T4,1,ok,ok → final ok,16.0,1755,1,"72 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.2883
+pilot,claude-opus-5-5,F_agent_spec,T4,2,ok,ok → final ok,15.3,1706,1,"76 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.054
+pilot,claude-opus-5-5,F_agent_spec,T4,3,ok,ok → final ok,15.6,1777,1,"76 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0562
+pilot,claude-opus-5-5,F_agent_spec,T4,4,ok,ok → final ok,16.1,1778,1,"74 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0561
+pilot,claude-opus-5-5,F_agent_spec,T4,5,ok,ok → final ok,15.3,1707,1,"71 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0546
+pilot,claude-opus-5-5,F_agent_spec,T4,6,ok,ok → final ok,15.7,1764,1,"72 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0552
+pilot,claude-opus-5-5,F_agent_spec,T4,7,ok,ok → final ok,15.4,1807,1,"75 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0563
+pilot,claude-opus-5-5,F_agent_spec,T4,8,ok,ok → final ok,15.2,1674,1,"75 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0531
+pilot,claude-opus-5-5,F_agent_spec,T4,9,ok,ok → final ok,15.8,1814,1,"72 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0567
+pilot,claude-opus-5-5,F_agent_spec,T4,10,ok,ok → final ok,15.4,1757,1,"75 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0551
+pilot,claude-opus-5-5,C_tarn,T1,1,ok,ok,10.4,1024,,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.2398
+pilot,claude-opus-5-5,C_tarn,T1,2,ok,ok,10.8,1093,,"41 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0274
+pilot,claude-opus-5-5,C_tarn,T1,3,ok,ok,11.6,1199,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0295
+pilot,claude-opus-5-5,C_tarn,T2,1,ok,ok,12.7,1218,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.2448
+pilot,claude-opus-5-5,C_tarn,T2,2,ok,ok,11.6,1049,,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0265
+pilot,claude-opus-5-5,C_tarn,T2,3,ok,ok,10.0,996,,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0254
+pilot,claude-opus-5-5,C_tarn,T3,1,ok,ok,7.0,661,,"36 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.2307
+pilot,claude-opus-5-5,C_tarn,T3,2,ok,ok,6.4,574,,"36 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0169
+pilot,claude-opus-5-5,C_tarn,T3,3,ok,ok,6.2,571,,"40 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0169
+pilot,claude-opus-5-5,C_tarn,T4,1,ok,ok,13.9,1430,,"60 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.248
+pilot,claude-opus-5-5,C_tarn,T4,2,ok,ok,14.6,1544,,"75 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0364
+pilot,claude-opus-5-5,C_tarn,T4,3,ok,ok,14.0,1505,,"67 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0356
+pilot,claude-opus-5-5,F_tarn,T1,1,ok,ok → final ok,13.6,1232,1,"27 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.26
+pilot,claude-opus-5-5,F_tarn,T1,2,ok,cc×2 → ok → final ok,25.2,2709,3,"29 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.1186
+pilot,claude-opus-5-5,F_tarn,T1,3,ok,ok → final ok,12.5,1169,1,"31 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0401
+pilot,claude-opus-5-5,F_tarn,T1,4,ok,ok → final ok,14.1,1323,1,"31 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0434
+pilot,claude-opus-5-5,F_tarn,T2,1,ok,ok → final ok,14.9,1343,1,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.2628
+pilot,claude-opus-5-5,F_tarn,T2,2,ok,ok → ran → final ok,18.0,1689,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0619
+pilot,claude-opus-5-5,F_tarn,T2,3,ok,ok → ran → final ok,14.8,1325,2,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0465
+pilot,claude-opus-5-5,F_tarn,T2,4,ok,ok → final ok,15.3,1362,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0441
+pilot,claude-opus-5-5,F_tarn,T3,1,ok,ok → final ok,10.3,960,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.2514
+pilot,claude-opus-5-5,F_tarn,T3,2,ok,ok → final ok,10.5,931,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0338
+pilot,claude-opus-5-5,F_tarn,T3,3,ok,ok → final ok,10.3,937,1,"33 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.03
+pilot,claude-opus-5-5,F_tarn,T3,4,ok,ok → final ok,11.2,963,1,"31 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0345
+pilot,claude-opus-5-5,F_tarn,T4,1,ok,ok → final ok,16.3,1772,1,"66 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.2739
+pilot,claude-opus-5-5,F_tarn,T4,2,ok,ok → final ok,16.3,1699,1,"65 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0534
+pilot,claude-opus-5-5,F_tarn,T4,3,ok,ok → final ok,17.9,1915,1,"70 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0585
+pilot,claude-opus-5-5,F_tarn,T4,4,ok,ok → final ok,17.9,1836,1,"70 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.057
+velm,claude-opus-5-5,A_velm,T1,1,translate,tr,22.3,2506,,33 lines,,,False,0.069
+velm,claude-opus-5-5,A_velm,T1,2,translate,tr,21.8,2280,,38 lines,,,False,0.0461
+velm,claude-opus-5-5,A_velm,T1,3,translate,tr,22.8,2479,,33 lines,,,False,0.0501
+velm,claude-opus-5-5,A_velm,T1,4,translate,tr,22.1,2364,,33 lines,,,False,0.0478
+velm,claude-opus-5-5,A_velm,T1,5,translate,tr,30.2,3329,,"39 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0671
+velm,claude-opus-5-5,A_velm,T2,1,translate,tr,29.7,3016,,28 lines,,,False,0.0802
+velm,claude-opus-5-5,A_velm,T2,2,translate,tr,22.9,2311,,34 lines,,,False,0.0467
+velm,claude-opus-5-5,A_velm,T2,3,translate,tr,29.3,3297,,25 lines,,,False,0.0664
+velm,claude-opus-5-5,A_velm,T2,4,translate,tr,25.9,2774,,34 lines,,,False,0.056
+velm,claude-opus-5-5,A_velm,T2,5,translate,tr,20.4,2265,,22 lines,,,False,0.0458
+velm,claude-opus-5-5,A_velm,T3,1,translate,tr,16.6,1780,,32 lines,,,False,0.0526
+velm,claude-opus-5-5,A_velm,T3,2,wrong_output,wrong,22.8,2425,,"40 lines, 1 procedure; no recursive procedure",,,False,0.0489
+velm,claude-opus-5-5,A_velm,T3,3,ok,ok,30.9,3257,,"39 lines, 2 procedures; recursive place",,,False,0.0656
+velm,claude-opus-5-5,A_velm,T3,4,translate,tr,17.3,1974,,18 lines,,,False,0.0399
+velm,claude-opus-5-5,A_velm,T3,5,wrong_output,wrong,20.3,2230,,"43 lines, 1 procedure; no recursive procedure",,,False,0.045
+velm,claude-opus-5-5,A_velm,T4,1,translate,tr,26.6,3068,,"63 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0802
+velm,claude-opus-5-5,A_velm,T4,2,translate,tr,28.0,2990,,83 lines,,,False,0.0603
+velm,claude-opus-5-5,A_velm,T4,3,translate,tr,26.8,3059,,6 lines,,,False,0.0617
+velm,claude-opus-5-5,A_velm,T4,4,translate,tr,32.5,3648,,73 lines,,,False,0.0734
+velm,claude-opus-5-5,A_velm,T4,5,translate,tr,20.8,2491,,83 lines,,,False,0.0503
+hard,claude-opus-5-5,C_velm,H1,1,ok,ok,34.1,4320,,"138 lines, 6 procedures",,,False,0.3234
+hard,claude-opus-5-5,C_velm,H1,2,ok,ok,39.0,4892,,"155 lines, 5 procedures",,,False,0.1038
+hard,claude-opus-5-5,C_velm,H1,3,ok,ok,36.9,4632,,"148 lines, 5 procedures",,,False,0.0986
+hard,claude-opus-5-5,C_velm,H1,4,ok,ok,39.8,5035,,"140 lines, 5 procedures",,,False,0.1066
+hard,claude-opus-5-5,C_velm,H1,5,ok,ok,40.0,5304,,"160 lines, 5 procedures",,,False,0.112
+hard,claude-opus-5-5,C_velm,H2,1,ok,ok,42.3,5192,,"169 lines, 4 procedures",,,False,0.3336
+hard,claude-opus-5-5,C_velm,H2,2,ok,ok,40.7,5009,,"163 lines, 4 procedures",,,False,0.1059
+hard,claude-opus-5-5,C_velm,H2,3,ok,ok,40.5,4729,,"168 lines, 4 procedures",,,False,0.1003
+hard,claude-opus-5-5,C_velm,H2,4,ok,ok,43.8,5448,,"196 lines, 9 procedures",,,False,0.1147
+hard,claude-opus-5-5,C_velm,H2,5,ok,ok,45.7,5744,,"175 lines, 5 procedures",,,False,0.1206
+hard,claude-opus-5-5,C_velm,H3,1,ok,ok,29.5,3240,,"116 lines, 9 procedures",,,False,0.2967
+hard,claude-opus-5-5,C_velm,H3,2,ok,ok,30.1,3393,,"118 lines, 9 procedures",,,False,0.0737
+hard,claude-opus-5-5,C_velm,H3,3,ok,ok,26.9,3055,,"116 lines, 9 procedures",,,False,0.0669
+hard,claude-opus-5-5,C_velm,H3,4,ok,ok,27.6,2966,,"133 lines, 9 procedures",,,False,0.0651
+hard,claude-opus-5-5,C_velm,H3,5,ok,ok,29.5,3330,,"117 lines, 9 procedures",,,False,0.0724
+hard,claude-opus-5-5,C_velm,H4,1,ok,ok,30.4,3796,,"157 lines, 7 procedures",,,False,0.3042
+hard,claude-opus-5-5,C_velm,H4,2,ok,ok,30.8,3944,,"168 lines, 8 procedures",,,False,0.0846
+hard,claude-opus-5-5,C_velm,H4,3,ok,ok,32.9,4053,,"170 lines, 8 procedures",,,False,0.0868
+hard,claude-opus-5-5,C_velm,H4,4,ok,ok,30.6,3765,,"165 lines, 8 procedures",,,False,0.081
+hard,claude-opus-5-5,C_velm,H4,5,ok,ok,31.6,3972,,"166 lines, 8 procedures",,,False,0.0852
+velm,claude-opus-5-5,C_velm,T1,1,ok,ok,13.6,1482,,"32 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.2552
+velm,claude-opus-5-5,C_velm,T1,2,cc,cc,13.7,1266,,"32 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.031
+velm,claude-opus-5-5,C_velm,T1,3,ok,ok,10.9,1153,,"32 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0287
+velm,claude-opus-5-5,C_velm,T1,4,ok,ok,14.4,1536,,"34 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0364
+velm,claude-opus-5-5,C_velm,T1,5,ok,ok,13.0,1324,,"35 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0321
+velm,claude-opus-5-5,C_velm,T2,1,ok,ok,11.6,1108,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.2488
+velm,claude-opus-5-5,C_velm,T2,2,ok,ok,13.6,1086,,"22 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0274
+velm,claude-opus-5-5,C_velm,T2,3,ok,ok,12.7,1182,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0293
+velm,claude-opus-5-5,C_velm,T2,4,ok,ok,11.0,1050,,"21 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0267
+velm,claude-opus-5-5,C_velm,T2,5,ok,ok,11.5,1090,,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0275
+velm,claude-opus-5-5,C_velm,T3,1,ok,ok,9.9,1019,,"38 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.2441
+velm,claude-opus-5-5,C_velm,T3,2,ok,ok,12.1,1000,,"36 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0256
+velm,claude-opus-5-5,C_velm,T3,3,ok,ok,9.0,914,,"30 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0239
+velm,claude-opus-5-5,C_velm,T3,4,ok,ok,8.7,906,,"36 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0237
+velm,claude-opus-5-5,C_velm,T3,5,ok,ok,10.1,1049,,"36 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0266
+velm,claude-opus-5-5,C_velm,T4,1,ok,ok,13.8,1536,,"65 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.2563
+velm,claude-opus-5-5,C_velm,T4,2,ok,ok,17.3,1673,,"68 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0391
+velm,claude-opus-5-5,C_velm,T4,3,ok,ok,16.8,1932,,"66 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0443
+velm,claude-opus-5-5,C_velm,T4,4,ok,ok,16.1,1768,,"62 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.041
+velm,claude-opus-5-5,C_velm,T4,5,ok,ok,15.7,1816,,"71 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.042
+hard,claude-opus-5-5,E_velm,H1,1,ok,tr×4 → ran → ok → rt-err → final ok,82.0,9478,7,"71 lines, 6 procedures",0,True,False,0.2842
+hard,claude-opus-5-5,E_velm,H1,2,ok,ran×2 → tr → ran×3 → tr×2 → ok → ran → final ok,96.1,12350,10,"103 lines, 5 procedures",0,True,False,0.3668
+hard,claude-opus-5-5,E_velm,H1,3,ok,ran → tr → ran → tr×5 → ran → tr×2 → rt-err → ran → ok → ran → final ok,120.2,15955,15,"92 lines, 2 procedures",0,True,False,0.4442
+hard,claude-opus-5-5,E_velm,H2,1,ok,tr×6 → rt-err×2 → ran → ok → final ok,106.7,13033,10,"146 lines, 9 procedures",0,True,False,0.3929
+hard,claude-opus-5-5,E_velm,H2,2,run_error,tr×13 → rt-err×2 → final rt-err,176.6,19923,15,"178 lines, 6 procedures",0,True,False,0.534
+hard,claude-opus-5-5,E_velm,H2,3,ok,ran → tr×5 → ran → rt-err → ran → tr → ran → final ok,111.8,13793,11,"141 lines, 5 procedures",0,True,False,0.3857
+hard,claude-opus-5-5,E_velm,H3,1,ok,ran → tr×2 → ran×2 → tr×4 → ran → tr → rt-err×2 → ran → rt-err → final ok,93.6,10080,15,"111 lines, 9 procedures",1,True,False,0.3016
+hard,claude-opus-5-5,E_velm,H3,2,ok,tr → ran → tr×2 → ran → tr×2 → ran → tr → ran → rt-err×2 → ran → ok → final ok,97.7,11423,14,"102 lines, 9 procedures",0,True,False,0.3269
+hard,claude-opus-5-5,E_velm,H3,3,ok,tr×6 → rt-err → ran → rt-err → tr×3 → ran×2 → ok → final ok,108.5,12812,15,"42 lines, 9 procedures",0,True,False,0.3878
+hard,claude-opus-5-5,E_velm,H4,1,ok,tr×4 → ran → tr×6 → ran → rt-err → ran×2 → final ok,100.6,11447,15,"169 lines, 9 procedures",0,True,False,0.353
+hard,claude-opus-5-5,E_velm,H4,2,ok,tr → ran×2 → tr → rt-err → tr → ran×2 → tr → ran×2 → rt-err → ran → ok → final ok,117.4,14974,14,"147 lines, 7 procedures",0,True,False,0.4327
+hard,claude-opus-5-5,E_velm,H4,3,ok,ran → tr → ran → tr×7 → ran×3 → rt-err → ok → final ok,76.9,9165,15,"134 lines, 7 procedures",1,True,False,0.2589
+velm,claude-opus-5-5,E_velm,T1,1,ok,tr → ran×2 → tr×2 → ran → tr×2 → ran×2 → rt-err×3 → ok → final ok,54.9,5474,14,"23 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.1875
+velm,claude-opus-5-5,E_velm,T1,2,run_error,ran → tr×4 → ran → tr×5 → ran → tr×2 → ran → final rt-err,51.5,5323,15,"30 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",2,True,False,0.153
+velm,claude-opus-5-5,E_velm,T1,3,wrong_output,ran → tr×6 → ran → tr → ran → tr → ran×2 → rt-err×2 → final wrong,46.5,4874,15,"32 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",3,True,False,0.146
+velm,claude-opus-5-5,E_velm,T1,4,ok,ran → tr×3 → ran×5 → rt-err×2 → ok → final ok,49.4,5174,12,"24 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.1539
+velm,claude-opus-5-5,E_velm,T1,5,wrong_output,ran → tr×5 → ran → tr → ran×2 → tr → rt-err×4 → final wrong,52.0,5685,15,"23 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",1,True,False,0.1713
+velm,claude-opus-5-5,E_velm,T2,1,ok,ran → tr → ran×2 → tr×7 → rt-err → ran → rt-err×2 → final ok,57.1,5895,15,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",1,True,False,0.1938
+velm,claude-opus-5-5,E_velm,T2,2,ok,rt-err → ran×3 → tr → ran → final ok,41.0,4303,6,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.124
+velm,claude-opus-5-5,E_velm,T2,3,ok,tr×3 → ran×3 → rt-err → tr → ran×2 → ok → ran → final ok,61.7,6046,12,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.1812
+velm,claude-opus-5-5,E_velm,T2,4,ok,rt-err → ran×2 → rt-err → ran → ok → final ok,38.8,3909,6,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.114
+velm,claude-opus-5-5,E_velm,T2,5,ok,tr → ran → tr×3 → ran → tr → ran → rt-err → tr → ran → tr → ok×2 → final ok,44.0,4690,14,"19 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.1422
+velm,claude-opus-5-5,E_velm,T3,1,ok,ran → tr → ran → tr → rt-err → ran×3 → rt-err×2 → ok → final ok,40.9,4275,11,"28 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.1496
+velm,claude-opus-5-5,E_velm,T3,2,ok,tr×4 → ran → tr×2 → ran → tr → ran → rt-err → ok → final ok,49.5,5175,12,"33 lines, 1 procedure; recursive place",0,True,False,0.1593
+velm,claude-opus-5-5,E_velm,T3,3,ok,ran×2 → tr → ran×2 → tr×3 → rt-err → tr → ran → ok → final ok,34.7,3642,12,"29 lines, 1 procedure; recursive place",0,True,False,0.1105
+velm,claude-opus-5-5,E_velm,T3,4,ok,tr×11 → ran×2 → tr → rt-err → final ok,70.4,7442,15,"30 lines, 1 procedure; recursive place; Boolean arrays",1,True,False,0.2108
+velm,claude-opus-5-5,E_velm,T3,5,ok,tr → ran → tr → ran → tr×3 → ran×2 → rt-err → ok → final ok,42.4,4391,11,"31 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.1319
+velm,claude-opus-5-5,E_velm,T4,1,ok,ran → tr → ran×2 → tr×2 → rt-err → ran×2 → tr×2 → ran → ok → ran → final ok,59.8,7025,14,"65 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.2307
+velm,claude-opus-5-5,E_velm,T4,2,ok,ran → tr×5 → ran → tr → ran×4 → rt-err×2 → ok → final ok,70.6,7925,15,"54 lines, 7 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.2368
+velm,claude-opus-5-5,E_velm,T4,3,ok,ran → tr×4 → ran×3 → rt-err×2 → ran → ok → final ok,57.6,6412,12,"55 lines, 7 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.1941
+velm,claude-opus-5-5,E_velm,T4,4,ok,ran → tr → ran×2 → tr×2 → ran×2 → tr → ran → tr×2 → rt-err → ran → tr → final ok,59.5,6591,15,"68 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",2,True,False,0.1805
+velm,claude-opus-5-5,E_velm,T4,5,run_error,ran → tr → ran → tr×3 → ran×2 → tr×2 → ran×4 → tr → final rt-err,61.5,6724,15,"72 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.1968
+hard,claude-opus-5-5,F_velm,H1,1,ok,ok → final ok,43.3,5565,1,"78 lines, 3 procedures",0,True,False,0.3837
+hard,claude-opus-5-5,F_velm,H1,2,ok,tr → ran → ok → final ok,65.4,8371,3,"86 lines, 3 procedures",0,True,False,0.2314
+hard,claude-opus-5-5,F_velm,H1,3,ok,ok → ran → final ok,50.5,6449,2,"85 lines, 1 procedure",0,True,False,0.1709
+hard,claude-opus-5-5,F_velm,H1,4,ok,ok → final ok,52.5,6702,1,"105 lines, 3 procedures",0,True,False,0.1774
+hard,claude-opus-5-5,F_velm,H1,5,ok,ok → ran → final ok,43.9,5587,2,"98 lines, 6 procedures",0,True,False,0.1498
+hard,claude-opus-5-5,F_velm,H2,1,ok,ran → final ok,52.9,6434,1,"128 lines, 6 procedures",0,True,False,0.1733
+hard,claude-opus-5-5,F_velm,H2,2,ok,ran → final ok,55.1,6950,1,"145 lines, 9 procedures",0,True,False,0.1869
+hard,claude-opus-5-5,F_velm,H2,3,ok,ran → final ok,50.9,6359,1,"130 lines, 7 procedures",0,True,False,0.1719
+hard,claude-opus-5-5,F_velm,H2,4,ok,ran → final ok,49.4,6032,1,"132 lines, 7 procedures",0,True,False,0.1628
+hard,claude-opus-5-5,F_velm,H2,5,ok,ran → final ok,55.3,6858,1,"127 lines, 6 procedures",0,True,False,0.1859
+hard,claude-opus-5-5,F_velm,H3,1,ok,ok → final ok,35.4,4178,1,"99 lines, 9 procedures",0,True,False,0.3464
+hard,claude-opus-5-5,F_velm,H3,2,ok,ok → final ok,35.5,4178,1,"108 lines, 9 procedures",0,True,False,0.1166
+hard,claude-opus-5-5,F_velm,H3,3,ok,ok → final ok,36.7,4125,1,"80 lines, 9 procedures",0,True,False,0.1139
+hard,claude-opus-5-5,F_velm,H3,4,ok,ok → final ok,35.7,4090,1,"106 lines, 9 procedures",0,True,False,0.1127
+hard,claude-opus-5-5,F_velm,H3,5,ok,ok → final ok,36.7,4301,1,"95 lines, 9 procedures",0,True,False,0.1187
+hard,claude-opus-5-5,F_velm,H4,1,ok,ok → final ok,31.8,4071,1,"116 lines, 8 procedures",0,True,False,0.3404
+hard,claude-opus-5-5,F_velm,H4,2,ok,final ok,44.0,5385,0,"141 lines, 8 procedures",0,False,False,0.3626
+hard,claude-opus-5-5,F_velm,H4,3,ok,ok → final ok,34.1,4329,1,"143 lines, 8 procedures",0,True,False,0.1174
+hard,claude-opus-5-5,F_velm,H4,4,ok,final ok,174.9,23392,0,"109 lines, 7 procedures",0,False,False,0.6462
+hard,claude-opus-5-5,F_velm,H4,5,ok,ok → final ok,36.1,4503,1,"155 lines, 9 procedures",0,True,False,0.1221
+velm,claude-opus-5-5,F_velm,T1,1,ok,ok → final ok,13.9,1405,1,"27 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.2709
+velm,claude-opus-5-5,F_velm,T1,2,ok,ok → final ok,14.3,1472,1,"27 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.048
+velm,claude-opus-5-5,F_velm,T1,3,ok,ok → final ok,14.3,1407,1,"26 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.046
+velm,claude-opus-5-5,F_velm,T1,4,ok,ok → final ok,14.9,1458,1,"26 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0477
+velm,claude-opus-5-5,F_velm,T1,5,ok,ok → final ok,14.6,1452,1,"26 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0473
+velm,claude-opus-5-5,F_velm,T2,1,ok,ok → final ok,13.9,1300,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.2691
+velm,claude-opus-5-5,F_velm,T2,2,ok,ok → final ok,16.5,1485,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0488
+velm,claude-opus-5-5,F_velm,T2,3,ok,ok → final ok,15.1,1381,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0444
+velm,claude-opus-5-5,F_velm,T2,4,ok,ok → final ok,18.6,1873,1,"30 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0581
+velm,claude-opus-5-5,F_velm,T2,5,ok,ok → final ok,15.0,1433,1,"20 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0462
+velm,claude-opus-5-5,F_velm,T3,1,ok,ok → final ok,11.2,1037,1,"29 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.2601
+velm,claude-opus-5-5,F_velm,T3,2,ok,ok → final ok,12.1,1116,1,"29 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0391
+velm,claude-opus-5-5,F_velm,T3,3,ok,ok → final ok,11.1,1060,1,"29 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0376
+velm,claude-opus-5-5,F_velm,T3,4,ok,ok → final ok,13.0,1219,1,"32 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0419
+velm,claude-opus-5-5,F_velm,T3,5,ok,ok → final ok,11.6,1110,1,"29 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0392
+velm,claude-opus-5-5,F_velm,T4,1,ok,ok → final ok,21.0,2338,1,"68 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.2952
+velm,claude-opus-5-5,F_velm,T4,2,ok,ok → final ok,19.5,2217,1,"69 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0669
+velm,claude-opus-5-5,F_velm,T4,3,ok,ok → final ok,19.4,2175,1,"59 lines, 7 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.066
+velm,claude-opus-5-5,F_velm,T4,4,ok,ok → final ok,19.4,2140,1,"61 lines, 7 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0651
+velm,claude-opus-5-5,F_velm,T4,5,ok,ok → final ok,19.7,2234,1,"65 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0678
+sonnet,claude-sonnet-5-5,A_notes,T1,1,ok,ok,7.9,776,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0174
+sonnet,claude-sonnet-5-5,A_notes,T1,2,ok,ok,7.3,831,,"36 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0086
+sonnet,claude-sonnet-5-5,A_notes,T1,3,ok,ok,7.0,795,,"42 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0082
+sonnet,claude-sonnet-5-5,A_notes,T2,1,ok,ok,9.3,860,,"26 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0188
+sonnet,claude-sonnet-5-5,A_notes,T2,2,ok,ok,8.4,987,,"36 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0101
+sonnet,claude-sonnet-5-5,A_notes,T2,3,ok,ok,7.6,891,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0092
+sonnet,claude-sonnet-5-5,A_notes,T3,1,ok,ok,6.4,509,,"36 lines, 1 procedure; recursive place; Boolean arrays; array bounds computed at run time",,,False,0.0138
+sonnet,claude-sonnet-5-5,A_notes,T3,2,ok,ok,5.2,501,,"40 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0052
+sonnet,claude-sonnet-5-5,A_notes,T3,3,ok,ok,5.1,494,,"42 lines, 1 procedure; recursive place; Boolean arrays; array bounds computed at run time",,,False,0.0052
+sonnet,claude-sonnet-5-5,A_notes,T4,1,ok,ok,10.8,1204,,"76 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0217
+sonnet,claude-sonnet-5-5,A_notes,T4,2,ok,ok,9.4,1196,,"85 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0122
+sonnet,claude-sonnet-5-5,A_notes,T4,3,ok,ok,8.6,1100,,"80 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0112
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H1,1,ok,ok,24.5,3586,,"176 lines, 4 procedures",,,False,0.1587
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H1,2,ok,ok,20.7,3471,,"144 lines, 4 procedures",,,False,0.0378
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H1,3,ok,ok,20.2,3366,,"152 lines, 5 procedures",,,False,0.0367
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H2,1,ok,ok,26.9,3742,,"214 lines, 5 procedures",,,False,0.1566
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H2,2,ok,ok,23.7,3635,,"176 lines, 5 procedures",,,False,0.0393
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H2,3,ok,ok,24.1,3865,,"193 lines, 5 procedures",,,False,0.0416
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H3,1,ok,ok,19.3,2436,,"122 lines, 9 procedures",,,False,0.1446
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H3,2,ok,ok,19.9,2725,,"127 lines, 9 procedures",,,False,0.0303
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H3,3,ok,ok,18.4,2715,,"118 lines, 9 procedures",,,False,0.0302
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H4,1,ok,ok,19.5,2620,,"182 lines, 6 procedures",,,False,0.1447
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H4,2,ok,ok,15.1,2344,,"170 lines, 8 procedures",,,False,0.0264
+hard-sonnet,claude-sonnet-5-5,C_spec_full,H4,3,ok,ok,16.0,2460,,"173 lines, 7 procedures",,,False,0.0276
+sonnet,claude-sonnet-5-5,C_spec_full,T1,1,ok,ok,10.1,903,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.1262
+sonnet,claude-sonnet-5-5,C_spec_full,T1,2,ok,ok,8.4,979,,"37 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0127
+sonnet,claude-sonnet-5-5,C_spec_full,T1,3,ok,ok,9.7,1159,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0145
+sonnet,claude-sonnet-5-5,C_spec_full,T2,1,ok,ok,8.8,810,,"26 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.1258
+sonnet,claude-sonnet-5-5,C_spec_full,T2,2,ok,ok,9.6,1109,,"36 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.014
+sonnet,claude-sonnet-5-5,C_spec_full,T2,3,ok,ok,6.6,689,,"26 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0098
+sonnet,claude-sonnet-5-5,C_spec_full,T3,1,ok,ok,6.0,669,,"47 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.1229
+sonnet,claude-sonnet-5-5,C_spec_full,T3,2,ok,ok,6.2,635,,"39 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0093
+sonnet,claude-sonnet-5-5,C_spec_full,T3,3,ok,ok,6.0,586,,"43 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0088
+sonnet,claude-sonnet-5-5,C_spec_full,T4,1,ok,ok,10.7,1244,,"79 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.1296
+sonnet,claude-sonnet-5-5,C_spec_full,T4,2,ok,ok,9.4,1172,,"76 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0147
+sonnet,claude-sonnet-5-5,C_spec_full,T4,3,ok,ok,8.8,1141,,"88 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0143
+sonnet,claude-sonnet-5-5,C_tarn,T1,1,ok,ok,9.9,1280,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.1225
+sonnet,claude-sonnet-5-5,C_tarn,T1,2,ok,ok,9.4,1137,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0141
+sonnet,claude-sonnet-5-5,C_tarn,T1,3,ok,ok,10.0,1219,,"39 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0149
+sonnet,claude-sonnet-5-5,C_tarn,T2,1,ok,ok,11.4,1378,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.124
+sonnet,claude-sonnet-5-5,C_tarn,T2,2,ok,ok,11.7,1301,,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0158
+sonnet,claude-sonnet-5-5,C_tarn,T2,3,ok,ok,9.9,1194,,"24 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0147
+sonnet,claude-sonnet-5-5,C_tarn,T3,1,ok,ok,8.0,928,,"37 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.118
+sonnet,claude-sonnet-5-5,C_tarn,T3,2,ok,ok,7.7,847,,"39 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0112
+sonnet,claude-sonnet-5-5,C_tarn,T3,3,ok,ok,7.6,895,,"31 lines, 1 procedure; recursive place",,,False,0.0117
+sonnet,claude-sonnet-5-5,C_tarn,T4,1,ok,ok,14.1,1855,,"73 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.1282
+sonnet,claude-sonnet-5-5,C_tarn,T4,2,ok,ok,14.7,1930,,"58 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.022
+sonnet,claude-sonnet-5-5,C_tarn,T4,3,ok,ok,13.6,1783,,"84 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0206
+hard-sonnet,claude-sonnet-5-5,C_velm,H1,1,ok,ok,34.2,4947,,"129 lines, 2 procedures",,,False,0.168
+hard-sonnet,claude-sonnet-5-5,C_velm,H1,2,ok,ok,27.6,4382,,"150 lines, 4 procedures",,,False,0.0468
+hard-sonnet,claude-sonnet-5-5,C_velm,H1,3,ok,ok,33.9,5383,,"137 lines, 4 procedures",,,False,0.0568
+hard-sonnet,claude-sonnet-5-5,C_velm,H2,1,ok,ok,42.8,5980,,"156 lines, 10 procedures",,,False,0.1747
+hard-sonnet,claude-sonnet-5-5,C_velm,H2,2,ok,ok,41.5,6335,,"162 lines, 5 procedures",,,False,0.0662
+hard-sonnet,claude-sonnet-5-5,C_velm,H2,3,ok,ok,36.7,5738,,"169 lines, 6 procedures",,,False,0.0603
+hard-sonnet,claude-sonnet-5-5,C_velm,H3,1,ok,ok,34.6,4522,,"123 lines, 8 procedures",,,False,0.1612
+hard-sonnet,claude-sonnet-5-5,C_velm,H3,2,ok,ok,31.8,4468,,"113 lines, 9 procedures",,,False,0.0476
+hard-sonnet,claude-sonnet-5-5,C_velm,H3,3,ok,ok,29.6,4248,,"113 lines, 9 procedures",,,False,0.0454
+hard-sonnet,claude-sonnet-5-5,C_velm,H4,1,ok,ok,31.4,4392,,"168 lines, 6 procedures",,,False,0.1581
+hard-sonnet,claude-sonnet-5-5,C_velm,H4,2,ok,ok,27.5,4277,,"161 lines, 5 procedures",,,False,0.0456
+hard-sonnet,claude-sonnet-5-5,C_velm,H4,3,ok,ok,29.7,4533,,"162 lines, 5 procedures",,,False,0.0482
+sonnet,claude-sonnet-5-5,C_velm,T1,1,ok,ok,13.8,1810,,"40 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.1309
+sonnet,claude-sonnet-5-5,C_velm,T1,2,ok,ok,15.6,1981,,"36 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0226
+sonnet,claude-sonnet-5-5,C_velm,T1,3,ok,ok,15.6,2038,,"38 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",,,False,0.0232
+sonnet,claude-sonnet-5-5,C_velm,T2,1,ok,ok,17.4,2279,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.1361
+sonnet,claude-sonnet-5-5,C_velm,T2,2,ok,ok,15.5,1922,,"28 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0221
+sonnet,claude-sonnet-5-5,C_velm,T2,3,ok,ok,14.5,1840,,"31 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",,,False,0.0212
+sonnet,claude-sonnet-5-5,C_velm,T3,1,ok,ok,13.8,1846,,"40 lines, 2 procedures; recursive place; array bounds computed at run time",,,False,0.1303
+sonnet,claude-sonnet-5-5,C_velm,T3,2,ok,ok,12.8,1669,,"42 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0195
+sonnet,claude-sonnet-5-5,C_velm,T3,3,ok,ok,14.4,1898,,"39 lines, 1 procedure; recursive place; Boolean arrays",,,False,0.0218
+sonnet,claude-sonnet-5-5,C_velm,T4,1,ok,ok,22.2,3127,,"80 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.1441
+sonnet,claude-sonnet-5-5,C_velm,T4,2,translate,tr,22.8,3129,,"79 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.0341
+sonnet,claude-sonnet-5-5,C_velm,T4,3,ok,ok,21.5,2921,,"80 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",,,False,0.032
+sonnet,claude-sonnet-5-5,E_velm,T1,1,translate,tr×3 → ran → tr×9 → ran×2 → final tr,36.8,4642,15,"37 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",10,True,False,0.0755
+sonnet,claude-sonnet-5-5,E_velm,T1,2,run_error,ran → tr×10 → ran×2 → tr×2 → final rt-err,45.6,5528,15,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",1,True,False,0.0702
+sonnet,claude-sonnet-5-5,E_velm,T1,3,run_error,ran → tr×10 → ran×2 → tr×2 → final rt-err,34.9,4500,15,"33 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",5,True,False,0.0635
+sonnet,claude-sonnet-5-5,E_velm,T2,1,run_error,ran → tr×10 → ran×2 → tr×2 → final rt-err,53.3,6494,15,"28 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0931
+sonnet,claude-sonnet-5-5,E_velm,T2,2,run_error,ran → tr×8 → ran → tr×2 → ran → tr → ran → final rt-err,38.6,4950,15,"22 lines, 2 procedures; Knuth's structure: A with a local B, but k is not called by value; x1..x5 called by name",6,True,False,0.0681
+sonnet,claude-sonnet-5-5,E_velm,T2,3,run_error,ran → tr×10 → ran×3 → tr → final rt-err,49.9,6221,15,"32 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",5,True,False,0.079
+sonnet,claude-sonnet-5-5,E_velm,T3,1,translate,ran → tr×13 → ran → final tr,34.3,4095,15,"37 lines, 1 procedure; recursive place",0,True,False,0.0654
+sonnet,claude-sonnet-5-5,E_velm,T3,2,wrong_output,ran → tr×10 → ran×2 → tr×2 → final wrong,37.9,4460,15,"36 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0605
+sonnet,claude-sonnet-5-5,E_velm,T3,3,wrong_output,tr → ran → tr×11 → ran×2 → final wrong,31.5,3903,15,"48 lines, 1 procedure; recursive place",5,True,False,0.0539
+sonnet,claude-sonnet-5-5,E_velm,T4,1,wrong_output,ran → tr×10 → ran×2 → tr×2 → final wrong,36.3,4757,15,"77 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0719
+sonnet,claude-sonnet-5-5,E_velm,T4,2,wrong_output,ran → tr×10 → ran×2 → tr×2 → final wrong,38.1,5203,15,"73 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",7,True,False,0.0708
+sonnet,claude-sonnet-5-5,E_velm,T4,3,wrong_output,ran → tr×10 → ran×2 → tr → ran → final wrong,38.7,5115,15,"79 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",3,True,False,0.068
+hard-sonnet,claude-sonnet-5-5,F_velm,H1,1,ok,ok → final ok,37.6,6042,1,"67 lines, 4 procedures",0,True,False,0.1977
+hard-sonnet,claude-sonnet-5-5,F_velm,H1,2,ok,ok → final ok,37.7,6143,1,"88 lines, 4 procedures",0,True,False,0.0809
+hard-sonnet,claude-sonnet-5-5,F_velm,H1,3,ok,ok → final ok,34.1,5547,1,"83 lines, 3 procedures",0,True,False,0.0741
+hard-sonnet,claude-sonnet-5-5,F_velm,H2,1,ok,ok → final ok,42.1,6966,1,"171 lines, 7 procedures",0,True,False,0.2056
+hard-sonnet,claude-sonnet-5-5,F_velm,H2,2,ok,tr → ok → final ok,56.4,9637,2,"154 lines, 5 procedures",0,True,False,0.1327
+hard-sonnet,claude-sonnet-5-5,F_velm,H2,3,ok,tr → ok → final ok,57.3,9687,2,"136 lines, 7 procedures",0,True,False,0.1339
+hard-sonnet,claude-sonnet-5-5,F_velm,H3,1,ok,ok → final ok,32.7,4688,1,"85 lines, 9 procedures",0,True,False,0.1812
+hard-sonnet,claude-sonnet-5-5,F_velm,H3,2,ok,ok → final ok,34.9,4972,1,"74 lines, 9 procedures",0,True,False,0.068
+hard-sonnet,claude-sonnet-5-5,F_velm,H3,3,ok,ok → final ok,36.7,5159,1,"75 lines, 9 procedures",0,True,False,0.0714
+hard-sonnet,claude-sonnet-5-5,F_velm,H4,1,ok,ok → final ok,30.9,4820,1,"137 lines, 5 procedures",0,True,False,0.1797
+hard-sonnet,claude-sonnet-5-5,F_velm,H4,2,ok,tr → ok → final ok,42.2,6844,2,"136 lines, 6 procedures",0,True,False,0.097
+hard-sonnet,claude-sonnet-5-5,F_velm,H4,3,ok,ok → final ok,32.2,5068,1,"136 lines, 7 procedures",0,True,False,0.0683
+sonnet,claude-sonnet-5-5,F_velm,T1,1,ok,ok×2 → final ok,19.8,2530,2,"30 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.1541
+sonnet,claude-sonnet-5-5,F_velm,T1,2,ok,ok×2 → final ok,19.3,2415,2,"31 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0403
+sonnet,claude-sonnet-5-5,F_velm,T1,3,ok,ok×2 → final ok,22.5,2955,2,"24 lines, 1 procedure; Jensen's device (index and summand passed by name); the double sum nests the procedure in its own argument",0,True,False,0.0475
+sonnet,claude-sonnet-5-5,F_velm,T2,1,ok,ok → final ok,19.2,2276,1,"28 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.1479
+sonnet,claude-sonnet-5-5,F_velm,T2,2,ok,ok → ran → ok → final ok,26.6,3254,3,"27 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0559
+sonnet,claude-sonnet-5-5,F_velm,T2,3,ok,ok → final ok,17.2,1926,1,"23 lines, 2 procedures; Knuth's structure: A with a local B; x1..x5 called by name",0,True,False,0.0301
+sonnet,claude-sonnet-5-5,F_velm,T3,1,ok,ok → final ok,15.0,1788,1,"32 lines, 2 procedures; recursive place; Boolean arrays; array bounds computed at run time",0,True,False,0.1401
+sonnet,claude-sonnet-5-5,F_velm,T3,2,ok,ok → final ok,14.0,1709,1,"32 lines, 1 procedure; recursive place; Boolean arrays",0,True,False,0.0274
+sonnet,claude-sonnet-5-5,F_velm,T3,3,ok,ok → final ok,14.8,1645,1,"29 lines, 1 procedure; recursive place; Boolean arrays; array bounds computed at run time",0,True,False,0.0263
+sonnet,claude-sonnet-5-5,F_velm,T4,1,ok,tr → ok → final ok,26.5,3782,2,"68 lines, 4 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.1709
+sonnet,claude-sonnet-5-5,F_velm,T4,2,ok,ok → final ok,20.7,2674,1,"60 lines, 5 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.0399
+sonnet,claude-sonnet-5-5,F_velm,T4,3,ok,ok → final ok,21.6,2898,1,"61 lines, 6 procedures; state in an `own` variable; remainder via integer division `%`; loop-based sort, comparison passed as a procedure parameter",0,True,False,0.043

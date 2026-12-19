@@ -1,0 +1,16 @@
+begin
+integer i ;
+integer procedure A ( k , x1 , x2 , x3 , x4 , x5 ) ;
+value x1 , x2 , x3 , x4 , x5 ;
+integer k , x1 , x2 , x3 , x4 , x5 ;
+begin
+integer procedure B ;
+begin
+k := k - 1 ;
+B := A := A ( k , B , x1 , x2 , x3 , x4 )
+end ;
+fault ( "k" , k ) ;
+if k <= 0 then A := x4 + x5 else B
+end ;
+outinteger ( 1 , A ( 0 , 2 , - 3 , 1 , - 1 , 4 ) )
+end

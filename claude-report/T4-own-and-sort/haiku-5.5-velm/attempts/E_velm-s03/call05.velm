@@ -1,0 +1,6 @@
+soru
+tek x;
+x := 1;
+kiv x = 1 dau x := 2 mez x := 3;
+sks(1, "ok\n");
+nelo

@@ -1,0 +1,9 @@
+soru
+ ruz s := A, B, C;
+ tek i;
+ i := 2;
+ zaq s[i];
+A: sks(1, "A");
+B: sks(1, "B");
+C: sks(1, "C\n")
+nelo

@@ -1,0 +1,6 @@
+soru
+cay x; wob w;
+x := 7/2; w := 7/2;
+skr(1, x); skn(1, w);
+w := x
+nelo

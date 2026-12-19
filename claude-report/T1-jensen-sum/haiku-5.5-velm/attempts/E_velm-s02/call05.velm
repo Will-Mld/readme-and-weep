@@ -1,0 +1,22 @@
+soru
+wob lyn sumk(k, lo, hi, term);
+ruz lo, hi;
+tek k, lo, hi;
+wob term;
+soru
+  wob s;
+  s := 0;
+  kiv k := lo mez 1 rax hi dau s := s + term;
+  sumk := s
+nelo;
+tek i, j, n;
+tek hup a[1:3, 1:4], b[1:4, 1:3];
+kiv i := 1 mez 1 rax 3 dau
+  kiv j := 1 mez 1 rax 4 dau a[i, j] := i + j;
+kiv j := 1 mez 1 rax 4 dau
+  kiv i := 1 mez 1 rax 3 dau b[j, i] := j - i;
+skr(1, sumk(i, 1, 10, i * i)); sks(1, "\n");
+skr(1, sumk(i, 1, 100, 1 / i)); sks(1, "\n");
+skr(1, sumk(i, 1, 3, sumk(j, 1, 4, a[i, j] * b[j, i]))); sks(1, "\n");
+skr(1, sumk(n, 1, 50, 1 / (n * (n + 1)))); sks(1, "\n")
+nelo

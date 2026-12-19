@@ -1,0 +1,3 @@
+soru
+  rax x; x := 3; skn(1,x)
+nelo

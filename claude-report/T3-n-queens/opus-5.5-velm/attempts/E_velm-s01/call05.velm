@@ -1,0 +1,10 @@
+soru
+ wob r;
+ wob dov f(n); vok n; wob n;
+   f := kiv n < 2 dau 1 mez n * f(n-1);
+ dov p(n); vok n; wob n;
+ soru wob k; k := n;
+   kiv n > 0 dau soru p(n-1); skn(1, k); n := 0 nelo
+ nelo;
+ r := 4; p(r); skn(1, r); skn(1, f(5))
+nelo

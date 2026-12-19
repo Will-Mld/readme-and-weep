@@ -1,0 +1,31 @@
+begin, end, own, ...).
+
+That gives the meanings used here:
+
+| Velm | Meaning |
+|---|---|
+| `nelo` / `kiv` / `dau` | if / then / else |
+| `mez` / `pul` / `jeb` / `rax` | for / step / until / do |
+| `zaq` / `lyn` | begin / end |
+| `wob` | integer |
+| `hup` | array |
+| `dov` | procedure |
+| `vok` | value |
+
+I haven't compiled or run the program. If the report's definitions or syntax differ from ALGOL 60, it will need adjusting.
+
+```velm
+zaq
+  wob n, count, i;
+  wob hup column[1:10], sum[2:20], diff[-9:9];
+
+  dov place(r);
+    vok r;
+    wob r;
+  zaq
+    wob c;
+    nelo r > n kiv
+      count := count + 1
+    dau
+      mez c := 1 pul 1 jeb n rax
+        nelo

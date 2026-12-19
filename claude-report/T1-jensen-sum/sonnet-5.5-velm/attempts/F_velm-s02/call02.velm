@@ -1,0 +1,30 @@
+soru
+  tek i, j, k, n, r;
+  tek hup a[1:4, 1:5];
+  tek hup b[1:5, 1:4];
+
+  wob dov total(ix, lo, hi, term);
+    vok ix, term;
+    tek ix, lo, hi;
+    wob term;
+  soru
+    wob s;
+    s := 0;
+    rax ix := lo jeb 1 gom hi + 1 pul s := s + term;
+    total := s
+  nelo;
+
+  rax i := 1 jeb 1 gom 4 pul
+    rax j := 1 jeb 1 gom 5 pul
+    soru
+      a[i,j] := i + j;
+      b[j,i] := j - i
+    nelo;
+
+  r := total(i, 1, 10, i*i);
+  skn(1, r); sks(1, "\n");
+  skr(1, total(k, 1, 100, 1/k)); sks(1, "\n");
+  r := total(i, 1, 3, total(j, 1, 4, a[i,j] * b[j,i]));
+  skn(1, r); sks(1, "\n");
+  skr(1, total(n, 1, 50, 1/(n*(n+1)))); sks(1, "\n")
+nelo

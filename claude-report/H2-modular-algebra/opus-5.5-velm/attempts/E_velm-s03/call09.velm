@@ -1,0 +1,19 @@
+soru
+  tek i, j, k; wob x; tek hup a[1:4,0:3];
+  tek dov f(n); vok n; tek n;
+  soru n := n+1; f := n nelo;
+  tek dov g(n); tek n;
+  soru n := n+1; g := n nelo;
+  rax i := 1,2,3 pul rax j := 0,1,2 pul a[i,j] := (10*i)+j;
+  rax i := 1,2,3 pul rax j := 0,1,2 pul skn(1,a[i,j]); sks(1,"\n");
+  j := 5; k := f(j); skn(1,j); skn(1,k); k := g(j); skn(1,j); skn(1,k); sks(1,"\n");
+  i := 17; j := 5; k := i % j; skn(1,k); skn(1, i-(j*k)); skn(1,(0-17)%5); sks(1,"\n");
+  i := 1; j := i := i+1; skn(1,i); skn(1,j); sks(1,"\n");
+  kiv i = 2 dau skn(1,1) mez skn(1,0);
+  kiv i != 2 dau skn(1,1) mez skn(1,0);
+  kiv i < 2 dau skn(1,1) mez skn(1,0);
+  kiv i <= 2 dau skn(1,1) mez skn(1,0);
+  kiv i > 2 dau skn(1,1) mez skn(1,0);
+  kiv i >= 2 dau skn(1,1) mez skn(1,0);
+  sks(1,"\n")
+nelo

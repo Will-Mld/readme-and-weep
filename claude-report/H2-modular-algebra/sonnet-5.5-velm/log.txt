@@ -1,0 +1,6 @@
+[claude-sonnet-5-5 C_velm H2 s1] ok           ok=True tokens=5980 tool_calls=None 42.8s batch=hard-sonnet
+[claude-sonnet-5-5 C_velm H2 s2] ok           ok=True tokens=6335 tool_calls=None 41.5s batch=hard-sonnet
+[claude-sonnet-5-5 C_velm H2 s3] ok           ok=True tokens=5738 tool_calls=None 36.7s batch=hard-sonnet
+[claude-sonnet-5-5 F_velm H2 s1] ok           ok=True tokens=6966 tool_calls=1 42.1s batch=hard-sonnet
+[claude-sonnet-5-5 F_velm H2 s2] ok           ok=True tokens=9637 tool_calls=2 56.4s batch=hard-sonnet
+[claude-sonnet-5-5 F_velm H2 s3] ok           ok=True tokens=9687 tool_calls=2 57.3s batch=hard-sonnet

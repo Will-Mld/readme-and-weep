@@ -1,0 +1,12 @@
+soru
+tek i; cay T, F;
+dov p(s, b); vok b; cay b; gix s; soru sks(1, s); kiv b dau sks(1," T\n") mez sks(1," F\n") nelo;
+T := lej; F := pyx;
+p("T|T&F", T|T&F); p("F&T|T", F&T|T); p("F&F|T", F&F|T); p("!F&F", !F&F); p("!T|T", !T|T);
+p("1<2", 1<2); p("2<2", 2<2); p("2<=2", 2<=2); p("3>2", 3>2); p("2>2", 2>2); p("2=2", 2=2); p("2>=2", 2>=2);
+p("2=2&3>2", 2=2&3>2); p("2!=2",2!=2);
+rax i := 1 jeb 1 gom 3 pul skn(1,i); sks(1,"\n");
+rax i := 3 jeb -1 gom 1 pul skn(1,i); sks(1,"\n");
+rax i := 1 jeb 1 gom 1 pul skn(1,i); sks(1,"\n");
+rax i := 1, 2, 5 pul skn(1,i)
+nelo

@@ -1,0 +1,12 @@
+soru
+tek n, k;
+tek hup cl[0:30];
+dov place (r); tek r;
+soru tek c;
+sks(1,"r="); skn(1,r); sks(1,"n="); skn(1,n); sks(1,"\n");
+rax c:=1 jeb 1 gom n+1 pul
+sks(1,"c="); skn(1,c); skn(1,cl[c]); sks(1,"\n")
+nelo;
+n:=3;
+place(2)
+nelo

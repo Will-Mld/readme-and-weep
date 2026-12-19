@@ -1,0 +1,1 @@
+soru wob hup a[1:3]; a[0] := 7; skn(1,a[0]) nelo

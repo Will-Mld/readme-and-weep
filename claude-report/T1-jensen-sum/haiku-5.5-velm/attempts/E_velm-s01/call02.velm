@@ -1,0 +1,5 @@
+soru
+  tek x;
+  x := 3;
+  sks(1, "hi\n")
+nelo

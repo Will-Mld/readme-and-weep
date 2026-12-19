@@ -1,0 +1,6 @@
+soru
+  dau x;
+  x := 3;
+  skn(1, x);
+  sks(1, "\n")
+nelo

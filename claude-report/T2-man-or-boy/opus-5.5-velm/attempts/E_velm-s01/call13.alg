@@ -1,0 +1,1 @@
+begin integer k ; integer procedure f ( x ) ; integer x ; begin x := x + 1 ; f := x + x end ; k := 2 ; outinteger ( 1 , f ( k ) ) ; outinteger ( 1 , k ) ; begin if 0 < 3 then for k := 0 , k + 1 while k < 3 do outinteger ( 1 , k ) end end

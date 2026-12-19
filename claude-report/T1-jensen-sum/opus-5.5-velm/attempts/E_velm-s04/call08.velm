@@ -1,0 +1,8 @@
+soru tek i;
+dov P(k, t); tek k; tek t;
+soru skn(1,t); k := 5; skn(1,t); skn(1,k); skn(1,i) nelo;
+dov Q(k, t); vok k, t; tek k; tek t;
+soru skn(1,t); k := 5; skn(1,t); skn(1,k); skn(1,i) nelo;
+i := 2; P(i, i*i); skn(1,i); sks(1,"\n");
+i := 2; Q(i, i*i); skn(1,i)
+nelo

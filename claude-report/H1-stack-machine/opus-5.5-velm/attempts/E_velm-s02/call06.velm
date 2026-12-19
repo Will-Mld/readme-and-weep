@@ -1,0 +1,9 @@
+soru
+wob i, j;
+i := 0;
+rax j := i fub i < 4 pul soru i := i + 1; skn(1, i) nelo;
+rax i := 3, 5, 7 pul skn(1, i);
+rax i := 5 jeb -1 gom 1 pul skn(1, i);
+rax i := 1 jeb 1 gom 0 pul skn(1, 99);
+skn(1, i)
+nelo

@@ -1,0 +1,9 @@
+[claude-haiku-5-5 C_velm T3 s1] ok           ok=True tokens=9395 tool_calls=None 42.3s batch=haiku
+[claude-haiku-5-5 C_velm T3 s2] run_error    ok=False tokens=7750 tool_calls=None 35.5s batch=haiku
+[claude-haiku-5-5 C_velm T3 s3] wrong_output ok=False tokens=7899 tool_calls=None 35.8s batch=haiku
+[claude-haiku-5-5 E_velm T3 s1] wrong_output ok=False tokens=20758 tool_calls=15 117.8s batch=haiku
+[claude-haiku-5-5 E_velm T3 s2] translate    ok=False tokens=23449 tool_calls=15 134.4s batch=haiku
+[claude-haiku-5-5 E_velm T3 s3] translate    ok=False tokens=38115 tool_calls=11 204.0s batch=haiku
+[claude-haiku-5-5 F_velm T3 s1] ok           ok=True tokens=7103 tool_calls=2 35.6s batch=haiku
+[claude-haiku-5-5 F_velm T3 s2] ok           ok=True tokens=7196 tool_calls=3 37.8s batch=haiku
+[claude-haiku-5-5 F_velm T3 s3] ok           ok=True tokens=10792 tool_calls=6 56.9s batch=haiku

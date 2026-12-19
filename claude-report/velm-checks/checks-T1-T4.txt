@@ -1,0 +1,48 @@
+p1_names.velm: PASS  stage=ok
+p2_arith.velm: PASS  stage=ok
+p3_for.velm: PASS  stage=ok
+p4_arrays.velm: PASS  stage=ok
+p4b_bound.velm: PASS  stage=run_error
+
+reference/T1: PASS  stage=ok expected_n=4 got=[385.0, 5.18737751764, 34.0, 0.980392156863]
+reference/T2: PASS  stage=ok expected_n=11 got=[3.0, 0.0, -2.0, -1.0, 1.0, 1.0, 2.0, 1.0]
+reference/T3: PASS  stage=ok expected_n=20 got=[1.0, 1.0, 2.0, 0.0, 3.0, 0.0, 4.0, 2.0]
+reference/T4: PASS  stage=ok expected_n=40 got=[3882.0, 8573.0, 14513.0, 16421.0, 19417.0, 20196.0, 20919.0, 21259.0]
+
+habit/T1: FAIL  stage=run_error expected_n=4 got='81 \n3.93390655518e-06 \n\n\nfault: value of subscript expression not within declared bounds of array\nprocedure sum, file prog.velm, line 5\nprocedure sum, file prog.velm, line 5\nprocedure skr, file velmli'
+habit/T2: FAIL  stage=run_error expected_n=11 got='\n'
+habit/T3: FAIL  stage=run_error expected_n=20 got='1 0 \n\n\nfault: value of subscript expression not within declared bounds of array\nprocedure place, file prog.velm, line 16\nprocedure place, file prog.velm, line 19\nmain program, file prog.velm, line 28\n'
+habit/T4: FAIL  stage=ok expected_n=40 got=[4154.0, 5945.0, 6837.0, 8079.0, 9771.0, 24736.0, 27901.0, 29719.0]
+
+spec examples translated: 77 ok, 0 failed
+ALGOL words left in code blocks (outside comments): {'string': 1, 'if': 11, 'for': 1, 'Step': 2}
+    ('2.6.2', 'string', " `5k,,-`[[[`∧=/:'Tt'' `This␣is␣a␣`string'' ")
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('3.3.4', 'if', ' a ↑ i      if i>0:  a×a×...×a (i times), of the same type a')
+    ('4.1.2', 'for', ' Q: **soru tek** i, k; **wob** w;     **rax** i:=1 **jeb** 1')
+    ('5.4.2', 'Step', ' **dov** Spur (a) Order: (n) Result: (s); **vok** s; **hup**')
+names in report: none | names in notes: none
+rule hints in notes: none
+   'soru tek x; x := ; nelo' -> line 1: an operand expected, found ';'
+   'soru x := 1 nelo foo bar' -> (translated)
+   'begin x := 1 end' -> line 1: unexpected text after the end of the program: 'x'
+   'soru tek x; x := 2 * -3 nelo' -> line 1: a sign may stand only at the beginning of an arithmetic expression
+   'soru tek hup a[1:3]; a[1 := 2 nelo' -> line 1: ']' expected to close the subscripts, found ':='
+   'soru dov p(a); vok b; tek a; p := 1 nelo' -> line 1: 'b' is not a parameter of this procedure
+   'soru "abc nelo' -> line 1: a string is not closed on its line
+   'soru tek x; x := (1 + 2 nelo' -> line 1: ')' expected to close the parenthesis, found 'nelo'
+   'soru rax i := 1 jeb 2 pul x := 1 nelo' -> line 1: 'gom' expected, found 'pul'
+   'soru x := 1; goto L nelo' -> line 1: ';' or 'nelo' expected, found 'L'
+   'soru tek x; x := 1 @ 2 nelo' -> line 1: the character '@' is not part of the language
+   'soru dov p(a); vok a; fen a; nelo nelo' -> line 1: 'a' is not a parameter of simple type; only parameters of simple type may stand in the by-name list
+   'soru kiv x dau nelo' -> (translated)
+error messages naming ALGOL/MARST or ALGOL words: none
+to_velm_messages: prog.velm:3: error: unexpected 'soru' near 'zaq' in Velm by translator; begin; procedure skn
+sanitize: ('```velm\nVelm and translator\n```', 3)

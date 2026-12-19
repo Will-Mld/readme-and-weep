@@ -1,0 +1,39 @@
+soru
+    tek n, count;
+    rax n := 1 jeb 1 gom 11 pul
+    soru
+        hup col[1 : n+1], diagsum[2 : (2*n)+1], diagdif[1-n : n];
+        tek i;
+        dov place(r);
+            tek r;
+        soru
+            tek c;
+            kiv r > n dau
+                count := count+1
+            mez
+                rax c := 1 jeb 1 gom n+1 pul
+                    kiv (col[c] = 0) & (diagsum[r+c] = 0) & (diagdif[r-c] = 0) dau
+                    soru
+                        col[c] := 1;
+                        diagsum[r+c] := 1;
+                        diagdif[r-c] := 1;
+                        place(r+1);
+                        col[c] := 0;
+                        diagsum[r+c] := 0;
+                        diagdif[r-c] := 0
+                    nelo
+        nelo;
+
+        rax i := 1 jeb 1 gom n+1 pul
+            col[i] := 0;
+        rax i := 2 jeb 1 gom (2*n)+1 pul
+            diagsum[i] := 0;
+        rax i := 1-n jeb 1 gom n pul
+            diagdif[i] := 0;
+        count := 0;
+        place(1);
+        skn(1, n);
+        skn(1, count);
+        sks(1, "\n")
+    nelo
+nelo

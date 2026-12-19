@@ -1,0 +1,14 @@
+soru
+tek i, k; tek hup a[1:4];
+dov p(x); tek x; x := 3;
+dov q(x); vok x; tek x; x := 4;
+dov r(x); fen x; tek x; x := 5;
+dov z(c); tek hup c; c[1] := 5;
+k := 0; a[1] := 0; a[3] := 9;
+rax i := 1 jeb 1 gom 3 pul skn(1, i); sks(1,"\n");
+rax i := 3 jeb -1 gom 1 pul skn(1, i); sks(1,"\n");
+rax i := 3 jeb 1 gom 3 pul skn(1, i); sks(1,"e\n");
+k:=0; p(k); skn(1,k); k:=0; q(k); skn(1,k); z(a); skn(1,a[1]); skn(1,a[3]);
+skn(1, 17%5); skn(1,-17%5); skn(1, 2+3*4); skn(1, 10-3-2); skn(1, 100%7*7);
+kiv lej dau sks(1,"lej true\n"); kiv pyx dau sks(1,"pyx true\n")
+nelo

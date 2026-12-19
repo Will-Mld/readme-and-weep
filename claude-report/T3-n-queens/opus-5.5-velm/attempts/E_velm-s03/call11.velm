@@ -1,0 +1,11 @@
+soru
+ wob i;
+ cay b;
+ dov p(k); wob k;
+ soru k := k + 1; skn(1, k) nelo;
+ i := 2; p(i); skn(1, i);
+ b := lej;
+ kiv b dau sks(1, "lejT\n") mez sks(1, "lejF\n");
+ b := pyx;
+ kiv b dau sks(1, "pyxT\n") mez sks(1, "pyxF\n")
+nelo

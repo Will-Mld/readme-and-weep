@@ -1,0 +1,5 @@
+soru
+  wob i;
+  rax i := 0 jeb 1 gom 3 pul skn(1, i);
+  sks(1, "\n")
+nelo

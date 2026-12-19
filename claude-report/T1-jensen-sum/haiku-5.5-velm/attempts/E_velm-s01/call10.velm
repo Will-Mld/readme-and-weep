@@ -1,0 +1,13 @@
+soru
+  wob dov setx(x);
+  wob x;
+  soru x := 5.0 nelo;
+  tek m;
+  wob r;
+  r := 0.0;
+  rax m := 1 jeb 1 gom 6 pul skn(1, m);
+  sks(1, "\n");
+  setx(r);
+  skr(1, r);
+  sks(1, "\n")
+nelo

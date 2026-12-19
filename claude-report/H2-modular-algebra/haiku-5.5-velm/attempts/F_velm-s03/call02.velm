@@ -1,0 +1,8 @@
+soru
+tek i, j;
+tek hup A[1:7,1:7], XS[0:37];
+XS[0] := 5;
+rax i := 1 jeb 1 gom 7 pul rax j := 1 jeb 1 gom 7 pul A[i,j] := i*10+j;
+skn(1, A[6,6]); skn(1, A[1,1]); skn(1, XS[0]);
+sks(1, "\n")
+nelo

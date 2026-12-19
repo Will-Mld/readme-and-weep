@@ -1,0 +1,17 @@
+soru
+ tek i, j;
+ tek dov P(a, b); vok a; tek a, b;
+ soru a := a + 1; i := i + 1; P := a * 100 + b nelo;
+ tek dov Q(a, b); tek a, b;
+ soru i := i + 1; Q := a * 100 + b nelo;
+ i := 5;
+ skn(1, P(i, i)); sks(1, "P\n");
+ i := 5;
+ skn(1, Q(i, i)); sks(1, "Q\n");
+ kiv 1 <= 0 dau sks(1, "then\n") mez sks(1, "else\n");
+ kiv 0 <= 0 dau sks(1, "then\n") mez sks(1, "else\n");
+ rax i := 0 jeb 1 gom 3 pul skn(1, i);
+ sks(1, "\n");
+ skn(1, 10 - 3 - 2); skn(1, 2 + 3 * 4); skn(1, -3 + 1); skn(1, 7 % 2);
+ i := j := 4; skn(1, i); skn(1, j)
+nelo

@@ -1,0 +1,9 @@
+soru
+ tek a,b,t; tek hup m[0:5];
+ a := -7; b := 2; t := a%b; skn(1,t); skn(1,a%b); skn(1,b-a); skn(1,a-(t*b));
+ a := 7; b := -2; t := a%b; skn(1,t);
+ a := -2000000000; b := 7; skn(1,a%b); skn(1,a+b);
+ a := 1999999999; b := 1000; skn(1,a%b);
+ a := 3; b := 3; kiv a < b dau sks(1,"bad") mez sks(1,"ok");
+ m[0] := 11; m[5] := 55; m[1] := 22; skn(1,m[0]); skn(1,m[5]); skn(1,m[1])
+nelo

@@ -1,0 +1,18 @@
+soru
+  tek i; cay b;
+  rax i := 1 jeb 1 gom 5 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 5 jeb -1 gom 1 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 1 jeb 2 gom 6 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 3 jeb 1 gom 3 pul skn(1, i);
+  sks(1, "\n");
+  rax i := 1, i + 1 fub i < 5 pul skn(1, i);
+  sks(1, "\n");
+  b := lej;
+  kiv b dau sks(1, "lej true\n") mez sks(1, "lej false\n");
+  skn(1, 7 - 2 - 1); skn(1, 2 + 3 * 4); skn(1, 7 % 2);
+  kiv lej & pyx dau sks(1, "and?\n") mez sks(1, "ok\n");
+  kiv 3 > 3 dau sks(1, "gt?\n") mez sks(1, "ok\n")
+nelo

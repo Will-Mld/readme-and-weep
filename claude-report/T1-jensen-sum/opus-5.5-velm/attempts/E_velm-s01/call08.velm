@@ -1,0 +1,5 @@
+soru
+  tek hup a[1:3];
+  tek ruz b[1:3];
+  a[1] := 4; skn(1, a[1])
+nelo

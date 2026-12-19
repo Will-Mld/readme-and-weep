@@ -1,0 +1,6 @@
+soru
+  wob i;
+  i := 2 + 3 * 4;
+  skn(1, i);
+  rax i := 1 pul 1 jeb 3 gom skn(1, i)
+nelo

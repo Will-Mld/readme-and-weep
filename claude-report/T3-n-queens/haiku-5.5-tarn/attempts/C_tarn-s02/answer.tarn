@@ -1,0 +1,22 @@
+ova
+kam n, cnt;
+gos c[1:10];
+mib place (row); yor row; kam row;
+ova kam col, r; hep ok;
+zu row>n ba cnt:=cnt+1 ko
+tiv col:=1 nep 1 lum n ra
+ova
+    ok:=jiv;
+    tiv r:=1 nep 1 lum row-1 ra zu c[r]=col | iabs(c[r]-col)=row-r ba ok:=kuz;
+    zu ok ba ova c[row]:=col; place(row+1) eki
+eki
+eki;
+tiv n:=1 nep 1 lum 10 ra
+ova
+    cnt:=0;
+    place(1);
+    emitn(1, n);
+    emitn(1, cnt);
+    emits(1, "\n")
+eki
+eki

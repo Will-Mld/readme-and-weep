@@ -1,0 +1,41 @@
+begin
+integer c , i , j , k , m , v , r ;
+integer array w [ 0 : 19 ] ;
+procedure out ( n ) ; value n ; integer n ; begin outinteger ( 1 , n ) ; outstring ( 1 , "\n" ) end ;
+integer procedure mod ( a , b ) ; value a , b ; integer a , b ;
+begin integer q ; q := a - ( ( a % b ) * b ) ; if q < 0 then q := q + b ; mod := q end ;
+integer procedure F ( x ) ; value x ; integer x ; begin c := c + 1 ; F := ( x * c ) + 3 end ;
+integer procedure S ( d , lo , hi , e ) ; value lo , hi ; integer d , lo , hi , e ;
+begin integer total , z ;
+total := 0 ; d := lo ;
+for z := 0 while d <= hi do begin total := total + e ; d := d + 1 end ;
+S := total end ;
+integer procedure Mx ( d , lo , hi , e ) ; value lo , hi ; integer d , lo , hi , e ;
+begin integer best , t , z ;
+d := lo ; best := e ; d := d + 1 ;
+for z := 0 while d <= hi do begin t := e ; if t > best then best := t ; d := d + 1 end ;
+Mx := best end ;
+integer procedure It ( d , init , n , e ) ; value init , n ; integer d , init , n , e ;
+begin integer q ; d := init ; q := 0 ;
+for q := q + 1 while q <= n do d := e ;
+It := d end ;
+integer procedure Inc ( x , s ) ; value s ; integer x , s ; begin x := x + s ; Inc := x end ;
+integer procedure Rc ( n , x ) ; value n ; integer n , x ;
+if n = 0 then Rc := x + x else Rc := Rc ( n - 1 , ( 3 * x ) - n ) ;
+procedure Swap ( x , y ) ; integer x , y ;
+begin integer t ; t := x ; x := y ; y := t end ;
+c := 0 ; i := 0 ; j := 0 ; k := 0 ; m := 0 ; v := 0 ;
+for i := i + 1 while i <= 8 do w [ i ] := mod ( ( ( 5 * ( i * i ) ) + ( 3 * i ) ) + 2 , 11 ) ;
+i := 0 ;
+r := S ( i , 1 , 6 , F ( i ) + ( w [ i ] * i ) ) ; out ( r ) ; out ( c ) ;
+r := S ( i , 1 , 4 , S ( j , i , 5 , ( F ( j - i ) * 2 ) - j ) ) ; out ( r ) ; out ( c ) ;
+r := It ( v , 3 , 6 , mod ( ( ( 7 * v ) - F ( v ) ) + ( 3 * v ) , 10007 ) ) ; out ( r ) ; out ( c ) ;
+r := Mx ( k , 1 , 7 , S ( i , 1 , k , ( F ( i ) * k ) - w [ i ] ) ) ; out ( r ) ; out ( c ) ;
+r := Rc ( 5 , F ( 2 ) ) ; out ( r ) ; out ( c ) ;
+r := Rc ( 4 , S ( i , 1 , 3 , F ( i ) + i ) ) ; out ( r ) ; out ( c ) ;
+m := 10 ; r := S ( i , 1 , 5 , ( 3 * i ) + ( Inc ( m , i ) * 2 ) ) ; out ( r ) ; out ( m ) ;
+i := 3 ; Swap ( i , w [ i ] ) ; out ( i ) ;
+j := 0 ;
+for j := j + 1 while j <= 8 do out ( w [ j ] ) ;
+out ( c )
+end

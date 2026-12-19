@@ -1,0 +1,121 @@
+soru
+   lyn H4: shortest paths with a heap and a cost dov;
+   tek hn, topk, topv, inf, n, u, v, r, cnt, s, k;
+   tek hup wt[1:11, 1:11], fw[1:11, 1:11], d1[1:11], d2[1:11], hk[1:201], hv[1:201];
+
+   tek dov md(x, q);  tek x, q;
+   soru
+      x := x - x % q * q;
+      kiv x < 0 dau x := x + q;
+      md := x
+   nelo md;
+
+   dov emit(z);  tek z;
+   soru skn(1, z); sks(1, "\n") nelo emit;
+
+   tek dov cost1(w, a, b);  tek w, a, b;
+      cost1 := w;
+
+   tek dov cost2(w, a, b);  tek w, a, b;
+      cost2 := w * w + 3 * a + b;
+
+   dov swap(i, j);  tek i, j;
+   soru
+      tek t;
+      t := hk[i]; hk[i] := hk[j]; hk[j] := t;
+      t := hv[i]; hv[i] := hv[j]; hv[j] := t
+   nelo swap;
+
+   dov siftup(i);  tek i;
+      kiv i > 1 dau
+         kiv hk[i] < hk[i % 2] dau
+         soru swap(i, i % 2); siftup(i % 2) nelo;
+
+   dov siftdown(i);  tek i;
+   soru
+      tek l, rr, sm, e;
+      cay more;
+      more := lej;
+      rax e := 1 fub more pul
+      soru
+         l := 2 * i; rr := 2 * i + 1; sm := i;
+         kiv l <= hn dau kiv hk[l] < hk[sm] dau sm := l;
+         kiv rr <= hn dau kiv hk[rr] < hk[sm] dau sm := rr;
+         kiv sm = i dau more := pyx
+         mez soru swap(i, sm); i := sm nelo
+      nelo
+   nelo siftdown;
+
+   dov hpush(key, nd);  tek key, nd;
+   soru
+      hn := hn + 1; hk[hn] := key; hv[hn] := nd;
+      siftup(hn)
+   nelo hpush;
+
+   dov hpop;
+   soru
+      topk := hk[1]; topv := hv[1];
+      hk[1] := hk[hn]; hv[1] := hv[hn]; hn := hn - 1;
+      kiv hn > 1 dau siftdown(1)
+   nelo hpop;
+
+   dov dijk(src, cost, dist);  tek src; tek dov cost; tek hup dist;
+   soru
+      tek a, b, nd, e;
+      rax a := 1 jeb 1 gom 11 pul dist[a] := inf;
+      hn := 0; dist[src] := 0; hpush(0, src);
+      rax e := 1 fub hn > 0 pul
+      soru
+         hpop;
+         a := topv;
+         kiv topk = dist[a] dau
+            rax b := 1 jeb 1 gom 11 pul
+               kiv wt[a, b] > 0 dau
+               soru
+                  nd := topk + cost(wt[a, b], a, b);
+                  kiv nd < dist[b] dau soru dist[b] := nd; hpush(nd, b) nelo
+               nelo
+      nelo
+   nelo dijk;
+
+   dov floyd(cost); tek dov cost;
+   soru
+      tek a, b, c;
+      rax a := 1 jeb 1 gom 11 pul
+         rax b := 1 jeb 1 gom 11 pul
+            kiv a = b dau fw[a, b] := 0
+            mez kiv wt[a, b] > 0 dau fw[a, b] := cost(wt[a, b], a, b)
+            mez fw[a, b] := inf;
+      rax c := 1 jeb 1 gom 11 pul
+         rax a := 1 jeb 1 gom 11 pul
+            rax b := 1 jeb 1 gom 11 pul
+               kiv fw[a, c] + fw[c, b] < fw[a, b] dau fw[a, b] := fw[a, c] + fw[c, b]
+   nelo floyd;
+
+   inf := 100000; r := 2024;
+   rax u := 1 jeb 1 gom 11 pul
+      rax v := 1 jeb 1 gom 11 pul
+      soru
+         wt[u, v] := 0;
+         kiv u != v dau
+         soru
+            r := md(75 * r + 74, 65537);
+            kiv md(r, 5) < 2 dau wt[u, v] := md(r, 17) + 1
+         nelo
+      nelo;
+   dijk(1, cost1, d1);
+   dijk(1, cost2, d2);
+   rax v := 1 jeb 1 gom 11 pul emit(kiv d1[v] = inf dau -1 mez d1[v]);
+   rax v := 1 jeb 1 gom 11 pul emit(kiv d2[v] = inf dau -1 mez d2[v]);
+   floyd(cost2);
+   cnt := 0;
+   rax u := 1 jeb 1 gom 11 pul
+   soru
+      s := 0;
+      rax v := 1 jeb 1 gom 11 pul
+         kiv fw[u, v] < inf dau
+         soru s := s + fw[u, v]; kiv u != v dau cnt := cnt + 1 nelo;
+      emit(s)
+   nelo;
+   emit(cnt)
+nelo

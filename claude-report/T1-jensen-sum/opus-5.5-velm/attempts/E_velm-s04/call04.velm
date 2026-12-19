@@ -1,0 +1,7 @@
+soru tek i;
+wob ruz S(k, lo, hi, t); vok lo, hi; tek k, lo, hi; wob t;
+soru wob s; s := 0;
+rax k := lo pul 1 jeb hi fub s := s + t;
+S := s nelo;
+skr(1, S(i, 1, 10, i*i))
+nelo

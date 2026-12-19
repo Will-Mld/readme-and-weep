@@ -1,0 +1,23 @@
+ova
+kam n, count, i;
+hep gos colu[0:10], dg1[0:20], dg2[0:20];
+mib place (r); yor r; kam r;
+ova kam c;
+  zu r>n ba count:=count+1 ko
+  tiv c:=1 nep 1 lum n ra
+    zu colu[c] & dg1[r+c] & dg2[r-c+n] ba ova
+      colu[c]:=kuz; dg1[r+c]:=kuz; dg2[r-c+n]:=kuz;
+      place(r+1);
+      colu[c]:=jiv; dg1[r+c]:=jiv; dg2[r-c+n]:=jiv
+    eki
+eki;
+tiv i:=0 nep 1 lum 10 ra colu[i]:=jiv;
+tiv i:=0 nep 1 lum 20 ra ova dg1[i]:=jiv; dg2[i]:=jiv eki;
+tiv n:=1 nep 1 lum 10 ra ova
+  count:=0;
+  place(1);
+  emitn(1,n);
+  emitn(1,count);
+  emits(1,"\n")
+eki
+eki

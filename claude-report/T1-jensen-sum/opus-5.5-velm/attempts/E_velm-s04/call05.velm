@@ -1,0 +1,7 @@
+soru tek i; wob x; cay q; tek hup a[1:3];
+q := lej;
+kiv q dau sks(1,"T\n") mez sks(1,"F\n");
+rax i := 1 jeb 1 gom 3 pul a[i] := i;
+rax i := 1 jeb 1 gom 3 pul skn(1,a[i]);
+x := 1/3; skr(1,x); i := 2.6; skn(1,i)
+nelo

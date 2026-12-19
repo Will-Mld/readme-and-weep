@@ -1,0 +1,1 @@
+soru tek k; tek dov f(x); vok x; tek x; soru x := x + 1; f := x + x nelo; k := 2; skn(1,f(k)); skn(1,k); rax k := 0 jeb 1 gom 3 pul skn(1,k) nelo

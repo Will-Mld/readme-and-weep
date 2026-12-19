@@ -1,0 +1,11 @@
+soru tek a,b,i; wob x; tek hup w[0:9];
+tek dov mod(a,b); tek a,b;
+soru tek q; q := a-((a%b)*b); kiv q<0 dau q := q+b; mod := q nelo;
+a := 7; b := 2; skn(1,a%b); skn(1,mod(0-7,5)); skn(1,mod(7,5)); skn(1,mod(10,5)); sks(1,"\n");
+rax a := 1 jeb 1 gom 8 pul w[a] := a*a;
+rax a := 1 jeb 1 gom 8 pul skn(1,w[a]);
+rax a := 1 jeb 2 gom 8 pul skn(1,a);
+rax a := 1 jeb 1 gom 3 pul soru skn(1,a); skn(1,a) nelo;
+kiv 1=2 dau skn(1,5); skn(1,6);
+kiv 3<3 dau skn(1,1); kiv 3<=3 dau skn(1,2); kiv 3>3 dau skn(1,3); kiv 4>3 dau skn(1,4)
+nelo

@@ -1,0 +1,10 @@
+soru
+  wob P(k);
+  dov k;
+  cay k;
+  soru
+    skn(1, k);
+    sks(1, "\n")
+  nelo;
+  P(7)
+nelo

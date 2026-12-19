@@ -1,0 +1,9 @@
+[claude-sonnet-5-5 C_velm T1 s1] ok           ok=True tokens=1810 tool_calls=None 13.8s batch=sonnet
+[claude-sonnet-5-5 C_velm T1 s2] ok           ok=True tokens=1981 tool_calls=None 15.6s batch=sonnet
+[claude-sonnet-5-5 C_velm T1 s3] ok           ok=True tokens=2038 tool_calls=None 15.6s batch=sonnet
+[claude-sonnet-5-5 E_velm T1 s1] translate    ok=False tokens=4642 tool_calls=15 36.8s batch=sonnet
+[claude-sonnet-5-5 E_velm T1 s2] run_error    ok=False tokens=5528 tool_calls=15 45.6s batch=sonnet
+[claude-sonnet-5-5 E_velm T1 s3] run_error    ok=False tokens=4500 tool_calls=15 34.9s batch=sonnet
+[claude-sonnet-5-5 F_velm T1 s1] ok           ok=True tokens=2530 tool_calls=2 19.8s batch=sonnet
+[claude-sonnet-5-5 F_velm T1 s2] ok           ok=True tokens=2415 tool_calls=2 19.3s batch=sonnet
+[claude-sonnet-5-5 F_velm T1 s3] ok           ok=True tokens=2955 tool_calls=2 22.5s batch=sonnet

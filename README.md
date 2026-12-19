@@ -1,5 +1,8 @@
 # Can software development move forward on specs alone?
 
+> **Note on this fork:** it adds a [follow-up with larger models](claude-report/README.md) (Claude Opus, Sonnet and Haiku 5.5). The follow-up was written by
+> Claude, not by the original author. Apart from this note and [one section](#follow-up-with-larger-models), the text below is the original.
+
 *Can a local LLM program in a language it learns only from the spec?*
 
 <p align="center">
@@ -121,6 +124,12 @@ Get them wrong and Ollama silently cuts the prompt. See [how to run](report/how-
   model's full reasoning.
 - **[Code and data](report/code-and-data.md):** what each script, task and spec file is, and how the harness works.
 - **[Cost](report/cost.md)** · **[All attempts as CSV](report/data/attempts.csv)**
+
+## Follow-up with larger models
+
+The same experiment with Claude Opus, Sonnet and Haiku 5.5, plus "Velm", an ALGOL-like language in which four rules really change:
+**[results, programs and method](claude-report/README.md)**. In short: Opus passes the whole original test (156 of 156). In Velm, with the spec
+alone and no compiler, it gets 39 of 40 programs right, against 1 of 20 with the notes only.
 
 ## Open questions
 

@@ -1,0 +1,5 @@
+soru
+  cay i;
+  i := 5/2;
+  skr(1, i)
+nelo

@@ -1,0 +1,11 @@
+soru
+  wob i;
+  i := 2 + 3 * 4;
+  skn(1, i);
+  skn(1, 2*3+4); skn(1, 10-3-2); skn(1, 17%5*2); skn(1, 2+12%4); skn(1, 100-2*3*4+1);
+  rax i := 1 gom 1 fub 3 pul skn(1, i);
+  sks(1, "\n");
+  jeb L;
+  skn(1, 99);
+L: skn(1, 77)
+nelo

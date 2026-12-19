@@ -1,0 +1,39 @@
+ova
+  kam n, count, i;
+  hep gos col[1:10], d1[2:20], d2[-9:9];
+
+  mib place(row); yor row; kam row;
+  ova
+    kam c;
+    zu row > n ba count := count + 1
+    ko
+    ova
+      tiv c := 1 nep 1 lum n ra
+      ova
+        zu !col[c] & !d1[row + c] & !d2[row - c] ba
+        ova
+          col[c] := jiv;
+          d1[row + c] := jiv;
+          d2[row - c] := jiv;
+          place(row + 1);
+          col[c] := kuz;
+          d1[row + c] := kuz;
+          d2[row - c] := kuz
+        eki
+      eki
+    eki
+  eki;
+
+  tiv i := 1 nep 1 lum 10 ra col[i] := kuz;
+  tiv i := 2 nep 1 lum 20 ra d1[i] := kuz;
+  tiv i := -9 nep 1 lum 9 ra d2[i] := kuz;
+
+  tiv n := 1 nep 1 lum 10 ra
+  ova
+    count := 0;
+    place(1);
+    emitn(1, n);
+    emitn(1, count);
+    emits(1, "\n")
+  eki
+eki

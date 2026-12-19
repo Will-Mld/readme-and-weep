@@ -1,0 +1,6 @@
+soru wob i; tek x; cay b; i := 7/2; x := 7/2; b := lej; skn(1,i); skr(1,i); skn(1,x); skr(1,x); kiv b dau sks(1,"yes\n") mez sks(1,"no\n");
+rax i := 1 jeb 2 gom 5 pul skn(1,i); sks(1,"\n");
+rax i := 1 jeb 2 gom 6 pul skn(1,i); sks(1,"\n");
+rax i := 5 jeb -1 gom 1 pul skn(1,i); sks(1,"\n");
+rax i := 1 jeb 1 gom 1 pul skn(1,i); sks(1,"\n");
+skr(1, 10-3-2); skr(1, 2+3*4); skr(1,1/2*4); skr(1,1/(2*3)) nelo

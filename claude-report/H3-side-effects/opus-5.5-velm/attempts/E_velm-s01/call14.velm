@@ -1,0 +1,8 @@
+soru
+tek i, c;
+dov p(d, lo, hi, e); vok lo, hi; tek d, lo, hi, e;
+soru rax d := lo jeb 1 gom hi pul soru skn(1,d); skn(1,i); skn(1,e); sks(1,"\n") nelo nelo;
+i := 5; c := 0;
+p(i, 1, 3, i*10);
+rax c := 1 jeb 1 gom 3 pul skn(1,c)
+nelo

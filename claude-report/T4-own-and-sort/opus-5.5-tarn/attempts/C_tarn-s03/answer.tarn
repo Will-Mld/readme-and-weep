@@ -1,0 +1,66 @@
+ova
+  kam gos a[1:20];
+  kam i, dummy;
+
+  kam mib mod(x, m); yor x, m; kam x, m;
+    mod := x - (x % m) * m;
+
+  kam mib random(restart); yor restart; hep restart;
+  ova
+    sul kam state;
+    zu restart ba state := 1
+    ko state := mod(25173 * state + 13849, 65536);
+    random := state
+  eki;
+
+  mib sort(b, n, before); yor n;
+    kam gos b; kam n; hep mib before;
+  ova
+    kam p, j, v;
+    tiv p := 2 nep 1 lum n ra
+    ova
+      v := b[p];
+      j := p - 1;
+      loop:
+      zu j >= 1 ba
+      ova
+        zu before(v, b[j]) ba
+        ova
+          b[j+1] := b[j];
+          j := j - 1;
+          fes loop
+        eki
+      eki;
+      b[j+1] := v
+    eki
+  eki;
+
+  hep mib less(x, y); yor x, y; kam x, y;
+    less := x < y;
+
+  hep mib lessmod(x, y); yor x, y; kam x, y;
+  ova
+    kam mx, my;
+    mx := mod(x, 100);
+    my := mod(y, 100);
+    lessmod := (mx < my) | ((mx = my) & (x > y))
+  eki;
+
+  mib print(b, n); yor n;
+    kam gos b; kam n;
+  ova
+    kam k;
+    tiv k := 1 nep 1 lum n ra
+    ova
+      emitn(1, b[k]);
+      emits(1, "\n")
+    eki
+  eki;
+
+  dummy := random(jiv);
+  tiv i := 1 nep 1 lum 20 ra a[i] := random(kuz);
+  sort(a, 20, less);
+  print(a, 20);
+  sort(a, 20, lessmod);
+  print(a, 20)
+eki

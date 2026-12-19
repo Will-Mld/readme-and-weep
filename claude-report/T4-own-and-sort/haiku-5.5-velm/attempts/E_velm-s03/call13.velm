@@ -1,0 +1,8 @@
+soru
+tek x;
+cay b, c;
+b := lej;
+kiv b dau sks(1, "T\n") mez sks(1, "F\n");
+c := pyx;
+kiv c dau sks(1, "T\n") mez sks(1, "F\n");
+nelo

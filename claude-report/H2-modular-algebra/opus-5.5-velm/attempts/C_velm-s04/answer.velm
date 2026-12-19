@@ -1,0 +1,195 @@
+soru
+  tek p, i, j, k, t, s, q, iv, df, dg, tr, xx;
+  tek hup a, lu[1:7, 1:7], b, e, sol, row[1:7];
+  tek hup c[0:10], u, v, f, g[0:7], w[0:10];
+
+  tek dov md(n); tek n;
+  soru tek r;
+    r := n - ((n % p) * p);
+    md := kiv r < 0 dau r + p mez r
+  nelo;
+
+  tek dov inv(n); tek n;
+  soru tek r, z, h, odd;
+    r := 1; z := n; h := p - 2;
+  again:
+    kiv h > 0 dau
+    soru
+      odd := h - ((h % 2) * 2);
+      kiv odd = 1 dau r := md(r * z);
+      z := md(z * z);
+      h := h % 2;
+      zaq again
+    nelo;
+    inv := r
+  nelo;
+
+  dov out(n); tek n;
+  soru
+    skn(1, n);
+    sks(1, "\n")
+  nelo;
+
+  dov solve(r, y); tek hup r, y;
+  soru tek m, l, h;
+    rax m := 1 jeb 1 gom 7 pul
+    soru
+      h := r[m];
+      rax l := 1 jeb 1 gom m pul h := md(h - (lu[m,l] * y[l]));
+      y[m] := h
+    nelo;
+    rax m := 6 jeb -1 gom 0 pul
+    soru
+      h := y[m];
+      rax l := m + 1 jeb 1 gom 7 pul h := md(h - (lu[m,l] * y[l]));
+      y[m] := md(h * inv(lu[m,m]))
+    nelo
+  nelo;
+
+  dov mullin(y, n, r); tek hup y; tek n, r;
+  lyn multiplies the polynomial y of degree n by (x + r);
+  soru tek m;
+    rax m := n + 1 jeb -1 gom 0 pul
+      y[m] := md((y[m] * r) + y[m-1]);
+    y[0] := md(y[0] * r)
+  nelo;
+
+  p := 32003;
+
+  lyn matrix and right hand side;
+  xx := 12345;
+  rax i := 1 jeb 1 gom 7 pul
+  soru
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      xx := md((xx * xx) + ((7 * xx) + 3));
+      a[i,j] := xx;
+      lu[i,j] := xx
+    nelo;
+    b[i] := md((3 * (i * i)) + ((7 * i) + 1))
+  nelo;
+
+  lyn LU decomposition in place;
+  rax k := 1 jeb 1 gom 7 pul
+  soru
+    iv := inv(lu[k,k]);
+    rax i := k + 1 jeb 1 gom 7 pul
+    soru
+      q := md(lu[i,k] * iv);
+      lu[i,k] := q;
+      rax j := k + 1 jeb 1 gom 7 pul
+        lu[i,j] := md(lu[i,j] - (q * lu[k,j]))
+    nelo
+  nelo;
+
+  lyn 1 determinant;
+  t := 1;
+  rax i := 1 jeb 1 gom 7 pul t := md(t * lu[i,i]);
+  out(t);
+
+  lyn 2 solution of the system;
+  solve(b, sol);
+  rax i := 1 jeb 1 gom 7 pul out(sol[i]);
+
+  lyn 3 first row of the inverse;
+  rax j := 1 jeb 1 gom 7 pul
+  soru
+    rax i := 1 jeb 1 gom 7 pul e[i] := 0;
+    e[j] := 1;
+    solve(e, sol);
+    row[j] := sol[1]
+  nelo;
+  rax j := 1 jeb 1 gom 7 pul out(row[j]);
+
+  lyn 4 trace and sum of the square;
+  tr := 0; s := 0;
+  rax i := 1 jeb 1 gom 7 pul
+    rax j := 1 jeb 1 gom 7 pul
+    soru
+      t := 0;
+      rax k := 1 jeb 1 gom 7 pul t := md(t + (a[i,k] * a[k,j]));
+      s := md(s + t);
+      kiv i = j dau tr := md(tr + t)
+    nelo;
+  out(tr);
+  out(s);
+
+  lyn 5 diagonal of the upper factor;
+  rax i := 1 jeb 1 gom 7 pul out(lu[i,i]);
+
+  lyn polynomials;
+  rax i := 0 jeb 1 gom 10 pul
+  soru
+    c[i] := md((29 * (i * (i * i))) + ((17 * i) + 5));
+    w[i] := 0
+  nelo;
+  rax i := 0 jeb 1 gom 7 pul
+  soru
+    u[i] := 0;
+    v[i] := 0
+  nelo;
+  u[0] := 1;
+  mullin(u, 0, -3);
+  mullin(u, 1, 7);
+  mullin(u, 2, -12);
+  mullin(u, 3, 4);
+  v[0] := 9; v[1] := 5; v[2] := 1;
+  mullin(v, 2, -3);
+  mullin(v, 3, -12);
+  mullin(v, 4, -2);
+
+  lyn 6 remainder of P on division by the monic U;
+  rax k := 9 jeb -1 gom 3 pul
+  soru
+    q := c[k];
+    rax j := 0 jeb 1 gom 5 pul
+      c[(k-4)+j] := md(c[(k-4)+j] - (q * u[j]))
+  nelo;
+  rax i := 0 jeb 1 gom 4 pul out(c[i]);
+
+  lyn 7 greatest common divisor;
+  rax i := 0 jeb 1 gom 7 pul
+  soru
+    f[i] := v[i];
+    g[i] := u[i]
+  nelo;
+  df := 5; dg := 4;
+euclid:
+  kiv dg >= 0 dau
+  soru
+    iv := inv(g[dg]);
+    rax k := df jeb -1 gom dg - 1 pul
+    soru
+      q := md(f[k] * iv);
+      rax j := 0 jeb 1 gom dg + 1 pul
+        f[(k-dg)+j] := md(f[(k-dg)+j] - (q * g[j]))
+    nelo;
+    df := dg - 1;
+  trim:
+    kiv df >= 0 dau
+    soru
+      kiv f[df] = 0 dau
+      soru
+        df := df - 1;
+        zaq trim
+      nelo
+    nelo;
+    rax j := 0 jeb 1 gom 7 pul
+    soru
+      t := f[j];
+      f[j] := g[j];
+      g[j] := t
+    nelo;
+    t := df; df := dg; dg := t;
+    zaq euclid
+  nelo;
+  iv := inv(f[df]);
+  out(md(f[0] * iv));
+  out(md(f[1] * iv));
+
+  lyn 8 product of U and V;
+  rax i := 0 jeb 1 gom 5 pul
+    rax j := 0 jeb 1 gom 6 pul
+      w[i+j] := md(w[i+j] + (u[i] * v[j]));
+  rax i := 0 jeb 1 gom 10 pul out(w[i])
+nelo

@@ -1,0 +1,5 @@
+soru
+ wob i;
+ rax i := 1 jeb 1 gom 3 pul skn(1, i);
+ kiv i > 2 dau sks(1, "then") mez sks(1, "else")
+nelo

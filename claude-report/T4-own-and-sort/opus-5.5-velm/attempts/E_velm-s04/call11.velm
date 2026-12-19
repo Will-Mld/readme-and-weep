@@ -1,0 +1,6 @@
+soru
+cay b;
+b := fen; kiv b dau sks(1,"fen true\n");
+b := gix; kiv b dau sks(1,"gix true\n");
+b := vok; kiv b dau sks(1,"vok true\n")
+nelo

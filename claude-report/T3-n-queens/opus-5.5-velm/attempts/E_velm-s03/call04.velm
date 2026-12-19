@@ -1,0 +1,6 @@
+soru
+ wob i;
+ i := 7;
+ kiv i = 7 dau sks(1, "yes\n") mez sks(1, "no\n");
+ kiv i = 8 dau sks(1, "yes\n") mez sks(1, "no\n")
+nelo

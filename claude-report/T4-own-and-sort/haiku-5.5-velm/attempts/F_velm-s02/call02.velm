@@ -1,0 +1,11 @@
+soru
+  tek i, ignore;
+  tek dov random(restart); cay restart;
+    soru bix tek state; tek t;
+      kiv restart dau state := 1 mez soru t := 25173*state + 13849; state := t - 65536*(t % 65536) nelo;
+      random := state
+    nelo;
+  ignore := random(lej);
+  skn(1, ignore); sks(1, "\n");
+  rax i := 1 jeb 1 gom 5 pul soru ignore := random(pyx); skn(1, ignore); sks(1, "\n") nelo
+nelo

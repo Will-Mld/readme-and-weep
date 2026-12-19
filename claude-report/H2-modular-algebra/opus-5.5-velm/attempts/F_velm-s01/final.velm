@@ -1,0 +1,127 @@
+soru
+  tek p, i, j, k, x, f, det, s, t, da, db;
+  tek hup a[1:7, 1:7], m[1:7, 1:14], d[1:7], c[0:10], u, v, g, h[-2:14];
+
+  tek dov md(y); tek y;
+  soru tek r;
+    r := y - ((y % p) * p);
+    md := kiv r < 0 dau r + p mez r
+  nelo md;
+
+  tek dov inv(y); tek y;
+  soru tek e, b, r;
+    e := p - 2; b := md(y); r := 1;
+    rax e := e fub e > 0 pul
+    soru
+      kiv e != ((e % 2) * 2) dau r := md(r * b);
+      b := md(b * b);
+      e := e % 2
+    nelo;
+    inv := r
+  nelo inv;
+
+  dov out(y); tek y;
+  soru skn(1, y); sks(1, "\n") nelo out;
+
+  lyn multiply polynomial q in place by q0 + q1 x + q2 x^2;
+  dov times(q, q0, q1, q2); tek hup q; tek q0, q1, q2;
+  soru tek n;
+    rax n := 12 jeb -1 gom -1 pul
+      q[n] := md(md(q0 * q[n]) + (md(q1 * q[n-1]) + md(q2 * q[n-2])))
+  nelo times;
+
+  lyn replace q (degree dq) by its remainder on division by w (degree dw);
+  dov reduce(q, dq, w, dw); tek hup q, w; tek dq, dw;
+  soru tek n, l, z, li;
+    li := inv(w[dw]);
+    rax n := dq jeb -1 gom dw - 1 pul
+    soru
+      z := md(q[n] * li);
+      rax l := 0 jeb 1 gom dw + 1 pul
+        q[(n - dw) + l] := md(q[(n - dw) + l] - md(z * w[l]))
+    nelo
+  nelo reduce;
+
+  tek dov deg(q); tek hup q;
+  soru tek n, r;
+    r := -1;
+    rax n := 0 jeb 1 gom 13 pul kiv q[n] != 0 dau r := n;
+    deg := r
+  nelo deg;
+
+  p := 32003;
+  x := 12345;
+  rax i := 1 jeb 1 gom 7 pul
+  rax j := 1 jeb 1 gom 7 pul
+  soru
+    x := md(3 + (x * (x + 7)));
+    a[i,j] := m[i,j] := x;
+    m[i,j+7] := kiv i = j dau 1 mez 0
+  nelo;
+  rax i := 1 jeb 1 gom 7 pul
+    m[i,7] := md((3 * (i * i)) + ((7 * i) + 1));
+
+  lyn Gauss-Jordan without exchanges, pivots are the diagonal of U;
+  det := 1;
+  rax k := 1 jeb 1 gom 7 pul
+  soru
+    d[k] := m[k,k];
+    det := md(det * d[k]);
+    f := inv(d[k]);
+    rax j := 1 jeb 1 gom 14 pul m[k,j] := md(m[k,j] * f);
+    rax i := 1 jeb 1 gom 7 pul
+      kiv i != k dau
+      soru
+        f := m[i,k];
+        rax j := 1 jeb 1 gom 14 pul
+          m[i,j] := md(m[i,j] - md(f * m[k,j]))
+      nelo
+  nelo;
+  out(det);
+  rax i := 1 jeb 1 gom 7 pul out(m[i,7]);
+  rax j := 8 jeb 1 gom 14 pul out(m[1,j]);
+
+  s := t := 0;
+  rax i := 1 jeb 1 gom 7 pul
+  rax j := 1 jeb 1 gom 7 pul
+  soru
+    f := 0;
+    rax k := 1 jeb 1 gom 7 pul f := md(f + md(a[i,k] * a[k,j]));
+    s := md(s + f);
+    kiv i = j dau t := md(t + f)
+  nelo;
+  out(t); out(s);
+  rax i := 1 jeb 1 gom 7 pul out(d[i]);
+
+  rax i := -2 jeb 1 gom 14 pul u[i] := v[i] := g[i] := h[i] := 0;
+  u[0] := v[0] := 1;
+  times(u, -3, 1, 0); times(u, 7, 1, 0);
+  times(u, -12, 1, 0); times(u, 4, 1, 0);
+  times(v, -3, 1, 0); times(v, -12, 1, 0);
+  times(v, 9, 5, 1); times(v, -2, 1, 0);
+
+  rax i := 0 jeb 1 gom 10 pul
+    c[i] := md((29 * (i * (i * i))) + ((17 * i) + 5));
+  reduce(c, 9, u, 4);
+  rax i := 0 jeb 1 gom 4 pul out(c[i]);
+
+  lyn Euclid on copies g, h;
+  rax i := 0 jeb 1 gom 13 pul soru g[i] := v[i]; h[i] := u[i] nelo;
+  da := deg(g); db := deg(h);
+  rax k := 0 fub db >= 0 pul
+  soru
+    reduce(g, da, h, db);
+    rax i := 0 jeb 1 gom 13 pul
+    soru f := g[i]; g[i] := h[i]; h[i] := f nelo;
+    da := deg(g); db := deg(h)
+  nelo;
+  f := inv(g[da]);
+  out(md(g[0] * f)); out(md(g[1] * f));
+
+  rax k := 0 jeb 1 gom 10 pul
+  soru
+    s := 0;
+    rax i := 0 jeb 1 gom k + 1 pul s := md(s + md(u[i] * v[k - i]));
+    out(s)
+  nelo
+nelo

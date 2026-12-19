@@ -1,0 +1,25 @@
+soru
+wob n, count, i;
+lyn q[1:10];
+hup try(row);
+wob row;
+soru
+wob c, j, good;
+kiv row > n dau count := count + 1 mez
+rax c := 1 jeb 1 gom n pul
+soru
+  good := 1;
+  rax j := 1 jeb 1 gom row - 1 pul
+    kiv q[j] = c | abs(q[j] - c) = row - j dau good := 0;
+  kiv good = 1 dau
+  soru q[row] := c; try(row + 1) nelo
+nelo;
+rax n := 1 jeb 1 gom 10 pul
+soru
+  count := 0;
+  try(1);
+  skn(1, n);
+  skn(1, count);
+  sks(1, "\n")
+nelo
+nelo

@@ -1,0 +1,4 @@
+soru wob i;
+dov p(x); wob x; soru i := 5; skr(1,x) nelo;
+dov q(x); gix x; wob x; soru i := 5; skr(1,x) nelo;
+i := 1; p(i*2); i := 1; q(i*2) nelo

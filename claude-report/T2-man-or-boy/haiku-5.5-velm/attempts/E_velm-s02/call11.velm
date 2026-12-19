@@ -1,0 +1,17 @@
+soru
+  tek dov A(k, x1, x2, x3, x4, x5);
+  vok k;
+  tek k, x1, x2, x3, x4, x5;
+  soru
+    tek dov B;
+    soru
+      sks(1, "B\n");
+      k := k - 1;
+      skn(1, k); sks(1, "\n");
+      B := A(k, B, x1, x2, x3, x4);
+      sks(1, "B done\n")
+    nelo;
+    kiv k <= 0 dau A := x4 + x5 mez A := B
+  nelo;
+  skn(1, A(1, 2, -3, 1, -1, 4)); sks(1, "\n")
+nelo

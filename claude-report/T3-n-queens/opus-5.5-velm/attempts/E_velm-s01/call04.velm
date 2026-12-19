@@ -1,0 +1,12 @@
+soru
+ wob i; tek b; wob hup a[1:5];
+ rax i := 1 jeb 1 gom 3 pul skn(1, i); sks(1,"\n");
+ rax i := 3 jeb -1 gom 1 pul skn(1, i); sks(1,"\n");
+ rax i := 1 jeb 1 gom 1 pul skn(1, i); sks(1,"\n");
+ rax i := 1 jeb 2 gom 6 pul skn(1, i); sks(1,"\n");
+ b := lej; kiv b dau sks(1, "T") mez sks(1, "F");
+ b := !b; kiv b dau sks(1, "T") mez sks(1, "F");
+ sks(1,"\n");
+ skn(1, 10-3-2); skn(1, 2+3*4); skn(1, 17%5); skn(1,2*3+4); sks(1,"\n");
+ a[1] := 7; a[5] := 9; skn(1, a[1]); skn(1,a[5])
+nelo

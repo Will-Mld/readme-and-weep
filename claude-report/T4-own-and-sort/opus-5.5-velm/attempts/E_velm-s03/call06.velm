@@ -1,0 +1,7 @@
+soru wob i; cay b; tek r; wob hup a[1:3];
+b := lej; kiv b dau sks(1, "T\n"); b := pyx; kiv b dau sks(1, "F?\n");
+i := 7; r := i / 2; skr(1, r); a[2] := 5; skn(1, a[2]);
+skn(1, 2 - 3 - 4); skn(1, -7 % 2); skn(1, 2+3*4); skn(1, 100 % 7 * 7); skn(1, 100 - 100 % 7 * 7);
+kiv 1 < 2 & 2 < 1 | 1 = 1 dau sks(1, "ok\n");
+rax i := 1 jeb 1 gom 3 pul skn(1, i)
+nelo

@@ -1,0 +1,4 @@
+soru
+ wob dov f(x); gix x; wob x; soru bix wob s; s := s + x; f := s nelo;
+ skn(1, f(2)); skn(1, f(5))
+nelo
