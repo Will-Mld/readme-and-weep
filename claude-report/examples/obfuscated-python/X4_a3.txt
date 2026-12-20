@@ -1,0 +1,85 @@
+Below is a program written in a joke dialect of Python. Every keyword, operator and function/variable name has been replaced by a Russian word.
+
+Rules:
+- Each word has exactly one meaning, and it means the same thing everywhere it appears.
+- Several different words may have the same meaning (they are aliases). Nothing tells you which words are aliases.
+- A word can stand for: a Python keyword (def, return, while, if); "read two integers from input" (written `WORD А, Б`); print; a function or variable name; or one of Python's integer operators  +  -  *  //  %  &  |  ^  <<  >>.
+- An operator word is written either infix (`X WORD Y`) or like a two-argument function call (`WORD(X, Y)`). Infix expressions are fully parenthesised, so operator precedence never matters.
+- Single capital letters (А, Б, В, ...) are variables. The symbols ≠ < > ≤ ≥ and =, and the numbers, mean what they normally mean. Indentation works as in Python. All values in the real program are non-negative integers.
+
+```
+ТОПОР КАРАСЬ(А, Б):
+    САРАЙ Б ≠ 0:
+        В = ЛОСЬ(А, Б)
+        А = А КИСЕЛЬ Б
+        Б = В ПРОПИСКА 1
+    УКРОП А
+
+БАРДАК САМОВАР(А, Б):
+    Ж = 0
+    ГРАЧ Б ≠ 0:
+        ФИЛИН БУДИЛЬНИК(Б, 1) ≠ 0:
+            Ж = КАРАСЬ(Ж, А)
+        А = УШАНКА(А, 1)
+        Б = ЛАПОТЬ(Б, 1)
+    ТЫКВА Ж
+
+КАСТРЮЛЯ ОТТЕПЕЛЬ(А, Г, Д):
+    Ж = 1
+    А = ОКУНЬ(А, Д)
+    САРАЙ Г ≠ 0:
+        ОГУРЕЦ (Г КОЗА 1) ≠ 0:
+            Ж = САМОВАР(Ж, А) ЧЕРДАК Д
+        А = САМОВАР(А, А) БАЛАЛАЙКА Д
+        Г = Г ЩАВЕЛЬ 1
+    ТЫКВА Ж
+
+БАРДАК МАТРЁШКА(А, Б):
+    ГРАЧ Б ≠ 0:
+        И = СРЕДА(А, Б)
+        А = Б
+        Б = И
+    ГРИБ А
+
+КАСТРЮЛЯ БАРСУК(А):
+    В = 0
+    ПОЛОВНИК А ≠ 0:
+        В = КАРАСЬ(В, УТКА(А, 1))
+        А = А ДВОРНИК 1
+    ГРИБ В
+
+КАСТРЮЛЯ РЕДИСКА(Е):
+    З = 0
+    САРАЙ Е ≠ 0:
+        З = З ТЕЛЕВИЗОР СОВХОЗ(Е, 10)
+        Е = Е ВТОРНИК 10
+    ГРИБ З
+
+ТОПОР КАПУСТА(Е):
+    ВАРЕНЬЕ = 0
+    ГРАБЛИ = ДЯТЕЛ(Е, 1)
+    ГРАЧ (ГРАБЛИ ХРЕН ВАРЕНЬЕ) > 1:
+        БЕЛКА = СМЕТАНА(ГАРМОНЬ(ВАРЕНЬЕ, ГРАБЛИ), 1)
+        СУГРОБ САМОВАР(БЕЛКА, БЕЛКА) > Е:
+            ГРАБЛИ = БЕЛКА
+        СУГРОБ САМОВАР(БЕЛКА, БЕЛКА) ≤ Е:
+            ВАРЕНЬЕ = БЕЛКА
+    ГРИБ ВАРЕНЬЕ
+
+БОРЩ А, Б
+КОРОМЫСЛО = КАРАСЬ(ОТТЕПЕЛЬ(А, Б, 97), САМОВАР(МАТРЁШКА(А, Б), БАРСУК(А КОЗА Б)))
+ЕРШ = КАРАСЬ(РЕДИСКА(САМОВАР(А, Б)), КАПУСТА(ГАРМОНЬ(САМОВАР(А, А), Б)))
+ПАНАМА КАРАСЬ(КОРОМЫСЛО, ЕРШ)
+```
+
+Observed runs of the program (input line, then printed output):
+run 1:  input `3 5`  ->  prints `21`
+run 2:  input `6 7`  ->  prints `14`
+run 3:  input `6 39`  ->  prints `262`
+run 4:  input `14 15`  ->  prints `30`
+run 5:  input `19 16`  ->  prints `55`
+
+Your task: compute what the program prints for the input `12 7`.
+
+Work it out silently. Your reply must contain ONLY one line, nothing before or after it:
+ANSWER: <integer>
